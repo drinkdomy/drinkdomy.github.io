@@ -166,6 +166,8 @@ a{color:var(--pink-d)}
 .kc{border:2px solid var(--line);border-radius:14px;background:#fff;padding:6px 6px 8px;text-align:center;font-weight:700;font-size:13px}
 .kc img{width:100%;aspect-ratio:1;object-fit:cover;object-position:left center;border-radius:10px;margin-bottom:5px;display:block;background:var(--blush)}
 .kc small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+.kitbg{background-repeat:no-repeat;background-position:3% 50%;background-size:auto 122%;background-color:#F6D9E4}
+.kc .kimg{width:100%;aspect-ratio:1;border-radius:10px;margin-bottom:5px}
 .kc.on{border-color:var(--pink);background:var(--blush)}
 .thumb{width:52px;height:52px;border-radius:12px;object-fit:cover;object-position:left center;flex:none;background:var(--blush)}
 .banner{position:relative;border-radius:22px;overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow)}
@@ -256,6 +258,7 @@ function save(){
   try { setCookie(K, JSON.stringify({ perfil: S.perfil, protocolo: !!S.protocolo, proto: { inicio: S.proto?.inicio, feitos: S.proto?.feitos } })); } catch(e){}
 }
 const F = CONFIG.FOTOS;
+const KIT = (cls, extra = "") => `<div class="${cls} kitbg" role="img" aria-label="Potes de Domy" style="background-image:url('${F.kit}');${extra}"></div>`;
 const IMGERR = `onerror="this.style.visibility='hidden'"`;
 function toast(m){ const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
 function wa(msg){ return `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg || "Oi! Preciso de ajuda com o app Domy+")}`; }
@@ -357,7 +360,7 @@ function showOnb(step){
   if (step === 1) {
     OB.protocolo ??= !!S.protocolo;
     b.innerHTML = `<div class="h1">O que você comprou, ${esc(OB.nome)}?</div><p class="sub" style="margin:8px 0 16px">Assim a gente calcula sua rotina e te avisa antes do Domy acabar.</p>
-      <div class="kits3">${[1,2,3,4,5,6].map(n => `<button class="kc ${OB.potes===n?"on":""}" data-v="${n}"><img src="${n===1?F.pote:F.kit}" alt="" style="object-position:${n===1?"center":"left center"}" ${IMGERR}>${n} pote${n>1?"s":""}<small>${n*30} dias</small></button>`).join("")}</div>
+      <div class="kits3">${[1,2,3,4,5,6].map(n => `<button class="kc ${OB.potes===n?"on":""}" data-v="${n}">${n===1 ? `<img src="${F.pote}" alt="" style="object-position:center" ${IMGERR}>` : KIT("kimg")}${n} pote${n>1?"s":""}<small>${n*30} dias</small></button>`).join("")}</div>
       <div class="h3" style="margin:18px 0 8px">Você também levou:</div>
       <button class="opt ${OB.protocolo?"on":""}" id="optProto" style="width:100%"><img class="thumb" src="${F.retrato}" style="object-position:center top" alt="" ${IMGERR}><span>Protocolo Barriga Desinchada 21 Dias<small>Cardápio e missão diária no app</small></span></button>
       <div class="field" style="margin-top:16px"><label for="ini">Quando você começou (ou vai começar) a tomar?</label><input type="date" id="ini" value="${OB.inicio||todayKey()}"></div>
@@ -423,14 +426,14 @@ function vHoje(){
   const avisa = j.resta <= CONFIG.AVISO_RECOMPRA_DIAS;
   const fases = j.dia <= 7 ? "3 a 7 dias: mais disposição" : j.dia <= 30 ? "14 a 30 dias: apetite e inchaço sob controle" : "Mantendo a leveza";
   $("#view").innerHTML = `
-  <div class="top"><img class="top-ph" src="${F.kit}" alt="" ${IMGERR}><div class="logo">domy<b>+</b></div><div class="hi">${saud}, ${esc(pf.nome)}!</div><div class="sub">Dia ${j.dia} de ${j.total} da sua rotina · ${fases}</div></div>
+  <div class="top">${KIT("top-ph")}<div class="logo">domy<b>+</b></div><div class="hi">${saud}, ${esc(pf.nome)}!</div><div class="sub">Dia ${j.dia} de ${j.total} da sua rotina · ${fases}</div></div>
   <div class="wrap lift">
     <div class="card row" style="gap:16px">
       <svg class="ring" viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="36"/><circle class="fg" cx="42" cy="42" r="36" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 42 42)"/><text x="42" y="49" text-anchor="middle">${pct}%</text></svg>
       <div style="flex:1"><div class="h3">Seu dia de hoje</div><div class="small" style="margin:2px 0 8px">${pct === 100 ? "Dia completo! Orgulho de você 🎉" : "Complete os hábitos para fechar o dia"}</div>
       <span class="chip">🔥 ${seq} dia${seq===1?"":"s"} seguido${seq===1?"":"s"} de Domy</span></div>
     </div>
-    ${avisa ? `<div class="alert"><img class="thumb" src="${F.kit}" alt="" ${IMGERR}><div style="flex:1"><b>${j.resta === 0 ? "Seu Domy acabou" : `Seu Domy acaba em ${j.resta} dia${j.resta>1?"s":""}`}</b><span class="small" style="color:var(--plum-2)">Não pare agora: quem interrompe perde o ritmo.${CONFIG.CUPOM_RECOMPRA ? ` Use o cupom <b style="display:inline">${esc(CONFIG.CUPOM_RECOMPRA)}</b>.` : ""}</span></div><button class="btn sm" id="goKits">Garantir</button></div>` : ""}
+    ${avisa ? `<div class="alert">${KIT("thumb")}<div style="flex:1"><b>${j.resta === 0 ? "Seu Domy acabou" : `Seu Domy acaba em ${j.resta} dia${j.resta>1?"s":""}`}</b><span class="small" style="color:var(--plum-2)">Não pare agora: quem interrompe perde o ritmo.${CONFIG.CUPOM_RECOMPRA ? ` Use o cupom <b style="display:inline">${esc(CONFIG.CUPOM_RECOMPRA)}</b>.` : ""}</span></div><button class="btn sm" id="goKits">Garantir</button></div>` : ""}
     <div class="card">
       <div class="h3" style="margin-bottom:4px">Hábitos do dia</div>
       ${task("dose","💗","Tomar meu Domy",`Seu horário: ${esc(pf.horario)}`)}
@@ -589,7 +592,7 @@ function vMais(){
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   $("#view").innerHTML = `<div class="wrap">
     <div class="h1" style="margin-bottom:14px">Mais</div>
-    <div class="card"><div class="row between"><img class="thumb" src="${F.kit}" alt="" ${IMGERR}><div style="flex:1"><div class="h3">Meu Domy</div><div class="small">${pf.potes} pote${pf.potes>1?"s":""} · ${j.resta} dia${j.resta===1?"":"s"} restante${j.resta===1?"":"s"}</div></div><button class="btn sm" id="kits">Recomprar</button></div>
+    <div class="card"><div class="row between">${KIT("thumb")}<div style="flex:1"><div class="h3">Meu Domy</div><div class="small">${pf.potes} pote${pf.potes>1?"s":""} · ${j.resta} dia${j.resta===1?"":"s"} restante${j.resta===1?"":"s"}</div></div><button class="btn sm" id="kits">Recomprar</button></div>
       <div class="bar" style="margin-top:12px"><i style="width:${Math.min(100, (j.dia/j.total)*100)}%"></i></div></div>
     <div class="card">
       <button class="task" style="width:100%;text-align:left" id="lembrete"><div class="ic">⏰</div><div class="tx"><b>Lembrete diário do Domy</b><span>Adicionar ao calendário do celular (${esc(pf.horario)})</span></div><span>›</span></button>
@@ -609,8 +612,8 @@ function vMais(){
   $("#reset").onclick = () => { if (confirm("Apagar todos os seus registros deste aparelho?")) { localStorage.removeItem(K); document.cookie = K + "=; max-age=0; path=/"; location.reload(); } };
 }
 function abrirKits(){
-  sheet(`<img class="ph-hero" style="aspect-ratio:2;object-position:left center;margin-bottom:14px" src="${F.kit}" alt="Domy" ${IMGERR}><div class="h2" style="margin-bottom:4px">Continue sua rotina</div><p class="sub" style="margin-bottom:16px">Quem mantém o Domy todos os dias sente mais a diferença. Escolha seu kit:</p>
-    ${CONFIG.KITS.map(k => `<a class="kit ${k.best?"best":""}" href="${k.link}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><img class="thumb" src="${k.potes===1?F.pote:F.kit}" style="object-position:${k.potes===1?"center":"left center"}" alt="" ${IMGERR}><span><b style="display:block">${k.potes} pote${k.potes>1?"s":""}</b><span class="small">${k.dias} dias</span></span><span class="p"><b>${k.preco}</b><span>${k.porPote}</span></span></a>`).join("")}
+  sheet(`<img class="ph-hero" style="aspect-ratio:2;object-position:62% center;margin-bottom:14px" src="${F.sorriso}" alt="Domy" ${IMGERR}><div class="h2" style="margin-bottom:4px">Continue sua rotina</div><p class="sub" style="margin-bottom:16px">Quem mantém o Domy todos os dias sente mais a diferença. Escolha seu kit:</p>
+    ${CONFIG.KITS.map(k => `<a class="kit ${k.best?"best":""}" href="${k.link}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${k.potes===1 ? `<img class="thumb" src="${F.pote}" style="object-position:center" alt="" ${IMGERR}>` : KIT("thumb")}<span><b style="display:block">${k.potes} pote${k.potes>1?"s":""}</b><span class="small">${k.dias} dias</span></span><span class="p"><b>${k.preco}</b><span>${k.porPote}</span></span></a>`).join("")}
     ${CONFIG.CUPOM_RECOMPRA ? `<div class="card" style="background:#FFF8D6;box-shadow:none;text-align:center">Cupom de cliente: <b>${esc(CONFIG.CUPOM_RECOMPRA)}</b></div>` : ""}
     <p class="small" style="text-align:center">Frete grátis para todo o Brasil.</p>`);
 }
