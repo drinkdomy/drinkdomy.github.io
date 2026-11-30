@@ -228,6 +228,9 @@ details.faq p{margin-top:6px;font-size:14px;color:var(--plum-2)}
 .bcirc.in{transform:scale(1.9)}.bcirc.hold{transform:scale(1.9)}.bcirc.out{transform:scale(.8)}
 .li{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .li:last-child{border:0}.li .chk{width:24px;height:24px}.li.ok span:last-child{text-decoration:line-through;color:var(--muted)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.duo>*{width:100%;aspect-ratio:.84;border-radius:16px;object-fit:cover;box-shadow:var(--shadow);background-color:var(--blush)}
+.duo .dk{background-size:auto 104%;background-position:1% 50%}
 .kitbig{width:100%;aspect-ratio:1.7;border-radius:20px;margin-bottom:14px;box-shadow:var(--shadow)}
 .kit .kph{width:78px;height:78px;border-radius:14px;flex:none;object-fit:cover}
 .alert .kph{width:64px;height:64px;border-radius:14px;flex:none}
@@ -995,7 +998,7 @@ function vMais(){
   $("#reset").onclick = () => { if (confirm("Apagar todos os seus registros deste aparelho?")) { localStorage.removeItem(K); document.cookie = K + "=; max-age=0; path=/"; location.reload(); } };
 }
 function abrirKits(){
-  sheet(`${KIT("kitbig")}<div class="h2" style="margin-bottom:4px">Continue sua rotina</div><p class="sub" style="margin-bottom:16px">Quem mantém o Domy todos os dias sente mais a diferença. Escolha seu kit:</p>
+  sheet(`<div class="duo">${KIT("dk")}<img src="${F.pote}" alt="Domy" ${IMGERR}></div><div class="h2" style="margin-bottom:4px">Continue sua rotina</div><p class="sub" style="margin-bottom:16px">Quem mantém o Domy todos os dias sente mais a diferença. Escolha seu kit:</p>
     ${CONFIG.KITS.map(k => `<a class="kit ${k.best?"best":""}" href="${k.link}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${k.potes===1 ? `<img class="kph" src="${F.pote}" style="object-position:center" alt="1 pote de Domy" ${IMGERR}>` : KIT("kph")}<span><b style="display:block">${k.potes} pote${k.potes>1?"s":""}</b><span class="small">${k.dias} dias</span></span><span class="p"><b>${k.preco}</b><span>${k.porPote}</span></span></a>`).join("")}
     ${CONFIG.CUPOM_RECOMPRA ? `<div class="card" style="background:#FFF8D6;box-shadow:none;text-align:center">Cupom de cliente: <b>${esc(CONFIG.CUPOM_RECOMPRA)}</b></div>` : ""}
     <p class="small" style="text-align:center">Frete grátis para todo o Brasil.</p>`);
