@@ -64,10 +64,10 @@ Suba as pastas por FTP / gerenciador de arquivos na raiz do WordPress, por exemp
 ### 3.1 Criar os produtos
 | Produto na B4you | Preço | Entrega |
 |---|---|---|
-| App Domy+ | R$ 27,90 | Digital: e-mail com link e código (ver 3.5) |
+| App Domy+ | R$ 27,90 | Digital: e-mail com o link do app (ver 3.5) |
 | Domy 2 potes (oferta pós-compra) | R$ 247,00 | Físico, frete grátis |
 | Domy 1 pote (oferta pós-compra) | R$ 127,00 | Físico, frete grátis |
-| Protocolo Barriga Desinchada 21 Dias | R$ 47,00 | Digital: e-mail com link e código (ver 3.5) |
+| Protocolo Barriga Desinchada 21 Dias | R$ 47,00 | Digital: e-mail com o link do app (ver 3.5) |
 
 ### 3.2 Order bump (no checkout dos kits Domy)
 Adicione o produto **App Domy+** como order bump em todas as ofertas de potes (1, 2 e 3 potes).
@@ -105,21 +105,20 @@ var CONFIG = {
 - **Parâmetros da URL:** tudo o que a B4you mandar na URL (id da venda etc.) é repassado automaticamente para os links de SIM e NÃO.
 
 ### 3.5 E-mails de entrega (produtos digitais)
-Os links abaixo já usam o endereço publicado.
+O app abre direto, **sem código e sem senha**. Na primeira vez, ele pergunta o nome, o que a pessoa comprou (quantidade de potes e se levou o Protocolo), o foco e o horário. Tudo fica salvo no celular (armazenamento do navegador + cookie de 400 dias).
 
-**App Domy+ (order bump, e também para quem comprar o upsell ou o downsell, que incluem o app):**
+**App Domy+ (order bump, upsell e downsell):**
 ```
 Seu App Domy+ está liberado! 💗
-Toque no link para abrir: https://drinkdomy.github.io/app/?acesso=DOMY2026
-Ou abra https://drinkdomy.github.io/app/ e digite o código: DOMY2026
+Toque no link para abrir: https://drinkdomy.github.io/app/
 Dica: adicione o app à tela inicial do celular para abrir com um toque.
 ```
 
 **Protocolo 21 Dias:**
 ```
 Seu Protocolo Barriga Desinchada 21 Dias está liberado! 🎉
-Toque no link: https://drinkdomy.github.io/app/?acesso=DOMY2026&protocolo=DESINCHA21
-O link já libera o app Domy+ e o Protocolo. Se pedir código, use: DESINCHA21
+Toque no link: https://drinkdomy.github.io/app/?protocolo=1
+O link já abre o app com o Protocolo liberado.
 ```
 
 ---
@@ -129,17 +128,16 @@ Bloco `CONFIG` no início do `<script>`:
 
 | Campo | O que é |
 |---|---|
-| `CODIGOS_APP` | Códigos que liberam o app (padrão `DOMY2026`) |
-| `CODIGOS_PROTOCOLO` | Códigos que liberam o Protocolo (padrão `DESINCHA21`) |
+| `FOTOS` | Fotos reais do produto usadas no app (links do site da Domy) |
 | `CHECKOUT_PROTOCOLO` | Link de checkout do Protocolo (vendido dentro do app para quem ainda não tem) |
 | `KITS` | Preços e links de checkout de 1, 2 e 3 potes (botão **Recomprar**) |
 | `CUPOM_RECOMPRA` | Cupom exibido no aviso de recompra (opcional) |
 | `WHATSAPP` / `INSTAGRAM` | Suporte e rede social |
 | `AVISO_RECOMPRA_DIAS` | Quantos dias antes de acabar o Domy o app mostra o aviso de recompra (padrão 7) |
 
-**O que o app faz:** código de acesso → cadastro em 4 passos (nome, foco, nº de potes e data de início, horário) → aba **Hoje** (dose, água, hábitos, inchaço e fome, dica e receita do dia, aviso de recompra) → **Receitas** (26) → **21 Dias** (bloqueado até comprar) → **Evolução** (peso, cintura, últimos 7 dias) → **Mais** (lembrete no calendário, instalar na tela inicial, suporte, recompra).
+**O que o app faz:** abre direto → cadastro em 4 passos (nome; o que comprou: potes, Protocolo e data de início; foco; horário e medidas) → aba **Hoje** (dose, água, hábitos, inchaço e fome, dica e receita do dia, aviso de recompra) → **Receitas** (26) → **21 Dias** (bloqueado até comprar) → **Evolução** (peso, cintura, últimos 7 dias) → **Mais** (lembrete no calendário, instalar na tela inicial, suporte, recompra).
 
-Os dados da cliente ficam salvos só no celular dela (nada vai para servidor).
+Os dados da cliente ficam salvos só no celular dela, no armazenamento do navegador, com uma cópia do cadastro em cookie (nada vai para servidor).
 
 ---
 
@@ -148,13 +146,12 @@ Os dados da cliente ficam salvos só no celular dela (nada vai para servidor).
 - [ ] Colar o `LINK_SIM` de cada página (upsell, downsell, cross-sell)
 - [ ] Ajustar `LINK_NAO` se as páginas não ficarem em pastas vizinhas
 - [ ] Preencher `KITS`, `CHECKOUT_PROTOCOLO`, `WHATSAPP` e `INSTAGRAM` no app
-- [ ] Trocar os códigos `DOMY2026` / `DESINCHA21` se quiser códigos próprios
 - [ ] Colocar o `WHATSAPP` real na página `obrigado/`
 - [ ] Definir se haverá garantia nos potes (`GARANTIA_DIAS`). Hoje a página de vendas não informa garantia, por isso vem desligado. No Protocolo vem ligado com 7 dias (prazo de arrependimento de produto digital).
 - [ ] (Opcional) `META_PIXEL_ID` nas páginas
 - [ ] Testar uma compra completa no celular
 
 ## 6. Cuidados
-- **Códigos de acesso:** a liberação é simples, feita no próprio app. Serve para infoproduto de ticket baixo, mas quem tiver o código consegue abrir. Se vazar, troque o código e reenvie para as compradoras.
+- **Sem bloqueio:** o app e o Protocolo abrem para qualquer pessoa que tenha o link ou marque que comprou o Protocolo. Foi uma escolha para facilitar o acesso. Se o link circular, quem não comprou também consegue usar.
 - **Promessas:** as páginas falam de rotina, saciedade, inchaço e leveza, sem prometer emagrecimento garantido. Mantenha essa linha também nos anúncios, para evitar reprovação no Meta e problemas com a Anvisa.
 - **Fotos do produto:** as páginas usam as fotos reais hospedadas em `drinkdomy.com.br/wp-content/uploads/2026/04/`. Se alguma foto for trocada ou apagada no site, ela some da página (o upsell e o downsell mostram um pote desenhado no lugar).
