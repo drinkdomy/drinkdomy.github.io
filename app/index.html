@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Domy+ | Sua rotina Domy</title>
+<meta name="description" content="Domy+: o app da sua rotina com o drink Domy. Dose do dia, água, receitas, evolução e o Protocolo 21 Dias.">
+<meta name="theme-color" content="#EE4E86">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Domy+">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#EE4E86; --pink-d:#D33A71; --pink-2:#FF8FB3; --blush:#FFF1F6; --blush-2:#FFE3EE;
+  --plum:#3B1530; --plum-2:#6E4060; --muted:#9A7A8E; --lemon:#FFE45C; --lemon-d:#F5C900;
+  --green:#14A660; --line:#F3D7E3; --white:#fff; --r:18px;
+  --shadow:0 6px 24px rgba(238,78,134,.14);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--blush);color:var(--plum);font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.45}
+body{min-height:100vh;max-width:520px;margin:0 auto;position:relative}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select{font-family:inherit;font-size:16px;color:var(--plum)}
+a{color:var(--pink-d)}
+.hide{display:none!important}
+.wrap{padding:18px 18px calc(96px + var(--safe-b))}
+.h1{font-size:24px;font-weight:800;line-height:1.15;letter-spacing:-.3px}
+.h2{font-size:18px;font-weight:700;line-height:1.2}
+.h3{font-size:15px;font-weight:700}
+.sub{color:var(--plum-2);font-size:14px}
+.small{font-size:12.5px;color:var(--muted)}
+.card{background:#fff;border-radius:var(--r);padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 18px;border-radius:14px;font-weight:700;font-size:15.5px;background:var(--pink);color:#fff;box-shadow:0 6px 16px rgba(238,78,134,.35);transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:#fff;color:var(--pink-d);border:2px solid var(--pink);box-shadow:none}
+.btn.lemon{background:var(--lemon);color:var(--plum);box-shadow:0 6px 16px rgba(245,201,0,.35)}
+.btn.green{background:var(--green);box-shadow:0 6px 16px rgba(20,166,96,.3)}
+.btn.sm{padding:10px 14px;font-size:14px;width:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--blush-2);color:var(--pink-d);font-size:12.5px;font-weight:600}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:600;font-size:13.5px;margin-bottom:6px}
+.field input,.field select{width:100%;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;outline:none}
+.field input:focus,.field select:focus{border-color:var(--pink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;text-align:left;font-weight:600}
+.opt .em{font-size:22px}
+.opt.on{border-color:var(--pink);background:var(--blush)}
+.opt small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+
+/* topo */
+.top{background:linear-gradient(150deg,var(--pink) 0%,#F7699A 55%,var(--pink-2) 100%);color:#fff;padding:22px 18px 70px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.16)}
+.top .logo{font-weight:800;font-size:20px;letter-spacing:-.5px;position:relative;z-index:1}
+.top .logo b{color:var(--lemon)}
+.top .hi{font-size:22px;font-weight:700;margin-top:12px;position:relative;z-index:1}
+.top .sub{color:rgba(255,255,255,.9);position:relative;z-index:1}
+.lift{margin-top:-52px;position:relative;z-index:2}
+
+/* progresso */
+.ring{width:84px;height:84px;flex:none}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:var(--blush-2)}
+.ring .fg{stroke:var(--pink);stroke-linecap:round;transition:stroke-dashoffset .5s}
+.ring text{font-weight:800;font-size:20px;fill:var(--plum)}
+.bar{height:9px;background:var(--blush-2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--pink-2));border-radius:99px;transition:width .4s}
+
+/* checklist */
+.task{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.task .ic{width:42px;height:42px;border-radius:12px;background:var(--blush);display:grid;place-items:center;font-size:21px;flex:none}
+.task .tx{flex:1;min-width:0}
+.task .tx b{display:block;font-size:14.5px}
+.task .tx span{font-size:12.5px;color:var(--muted)}
+.chk{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--pink-2);display:grid;place-items:center;flex:none;transition:.15s}
+.chk.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.chk svg{width:16px;height:16px;opacity:0}
+.chk.on svg{opacity:1}
+.water{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.water button{width:26px;height:32px;border-radius:6px 6px 9px 9px;border:2px solid #9ED3F5;background:#fff;position:relative;overflow:hidden}
+.water button.on{background:linear-gradient(#BFE6FF,#6EC1F2);border-color:#6EC1F2}
+.scale{display:flex;gap:6px;margin-top:8px}
+.scale button{flex:1;padding:8px 0;border-radius:10px;background:var(--blush);font-size:18px;border:2px solid transparent}
+.scale button.on{border-color:var(--pink);background:#fff}
+
+/* banner recompra */
+.alert{background:linear-gradient(120deg,var(--lemon),#FFF3A6);border-radius:var(--r);padding:14px 16px;margin-bottom:14px;display:flex;gap:12px;align-items:center}
+.alert .em{font-size:28px}
+.alert b{display:block}
+
+/* receitas */
+.tabs-h{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.tabs-h::-webkit-scrollbar{display:none}
+.tabs-h button{flex:none;padding:8px 14px;border-radius:99px;background:#fff;font-weight:600;font-size:13.5px;border:2px solid var(--line)}
+.tabs-h button.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+.rc{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow);text-align:left;width:100%}
+.rc .th{width:62px;height:62px;border-radius:14px;display:grid;place-items:center;font-size:30px;flex:none}
+.rc .tx{flex:1;min-width:0}
+.rc b{display:block;font-size:14.5px;line-height:1.25}
+.rc span{font-size:12px;color:var(--muted)}
+.fav{font-size:20px;padding:4px}
+.sheet{position:fixed;inset:0;background:rgba(59,21,48,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fd .2s}
+.sheet .in{background:#fff;width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 20px calc(24px + var(--safe-b));animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+.sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.sheet ul,.sheet ol{padding-left:20px;margin:6px 0 14px}
+.sheet li{margin-bottom:6px}
+.hero-em{height:120px;border-radius:18px;display:grid;place-items:center;font-size:64px;margin-bottom:14px}
+
+/* protocolo */
+.lock{text-align:center;padding:24px 18px}
+.lock .em{font-size:52px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}
+.days button{aspect-ratio:1;border-radius:12px;background:var(--blush);font-weight:700;font-size:14px;border:2px solid transparent}
+.days button.done{background:var(--pink);color:#fff}
+.days button.cur{border-color:var(--pink)}
+.days button.lockd{opacity:.4}
+.phase{font-size:12px;font-weight:700;color:var(--pink-d);text-transform:uppercase;letter-spacing:.6px}
+.meal{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.meal:last-child{border:0}
+.meal b{min-width:74px;font-size:13px;color:var(--pink-d)}
+.meal span{font-size:13.5px}
+
+/* evolução */
+.chart{width:100%;height:170px}
+.stat{background:#fff;box-shadow:var(--shadow);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:20px;font-weight:800}
+.stat span{font-size:12px;color:var(--muted)}
+.hist{font-size:13.5px}
+.hist div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+
+/* kits */
+.kit{border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;background:#fff}
+.kit.best{border-color:var(--pink);background:var(--blush);position:relative}
+.kit.best:before{content:"MAIS ECONÔMICO";position:absolute;top:-10px;left:14px;background:var(--pink);color:#fff;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px}
+.kit .p{margin-left:auto;text-align:right}
+.kit .p b{display:block;font-size:17px}
+.kit .p span{font-size:11.5px;color:var(--muted)}
+
+/* nav */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#fff;display:flex;justify-content:space-around;padding:8px 6px calc(8px + var(--safe-b));box-shadow:0 -4px 20px rgba(59,21,48,.08);z-index:40;border-radius:20px 20px 0 0}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);padding:4px 8px;border-radius:12px;min-width:58px}
+.nav button svg{width:24px;height:24px}
+.nav button.on{color:var(--pink)}
+
+/* gate / onboarding */
+.gate{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:28px 22px;background:linear-gradient(170deg,var(--pink) 0%,#F7699A 45%,var(--blush) 45.2%)}
+.gate .box{background:#fff;border-radius:24px;padding:24px 20px;box-shadow:var(--shadow)}
+.gate .brand{color:#fff;text-align:center;margin-bottom:22px}
+.gate .brand .logo{font-size:40px;font-weight:800;letter-spacing:-1px}
+.gate .brand .logo b{color:var(--lemon)}
+.err{color:#C62828;font-size:13px;margin-top:-6px;margin-bottom:10px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--pink)}
+.toast{position:fixed;left:50%;bottom:calc(90px + var(--safe-b));transform:translateX(-50%);background:var(--plum);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:600;z-index:90;animation:fd .2s;max-width:90%;text-align:center}
+.disc{font-size:11.5px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.5}
+.ios-tip{background:var(--blush);border-radius:14px;padding:12px;font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<!-- ================== TELA: CÓDIGO DE ACESSO ================== -->
+<section id="gate" class="gate hide">
+  <div class="brand">
+    <div class="logo">domy<b>+</b></div>
+    <div style="opacity:.95">O app da sua rotina Domy</div>
+  </div>
+  <div class="box">
+    <div class="h2" style="margin-bottom:6px">Bem-vinda ao Domy+ 💗</div>
+    <p class="sub" style="margin-bottom:16px">Digite o código de acesso que chegou no seu e-mail de compra.</p>
+    <div class="field">
+      <label for="code">Código de acesso</label>
+      <input id="code" autocomplete="off" autocapitalize="characters" placeholder="Ex.: DOMY2026">
+    </div>
+    <div id="codeErr" class="err hide">Código não encontrado. Confira o e-mail da compra ou fale com o suporte.</div>
+    <button class="btn" id="codeBtn">Liberar meu app</button>
+    <p class="small" style="text-align:center;margin-top:14px">Não achou o código? <a href="#" id="gateHelp">Fale com o suporte</a></p>
+  </div>
+</section>
+
+<!-- ================== TELA: ONBOARDING ================== -->
+<section id="onb" class="hide">
+  <div class="wrap" style="padding-bottom:30px">
+    <div class="steps" id="obSteps"><i></i><i></i><i></i><i></i></div>
+    <div id="obBody"></div>
+  </div>
+</section>
+
+<!-- ================== APP ================== -->
+<main id="app" class="hide">
+  <div id="view"></div>
+  <nav class="nav" id="nav">
+    <button data-t="hoje" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Hoje</button>
+    <button data-t="receitas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1.5 18h-7z"/><path d="M7.4 8h9.2"/><path d="M14 3l2-2"/></svg>Receitas</button>
+    <button data-t="protocolo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>21 Dias</button>
+    <button data-t="evolucao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg>Evolução</button>
+    <button data-t="mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mais</button>
+  </nav>
+</main>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO — edite só este bloco
+   ===================================================================== */
+const CONFIG = {
+  // Códigos que liberam o app (envie no e-mail de entrega da B4you).
+  // Link direto que já libera: https://SEUDOMINIO/app/?acesso=DOMY2026
+  CODIGOS_APP: ["DOMY2026"],
+  // Códigos que liberam o Protocolo 21 Dias (cross-sell).
+  // Link direto: https://SEUDOMINIO/app/?acesso=DOMY2026&protocolo=DESINCHA21
+  CODIGOS_PROTOCOLO: ["DESINCHA21"],
+
+  // Checkout B4you do Protocolo 21 Dias (para quem ainda não comprou)
+  CHECKOUT_PROTOCOLO: "https://checkout.b4you.com.br/COLE-AQUI-PROTOCOLO",
+  PRECO_PROTOCOLO: "R$ 47,00",
+
+  // Kits para recompra (links de checkout B4you de cada kit)
+  KITS: [
+    { potes: 1, dias: 30, preco: "R$ 197,00", porPote: "R$ 197,00 o pote", link: "https://checkout.b4you.com.br/COLE-AQUI-1-POTE" },
+    { potes: 2, dias: 60, preco: "R$ 347,00", porPote: "R$ 173,50 o pote", link: "https://checkout.b4you.com.br/3rfActPlx2/3Steps" },
+    { potes: 3, dias: 90, preco: "R$ 497,00", porPote: "R$ 165,67 o pote", link: "https://checkout.b4you.com.br/COLE-AQUI-3-POTES", best: true }
+  ],
+  CUPOM_RECOMPRA: "",            // ex.: "VOLTEI10" (aparece no aviso de recompra; deixe "" para esconder)
+  WHATSAPP: "5511999999999",     // só números, com DDI 55
+  INSTAGRAM: "https://www.instagram.com/",
+  AVISO_RECOMPRA_DIAS: 7          // mostra o aviso quando faltarem X dias para acabar o Domy
+};
+/* ===================================================================== */
+
+const K = "domyplus_v1";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayKey = (d = new Date()) => { const z = new Date(d.getTime() - d.getTimezoneOffset()*60000); return z.toISOString().slice(0,10); };
+const daysBetween = (a, b) => Math.floor((new Date(b+"T12:00:00") - new Date(a+"T12:00:00")) / 86400000);
+const fmtDate = k => { const [y,m,d] = k.split("-"); return `${d}/${m}`; };
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+
+let S;
+function load(){ try { S = JSON.parse(localStorage.getItem(K)) || {}; } catch(e){ S = {}; }
+  S.dias ??= {}; S.medidas ??= []; S.proto ??= { feitos:{} }; S.favs ??= []; }
+function save(){ try { localStorage.setItem(K, JSON.stringify(S)); } catch(e){} }
+function toast(m){ const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+function wa(msg){ return `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg || "Oi! Preciso de ajuda com o app Domy+")}`; }
+
+/* ---------------- RECEITAS ---------------- */
+const CATS = [
+  { id:"todas", nome:"Todas" }, { id:"drinks", nome:"Drinks" }, { id:"smoothies", nome:"Smoothies" },
+  { id:"cafe", nome:"Café da manhã" }, { id:"doces", nome:"Doces leves" }, { id:"refeicoes", nome:"Refeições leves" }, { id:"favs", nome:"♥ Favoritas" }
+];
+const BG = { drinks:"#FFE3EE", smoothies:"#FFF3C4", cafe:"#FDEBD8", doces:"#F6E1FF", refeicoes:"#DFF5E6" };
+const R = [
+ { id:1, cat:"drinks", em:"🍋", nome:"Pink Lemonade clássico", tempo:"2 min", ing:["1 dose de Domy","300 ml de água bem gelada","Gelo à vontade","2 rodelas de limão-siciliano","Folhas de hortelã"], modo:["Coloque o Domy na coqueteleira com a água e agite por 15 segundos.","Sirva num copo com gelo, limão e hortelã."], dica:"Tome de manhã, antes do café: ajuda a começar o dia hidratada." },
+ { id:2, cat:"drinks", em:"🍓", nome:"Soda rosa de morango", tempo:"3 min", ing:["1 dose de Domy","250 ml de água com gás gelada","3 morangos amassados","Gelo"], modo:["Amasse os morangos no fundo do copo.","Misture o Domy em um pouco de água sem gás e junte ao copo.","Complete com água com gás e gelo."], dica:"Substitui o refrigerante da tarde sem açúcar." },
+ { id:3, cat:"drinks", em:"🌺", nome:"Chá gelado de hibisco com Domy", tempo:"10 min", ing:["1 dose de Domy","1 colher (sopa) de flor de hibisco","300 ml de água","Canela em pau (opcional)","Gelo"], modo:["Ferva a água, desligue e abafe o hibisco (e a canela) por 5 minutos.","Coe, deixe esfriar e misture o Domy.","Sirva com bastante gelo."], dica:"Faça 1 litro de chá e guarde na geladeira para a semana." },
+ { id:4, cat:"drinks", em:"🥥", nome:"Domy com água de coco", tempo:"2 min", ing:["1 dose de Domy","300 ml de água de coco gelada","Gelo"], modo:["Agite tudo na coqueteleira e sirva."], dica:"Ótimo depois do treino ou em dias muito quentes." },
+ { id:5, cat:"drinks", em:"🍉", nome:"Refresco de melancia e limão", tempo:"4 min", ing:["1 dose de Domy","1 fatia média de melancia sem sementes","Suco de ½ limão","150 ml de água gelada","Gelo"], modo:["Bata a melancia com a água e o limão.","Misture o Domy e sirva com gelo, sem coar."], dica:"A melancia é rica em água e deixa o drink ainda mais refrescante." },
+ { id:6, cat:"drinks", em:"🫚", nome:"Drink leveza: gengibre e hortelã", tempo:"3 min", ing:["1 dose de Domy","300 ml de água gelada","3 rodelas finas de gengibre","Folhas de hortelã","Gelo"], modo:["Macere o gengibre e a hortelã no copo.","Junte o Domy batido com a água e o gelo."], dica:"Bom para depois de refeições mais pesadas." },
+ { id:7, cat:"drinks", em:"🍊", nome:"Spritz rosa sem álcool", tempo:"3 min", ing:["1 dose de Domy","150 ml de água tônica zero","100 ml de água gelada","2 rodelas de laranja","Gelo"], modo:["Misture o Domy na água.","Num copo de vinho com gelo, junte a mistura, a tônica e a laranja."], dica:"Para o happy hour: fica bonito e não pesa." },
+ { id:8, cat:"drinks", em:"🫐", nome:"Domy com frutas vermelhas", tempo:"3 min", ing:["1 dose de Domy","300 ml de água gelada","Um punhado de frutas vermelhas congeladas"], modo:["Agite o Domy com a água.","Sirva com as frutas congeladas no lugar do gelo."], dica:"As frutas vão descongelando e dando sabor." },
+ { id:9, cat:"smoothies", em:"🍓", nome:"Smoothie de morango cremoso", tempo:"5 min", ing:["1 dose de Domy","1 pote (170 g) de iogurte natural","6 morangos congelados","100 ml de água ou leite","1 colher (chá) de chia"], modo:["Bata tudo no liquidificador até ficar cremoso."], dica:"Bom café da manhã: tem proteína do iogurte e dá saciedade." },
+ { id:10, cat:"smoothies", em:"🥬", nome:"Smoothie verde com abacaxi", tempo:"5 min", ing:["1 dose de Domy","1 folha de couve sem talo","2 rodelas de abacaxi","Suco de ½ limão","250 ml de água gelada","Gelo"], modo:["Bata tudo e sirva na hora."], dica:"Se for a primeira vez com couve, comece com meia folha." },
+ { id:11, cat:"smoothies", em:"🫐", nome:"Smoothie de frutas vermelhas e aveia", tempo:"5 min", ing:["1 dose de Domy","1 xícara de frutas vermelhas congeladas","2 colheres (sopa) de aveia em flocos","1 pote de iogurte natural","100 ml de água"], modo:["Bata tudo até ficar liso."], dica:"Pode ser o lanche da tarde para segurar até o jantar." },
+ { id:12, cat:"smoothies", em:"🧡", nome:"Smoothie de mamão e laranja", tempo:"4 min", ing:["1 dose de Domy","1 fatia de mamão papaia","Suco de 1 laranja","1 colher (chá) de linhaça","Gelo"], modo:["Bata tudo e tome logo em seguida."], dica:"Mamão, laranja e linhaça ajudam o intestino a funcionar." },
+ { id:13, cat:"smoothies", em:"🍍", nome:"Smoothie de abacaxi com hortelã", tempo:"4 min", ing:["1 dose de Domy","3 rodelas de abacaxi","Folhas de hortelã","1 pote de iogurte natural","Gelo"], modo:["Bata tudo e sirva gelado."], dica:"O abacaxi combina muito com o sabor pink lemonade." },
+ { id:14, cat:"cafe", em:"🥣", nome:"Parfait rosa de iogurte", tempo:"5 min", ing:["1 pote de iogurte natural ou grego sem açúcar","½ dose de Domy","1 colher (sopa) de chia","4 morangos picados","1 colher (sopa) de granola sem açúcar"], modo:["Misture o Domy no iogurte.","Monte em camadas: iogurte, morango, chia e granola por cima."], dica:"Pode deixar montado na geladeira na noite anterior." },
+ { id:15, cat:"cafe", em:"🌙", nome:"Overnight oats rosa", tempo:"5 min + geladeira", ing:["4 colheres (sopa) de aveia","1 pote de iogurte natural","½ dose de Domy","100 ml de leite ou bebida vegetal","1 colher (chá) de chia","Frutas por cima"], modo:["Misture tudo num pote com tampa.","Deixe na geladeira de um dia para o outro.","De manhã, cubra com frutas."], dica:"Café da manhã pronto para quem sai cedo." },
+ { id:16, cat:"cafe", em:"🍮", nome:"Pudim de chia pink lemonade", tempo:"5 min + 4 h", ing:["3 colheres (sopa) de chia","200 ml de leite ou bebida vegetal","½ dose de Domy","Raspas de limão"], modo:["Misture tudo e mexa de novo após 10 minutos.","Leve à geladeira por 4 horas ou de um dia para o outro."], dica:"A chia é rica em fibras e ajuda na saciedade." },
+ { id:17, cat:"cafe", em:"🥞", nome:"Panqueca de banana com cobertura rosa", tempo:"10 min", ing:["1 banana madura","2 ovos","2 colheres (sopa) de aveia","Cobertura: 3 colheres (sopa) de iogurte + ¼ de dose de Domy"], modo:["Amasse a banana e misture com os ovos e a aveia.","Doure em frigideira antiaderente untada, dos dois lados.","Cubra com o iogurte misturado ao Domy."], dica:"Rende 3 panquequinhas." },
+ { id:18, cat:"doces", em:"🍧", nome:"Gelatina rosa de Domy", tempo:"10 min + 3 h", ing:["1 envelope de gelatina incolor sem sabor","500 ml de água","2 doses de Domy"], modo:["Hidrate e dissolva a gelatina conforme a embalagem.","Misture o restante da água fria com o Domy e junte à gelatina.","Distribua em potinhos e leve à geladeira por 3 horas."], dica:"Rende 4 potinhos: sobremesa pronta para a semana." },
+ { id:19, cat:"doces", em:"🍦", nome:"Picolé de iogurte e morango", tempo:"10 min + 6 h", ing:["2 potes de iogurte natural","1 dose de Domy","8 morangos picados"], modo:["Misture o iogurte com o Domy.","Coloque os morangos nas forminhas e complete com o iogurte.","Congele por pelo menos 6 horas."], dica:"Para a vontade de doce à noite." },
+ { id:20, cat:"doces", em:"🍨", nome:"Mousse rosa de iogurte grego", tempo:"10 min + 2 h", ing:["2 potes de iogurte grego sem açúcar","1 dose de Domy","½ envelope de gelatina incolor hidratada","Raspas de limão"], modo:["Bata o iogurte com o Domy.","Junte a gelatina dissolvida e misture bem.","Leve à geladeira por 2 horas e finalize com as raspas."], dica:"Textura de mousse, com proteína do iogurte." },
+ { id:21, cat:"doces", em:"🍉", nome:"Sorbet de melancia", tempo:"5 min + 3 h", ing:["3 xícaras de melancia em cubos congelada","1 dose de Domy","Suco de ½ limão"], modo:["Congele a melancia em cubos.","Bata no processador com o Domy e o limão até virar sorbet.","Sirva na hora ou volte ao congelador por 1 hora."], dica:"Doce só da fruta, sem açúcar adicionado." },
+ { id:22, cat:"doces", em:"🍋", nome:"Granita de limão Domy", tempo:"5 min + 3 h", ing:["2 doses de Domy","500 ml de água","Suco de 1 limão","Hortelã"], modo:["Misture tudo e coloque numa travessa rasa no congelador.","A cada 40 minutos, raspe com um garfo. Repita 3 ou 4 vezes."], dica:"Raspadinha refrescante para dias quentes." },
+ { id:23, cat:"refeicoes", em:"🥗", nome:"Salada de frango com molho de iogurte", tempo:"15 min", ing:["120 g de frango grelhado em tiras","Folhas verdes à vontade","Pepino e tomate","Molho: 3 colheres (sopa) de iogurte natural, limão, sal, salsinha"], modo:["Monte as folhas, o pepino e o tomate.","Junte o frango.","Misture os ingredientes do molho e regue na hora de servir."], dica:"Prato leve, com proteína e fibra: segura a fome até o jantar." },
+ { id:24, cat:"refeicoes", em:"🍳", nome:"Omelete de espinafre e queijo branco", tempo:"10 min", ing:["2 ovos","1 xícara de espinafre","30 g de queijo branco","Sal, pimenta e orégano"], modo:["Refogue rapidamente o espinafre.","Bata os ovos com os temperos e despeje por cima.","Junte o queijo, tampe e deixe firmar."], dica:"Jantar rápido e leve." },
+ { id:25, cat:"refeicoes", em:"🎃", nome:"Sopa de abóbora com gengibre", tempo:"30 min", ing:["500 g de abóbora cabotiá","½ cebola","1 dente de alho","1 pedaço pequeno de gengibre","600 ml de água","Sal e cheiro-verde"], modo:["Refogue cebola, alho e gengibre.","Junte a abóbora e a água e cozinhe até amolecer.","Bata no liquidificador e acerte o sal."], dica:"Rende 3 porções: congele em potes." },
+ { id:26, cat:"refeicoes", em:"🐟", nome:"Peixe assado com legumes", tempo:"30 min", ing:["1 filé de tilápia ou merluza","Abobrinha, cenoura e brócolis","Limão, alho, azeite, sal e ervas"], modo:["Tempere o peixe com limão, alho e sal.","Coloque numa assadeira com os legumes e um fio de azeite.","Asse a 200 °C por 20 a 25 minutos."], dica:"Tudo numa assadeira só: pouca louça." }
+];
+
+/* ---------------- PROTOCOLO 21 DIAS ---------------- */
+const FASES = [
+  { nome:"Fase 1 · Desinchar", desc:"Hidratação, menos sal e menos ultraprocessados." },
+  { nome:"Fase 2 · Saciedade", desc:"Proteína e fibra em todas as refeições para a fome não mandar." },
+  { nome:"Fase 3 · Leveza que fica", desc:"Hábitos para manter o resultado depois dos 21 dias." }
+];
+const P = [
+ { t:"Ponto de partida", m:"Tire uma foto de frente e de lado e registre peso e cintura na aba Evolução.", c:["Pink Lemonade Domy + 2 ovos mexidos","Arroz, feijão, frango grelhado e salada à vontade","Iogurte natural com morango","Omelete de espinafre"], d:"A foto do dia 1 é a sua melhor prova no dia 21. Não pule." },
+ { t:"Água na frente", m:"Beba 8 copos de água hoje. Deixe uma garrafa sempre à vista.", c:["Smoothie de morango cremoso","Peixe assado com legumes","1 fruta + 1 punhado de castanhas","Sopa de abóbora com gengibre"], d:"Quando o corpo bebe pouca água, ele tende a reter mais líquido." },
+ { t:"Caça ao sal escondido", m:"Leia o rótulo de 3 produtos da sua casa e veja o sódio.", c:["Parfait rosa de iogurte","Salada de frango com molho de iogurte","Domy com água de coco","Omelete com legumes"], d:"Embutidos, temperos prontos e salgadinhos concentram muito sódio." },
+ { t:"Troca do refrigerante", m:"Troque refrigerante ou suco de caixinha pelo drink Domy.", c:["Overnight oats rosa","Carne moída magra com abobrinha, arroz e salada","Soda rosa de morango","Sopa de legumes"], d:"Essa troca sozinha corta muito açúcar da semana." },
+ { t:"Mastigue devagar", m:"Faça o almoço durar pelo menos 20 minutos, sem celular.", c:["Pudim de chia pink lemonade","Frango, purê de abóbora e salada","Iogurte com chia","Peixe com legumes"], d:"Comer rápido faz engolir ar e dá aquela sensação de estufamento." },
+ { t:"Caminhada leve", m:"Caminhe 20 minutos depois de uma refeição.", c:["Pink Lemonade + tapioca com ovo","Arroz, feijão, peixe e salada","Smoothie verde com abacaxi","Omelete de espinafre"], d:"Movimento ajuda o intestino e a circulação." },
+ { t:"Revisão da semana 1", m:"Registre peso, cintura e como está o inchaço (1 a 5).", c:["Smoothie de mamão e laranja","Livre consciente: o prato que você gosta, em porção normal","Gelatina rosa de Domy","Sopa de abóbora"], d:"Uma refeição livre por semana é parte do plano, não uma falha." },
+ { t:"Proteína no café", m:"Inclua proteína no café da manhã (ovo, iogurte, queijo branco).", c:["2 ovos + Pink Lemonade Domy","Frango, arroz integral, feijão e legumes","Iogurte grego com frutas","Omelete com queijo branco"], d:"Proteína no início do dia ajuda a segurar a fome até o almoço." },
+ { t:"Metade do prato verde", m:"No almoço e no jantar, encha metade do prato com salada e legumes.", c:["Parfait rosa","Peixe, arroz e muita salada","Domy com frutas vermelhas","Salada de frango com molho de iogurte"], d:"Volume com poucas calorias: você come bastante e fica leve." },
+ { t:"Lanche planejado", m:"Deixe o lanche da tarde pronto antes de sair de casa.", c:["Overnight oats rosa","Carne magra, purê de abóbora e salada","Smoothie de frutas vermelhas e aveia","Sopa de legumes com frango"], d:"A fome da tarde é a hora mais comum de ataque ao doce." },
+ { t:"Fome ou vontade?", m:"Antes de beliscar, beba um copo de água e espere 10 minutos.", c:["Smoothie de morango cremoso","Arroz, feijão, frango e salada","Picolé de iogurte e morango","Omelete de espinafre"], d:"Se a vontade passar, era tédio ou ansiedade, não fome." },
+ { t:"Fibra em dobro", m:"Coma pelo menos 2 frutas e 1 colher de chia ou linhaça hoje.", c:["Pudim de chia","Peixe com legumes e arroz integral","Mamão com linhaça","Sopa de abóbora"], d:"Fibra com água é o combo do intestino em dia." },
+ { t:"Sono conta", m:"Desligue as telas 30 minutos antes de dormir.", c:["Pink Lemonade + ovos mexidos","Frango, feijão, arroz e salada","Iogurte com frutas","Salada morna de legumes com ovo"], d:"Dormir mal costuma aumentar a fome no dia seguinte." },
+ { t:"Revisão da semana 2", m:"Registre peso, cintura e nota de fome (1 a 5).", c:["Smoothie verde","Livre consciente","Mousse rosa de iogurte grego","Sopa de legumes"], d:"Compare com o dia 7: a nota de fome caiu?" },
+ { t:"Marmita da semana", m:"Prepare 3 marmitas de almoço para os próximos dias.", c:["Overnight oats rosa","Marmita: frango, arroz, feijão e legumes","Domy com água de coco","Omelete com legumes"], d:"Quem tem comida pronta come melhor sem esforço." },
+ { t:"Doce sem culpa", m:"Faça uma receita da categoria Doces leves.", c:["Parfait rosa","Peixe assado com legumes","Sorbet de melancia","Salada de frango"], d:"Ter um doce planejado evita o ataque ao chocolate." },
+ { t:"Mais passos", m:"Bata 7.000 passos hoje (use o contador do celular).", c:["Smoothie de mamão e laranja","Carne magra, arroz e salada","Granita de limão Domy","Sopa de abóbora"], d:"Escada em vez de elevador também conta." },
+ { t:"Restaurante sem drama", m:"Se comer fora, escolha grelhado e salada e peça o molho à parte.", c:["2 ovos + Pink Lemonade","Prato feito: grelhado, arroz, feijão e salada","Iogurte natural","Omelete de espinafre"], d:"Não precisa evitar a vida social. Precisa escolher bem." },
+ { t:"Seu cardápio coringa", m:"Anote 3 cafés, 3 almoços e 3 jantares que funcionaram para você.", c:["Seu café coringa","Seu almoço coringa","Smoothie de frutas vermelhas","Seu jantar coringa"], d:"Esse é o seu plano depois do protocolo." },
+ { t:"Rotina Domy fixa", m:"Escolha o horário fixo do seu Domy e ative o lembrete na aba Mais.", c:["Overnight oats rosa","Frango, arroz integral e legumes","Pink Lemonade Domy","Sopa de legumes"], d:"Constância vale mais que intensidade." },
+ { t:"Dia 21: compare!", m:"Tire as fotos de novo, registre peso e cintura e compare com o dia 1.", c:["Seu café coringa","Seu almoço preferido do protocolo","Gelatina rosa de Domy","Seu jantar coringa"], d:"Comemore cada centímetro. E continue: os próximos 21 dias ficam mais fáceis." }
+];
+
+/* ---------------- INICIALIZAÇÃO ---------------- */
+load();
+(function readParams(){
+  const q = new URLSearchParams(location.search);
+  const a = (q.get("acesso") || "").trim().toUpperCase();
+  const p = (q.get("protocolo") || "").trim().toUpperCase();
+  if (a && CONFIG.CODIGOS_APP.includes(a)) S.acesso = true;
+  if (p && CONFIG.CODIGOS_PROTOCOLO.includes(p)) { S.protocolo = true; S.acesso = true; }
+  save();
+  if (a || p) history.replaceState(null, "", location.pathname);
+})();
+
+function boot(){
+  ["gate","onb","app"].forEach(id => $("#"+id).classList.add("hide"));
+  if (!S.acesso) return showGate();
+  if (!S.perfil) return showOnb(0);
+  $("#app").classList.remove("hide");
+  go(S.tab || "hoje");
+}
+
+/* ---------------- GATE ---------------- */
+function showGate(){
+  $("#gate").classList.remove("hide");
+  $("#gateHelp").href = wa("Oi! Comprei o app Domy+ e não encontrei meu código de acesso.");
+  $("#codeBtn").onclick = () => {
+    const v = $("#code").value.trim().toUpperCase();
+    if (CONFIG.CODIGOS_APP.includes(v)) { S.acesso = true; save(); boot(); }
+    else if (CONFIG.CODIGOS_PROTOCOLO.includes(v)) { S.acesso = true; S.protocolo = true; save(); boot(); }
+    else $("#codeErr").classList.remove("hide");
+  };
+  $("#code").onkeydown = e => { if (e.key === "Enter") $("#codeBtn").click(); };
+}
+
+/* ---------------- ONBOARDING ---------------- */
+let OB = {};
+function showOnb(step){
+  $("#onb").classList.remove("hide");
+  [...$("#obSteps").children].forEach((el,i) => el.classList.toggle("on", i <= step));
+  const b = $("#obBody");
+  if (step === 0) {
+    b.innerHTML = `<div style="text-align:center;font-size:54px;margin:10px 0">💗</div>
+      <div class="h1" style="text-align:center">Seu Domy agora tem um app</div>
+      <p class="sub" style="text-align:center;margin:10px 0 24px">Em 1 minuto a gente monta a sua rotina: dose do dia, água, receitas e acompanhamento.</p>
+      <div class="field"><label for="nome">Como você quer ser chamada?</label><input id="nome" placeholder="Seu primeiro nome" maxlength="24" value="${esc(OB.nome||"")}"></div>
+      <button class="btn" id="n0">Começar</button>`;
+    $("#n0").onclick = () => { const n = $("#nome").value.trim(); if (!n) { $("#nome").focus(); return; } OB.nome = n; showOnb(1); };
+  }
+  if (step === 1) {
+    const ob = [["desinchar","🎈","Desinchar a barriga","Menos estufamento no fim do dia"],["fome","🍽️","Controlar a fome","Menos beliscos e ataques de doce"],["intestino","🌿","Regular o intestino","Ir ao banheiro com regularidade"],["peso","⚖️","Perder medidas","Ver a balança e a fita mudarem"]];
+    b.innerHTML = `<div class="h1">Qual é o seu foco principal, ${esc(OB.nome)}?</div><p class="sub" style="margin:8px 0 18px">A gente ajusta as dicas para você.</p>
+      <div class="opts">${ob.map(o => `<button class="opt ${OB.objetivo===o[0]?"on":""}" data-v="${o[0]}"><span class="em">${o[1]}</span><span>${o[2]}<small>${o[3]}</small></span></button>`).join("")}</div>
+      <button class="btn" id="n1" style="margin-top:18px">Continuar</button>`;
+    b.querySelectorAll(".opt").forEach(x => x.onclick = () => { OB.objetivo = x.dataset.v; b.querySelectorAll(".opt").forEach(y => y.classList.toggle("on", y === x)); });
+    $("#n1").onclick = () => { if (!OB.objetivo) return toast("Escolha uma opção"); showOnb(2); };
+  }
+  if (step === 2) {
+    b.innerHTML = `<div class="h1">Quantos potes de Domy você tem?</div><p class="sub" style="margin:8px 0 18px">Assim a gente te avisa antes de acabar.</p>
+      <div class="opts">${[1,2,3,4,5,6].map(n => `<button class="opt ${OB.potes===n?"on":""}" data-v="${n}"><span class="em">🫙</span><span>${n} pote${n>1?"s":""}<small>${n*30} dias de rotina</small></span></button>`).join("")}</div>
+      <div class="field" style="margin-top:16px"><label for="ini">Quando você começou (ou vai começar)?</label><input type="date" id="ini" value="${OB.inicio||todayKey()}"></div>
+      <button class="btn" id="n2">Continuar</button>`;
+    b.querySelectorAll(".opt").forEach(x => x.onclick = () => { OB.potes = +x.dataset.v; b.querySelectorAll(".opt").forEach(y => y.classList.toggle("on", y === x)); });
+    $("#n2").onclick = () => { if (!OB.potes) return toast("Escolha quantos potes"); OB.inicio = $("#ini").value || todayKey(); showOnb(3); };
+  }
+  if (step === 3) {
+    b.innerHTML = `<div class="h1">Último passo ✨</div><p class="sub" style="margin:8px 0 18px">Horário da dose e o seu ponto de partida. Peso e cintura são opcionais.</p>
+      <div class="field"><label for="hor">Horário do seu Domy</label><input type="time" id="hor" value="${OB.horario||"08:00"}"></div>
+      <div class="grid2"><div class="field"><label for="p0">Peso (kg)</label><input id="p0" inputmode="decimal" placeholder="Ex.: 72,5"></div>
+      <div class="field"><label for="c0">Cintura (cm)</label><input id="c0" inputmode="decimal" placeholder="Ex.: 84"></div></div>
+      <button class="btn" id="n3">Criar minha rotina</button>
+      <p class="disc">O Domy+ é um app de rotina e hábitos. Não substitui orientação de médico ou nutricionista.</p>`;
+    $("#n3").onclick = () => {
+      OB.horario = $("#hor").value || "08:00";
+      const p = parseFloat(($("#p0").value||"").replace(",", ".")), c = parseFloat(($("#c0").value||"").replace(",", "."));
+      S.perfil = { ...OB, criado: todayKey() };
+      if (p || c) S.medidas.push({ data: todayKey(), peso: p || null, cintura: c || null });
+      save(); toast(`Rotina criada, ${OB.nome}! 💗`); boot();
+    };
+  }
+  window.scrollTo(0,0);
+}
+
+/* ---------------- NAV ---------------- */
+$("#nav").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(b.dataset.t); });
+function go(t){
+  S.tab = t; save();
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  ({ hoje: vHoje, receitas: vReceitas, protocolo: vProto, evolucao: vEvol, mais: vMais })[t]();
+  window.scrollTo(0,0);
+}
+
+/* ---------------- HOJE ---------------- */
+function dia(k = todayKey()){ return S.dias[k] ??= { dose:false, agua:0, proteina:false, mov:false, fibra:false, inchaco:0, fome:0 }; }
+function pctDia(d){ const items = [d.dose, d.agua >= 8, d.proteina, d.mov, d.fibra]; return Math.round(items.filter(Boolean).length / items.length * 100); }
+function sequencia(){ let n = 0, d = new Date(); for (;;) { const k = todayKey(d); if (S.dias[k]?.dose) { n++; d.setDate(d.getDate()-1); } else if (n === 0 && k === todayKey()) { d.setDate(d.getDate()-1); if (!S.dias[todayKey(d)]?.dose) break; } else break; } return n; }
+function jornada(){ const pf = S.perfil, total = pf.potes * 30, dd = Math.max(0, daysBetween(pf.inicio, todayKey())) + 1; return { dia: Math.min(dd, total), total, resta: Math.max(0, total - dd + 1) }; }
+const DICAS = {
+  desinchar: ["Hoje, troque um alimento industrializado por um natural.","Água gelada com Domy no meio da tarde ajuda a não confundir sede com fome.","Caminhar 10 minutos depois do almoço ajuda a aliviar o estufamento."],
+  fome: ["Proteína no café da manhã segura a fome até o almoço.","Antes de beliscar, beba um copo de água e espere 10 minutos.","Deixe o lanche da tarde pronto antes de sair de casa."],
+  intestino: ["Fibra só funciona com água: capriche nos copos hoje.","Mamão, ameixa e chia são aliados do intestino.","Tente ir ao banheiro sempre no mesmo horário, sem pressa."],
+  peso: ["Metade do prato com salada e legumes: volume sem pesar.","Pese-se sempre no mesmo dia da semana, de manhã.","Constância vence intensidade. Uma rotina boa todo dia vale mais que um dia perfeito."]
+};
+function vHoje(){
+  const pf = S.perfil, d = dia(), pct = pctDia(d), j = jornada(), seq = sequencia();
+  const h = new Date().getHours(), saud = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
+  const dicas = DICAS[pf.objetivo] || DICAS.desinchar, dica = dicas[(j.dia - 1) % dicas.length];
+  const C = 2 * Math.PI * 36, off = C * (1 - pct/100);
+  const avisa = j.resta <= CONFIG.AVISO_RECOMPRA_DIAS;
+  const fases = j.dia <= 7 ? "3 a 7 dias: mais disposição" : j.dia <= 30 ? "14 a 30 dias: apetite e inchaço sob controle" : "Mantendo a leveza";
+  $("#view").innerHTML = `
+  <div class="top"><div class="logo">domy<b>+</b></div><div class="hi">${saud}, ${esc(pf.nome)}!</div><div class="sub">Dia ${j.dia} de ${j.total} da sua rotina · ${fases}</div></div>
+  <div class="wrap lift">
+    <div class="card row" style="gap:16px">
+      <svg class="ring" viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="36"/><circle class="fg" cx="42" cy="42" r="36" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 42 42)"/><text x="42" y="49" text-anchor="middle">${pct}%</text></svg>
+      <div style="flex:1"><div class="h3">Seu dia de hoje</div><div class="small" style="margin:2px 0 8px">${pct === 100 ? "Dia completo! Orgulho de você 🎉" : "Complete os hábitos para fechar o dia"}</div>
+      <span class="chip">🔥 ${seq} dia${seq===1?"":"s"} seguido${seq===1?"":"s"} de Domy</span></div>
+    </div>
+    ${avisa ? `<div class="alert"><span class="em">🫙</span><div style="flex:1"><b>${j.resta === 0 ? "Seu Domy acabou" : `Seu Domy acaba em ${j.resta} dia${j.resta>1?"s":""}`}</b><span class="small" style="color:var(--plum-2)">Não pare agora: quem interrompe perde o ritmo.${CONFIG.CUPOM_RECOMPRA ? ` Use o cupom <b style="display:inline">${esc(CONFIG.CUPOM_RECOMPRA)}</b>.` : ""}</span></div><button class="btn sm" id="goKits">Garantir</button></div>` : ""}
+    <div class="card">
+      <div class="h3" style="margin-bottom:4px">Hábitos do dia</div>
+      ${task("dose","💗","Tomar meu Domy",`Seu horário: ${esc(pf.horario)}`)}
+      <div class="task"><div class="ic">💧</div><div class="tx"><b>Água: ${d.agua}/8 copos</b><span>Toque nos copos para marcar</span>
+        <div class="water">${Array.from({length:8},(_,i)=>`<button aria-label="copo ${i+1}" data-w="${i+1}" class="${i<d.agua?"on":""}"></button>`).join("")}</div></div></div>
+      ${task("proteina","🥚","Proteína no café da manhã","Ovo, iogurte ou queijo branco")}
+      ${task("fibra","🍓","2 frutas ou 1 colher de chia","Fibra para o intestino")}
+      ${task("mov","👟","20 minutos de movimento","Caminhada já conta")}
+    </div>
+    <div class="card">
+      <div class="h3">Como você está hoje?</div>
+      <div class="small" style="margin-top:8px">Inchaço</div>
+      <div class="scale" data-k="inchaco">${["😌","🙂","😐","😕","🎈"].map((e,i)=>`<button data-v="${i+1}" class="${d.inchaco===i+1?"on":""}" aria-label="inchaço ${i+1}">${e}</button>`).join("")}</div>
+      <div class="row between small" style="margin-top:3px"><span>Nada</span><span>Muito</span></div>
+      <div class="small" style="margin-top:12px">Fome / vontade de beliscar</div>
+      <div class="scale" data-k="fome">${["😌","🙂","😐","😋","🍩"].map((e,i)=>`<button data-v="${i+1}" class="${d.fome===i+1?"on":""}" aria-label="fome ${i+1}">${e}</button>`).join("")}</div>
+      <div class="row between small" style="margin-top:3px"><span>Tranquila</span><span>Muita</span></div>
+    </div>
+    <div class="card" style="background:linear-gradient(120deg,#fff,var(--blush))"><div class="chip" style="margin-bottom:8px">💡 Dica do dia</div><div>${esc(dica)}</div></div>
+    <button class="card row" style="width:100%;text-align:left" id="recDia"><span style="font-size:34px">${R[(j.dia-1)%R.length].em}</span><span style="flex:1"><span class="small">Receita do dia</span><b style="display:block">${esc(R[(j.dia-1)%R.length].nome)}</b></span><span style="color:var(--pink);font-weight:700">Ver ›</span></button>
+    ${!S.protocolo ? `<button class="card row" style="width:100%;text-align:left;border:2px dashed var(--pink-2)" id="goProto"><span style="font-size:34px">📅</span><span style="flex:1"><b style="display:block">Protocolo Barriga Desinchada 21 Dias</b><span class="small">Cardápio e missão diária para acelerar sua rotina</span></span><span style="color:var(--pink);font-weight:700">›</span></button>` : ""}
+  </div>`;
+  document.querySelectorAll("[data-task]").forEach(el => el.onclick = () => { const k = el.dataset.task; d[k] = !d[k]; save(); if (k === "dose" && d[k]) toast("Domy do dia ✔️ Arrasou!"); vHoje(); });
+  document.querySelectorAll("[data-w]").forEach(el => el.onclick = () => { const n = +el.dataset.w; d.agua = d.agua === n ? n - 1 : n; save(); vHoje(); });
+  document.querySelectorAll(".scale").forEach(sc => sc.onclick = e => { const b = e.target.closest("button"); if (!b) return; d[sc.dataset.k] = +b.dataset.v; save(); vHoje(); });
+  $("#recDia").onclick = () => abrirReceita(R[(j.dia-1)%R.length].id);
+  $("#goKits") && ($("#goKits").onclick = abrirKits);
+  $("#goProto") && ($("#goProto").onclick = () => go("protocolo"));
+  function task(k, em, t, s){ return `<button class="task" style="width:100%;text-align:left" data-task="${k}"><div class="ic">${em}</div><div class="tx"><b>${t}</b><span>${s}</span></div><div class="chk ${d[k]?"on":""}">${CHECK}</div></button>`; }
+}
+
+/* ---------------- RECEITAS ---------------- */
+let catSel = "todas";
+function vReceitas(){
+  const list = R.filter(r => catSel === "todas" || (catSel === "favs" ? S.favs.includes(r.id) : r.cat === catSel));
+  $("#view").innerHTML = `<div class="wrap">
+    <div class="h1" style="margin-bottom:4px">Receitas com Domy</div><p class="sub" style="margin-bottom:14px">${R.length} ideias de drinks, smoothies, doces leves e refeições.</p>
+    <div class="tabs-h">${CATS.map(c => `<button data-c="${c.id}" class="${catSel===c.id?"on":""}">${c.nome}</button>`).join("")}</div>
+    ${list.length ? list.map(r => `<div class="rc"><button class="th" style="background:${BG[r.cat]}" data-r="${r.id}">${r.em}</button><button class="tx" style="text-align:left" data-r="${r.id}"><b>${esc(r.nome)}</b><span>⏱ ${r.tempo}</span></button><button class="fav" data-f="${r.id}" aria-label="favoritar">${S.favs.includes(r.id)?"❤️":"🤍"}</button></div>`).join("")
+      : `<div class="card" style="text-align:center"><div style="font-size:40px">🤍</div><p class="sub">Toque no coração de uma receita para salvar aqui.</p></div>`}
+  </div>`;
+  document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { catSel = b.dataset.c; vReceitas(); });
+  document.querySelectorAll("[data-r]").forEach(b => b.onclick = () => abrirReceita(+b.dataset.r));
+  document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { const id = +b.dataset.f; S.favs = S.favs.includes(id) ? S.favs.filter(x => x !== id) : [...S.favs, id]; save(); vReceitas(); });
+}
+function sheet(html){ const s = document.createElement("div"); s.className = "sheet"; s.innerHTML = `<div class="in"><div class="grab"></div>${html}</div>`; s.onclick = e => { if (e.target === s || e.target.closest("[data-close]")) s.remove(); }; document.body.appendChild(s); return s; }
+function abrirReceita(id){
+  const r = R.find(x => x.id === id);
+  sheet(`<div class="hero-em" style="background:${BG[r.cat]}">${r.em}</div>
+    <div class="h2">${esc(r.nome)}</div><div class="small" style="margin:4px 0 14px">⏱ ${r.tempo}</div>
+    <div class="h3">Ingredientes</div><ul>${r.ing.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+    <div class="h3">Modo de preparo</div><ol>${r.modo.map(i => `<li>${esc(i)}</li>`).join("")}</ol>
+    <div class="card" style="background:var(--blush);box-shadow:none">💡 ${esc(r.dica)}</div>
+    <button class="btn sec" data-close>Fechar</button>`);
+}
+
+/* ---------------- PROTOCOLO ---------------- */
+let protoSel = null;
+function vProto(){
+  if (!S.protocolo) {
+    $("#view").innerHTML = `<div class="wrap"><div class="card lock">
+      <div class="em">🔒</div>
+      <div class="h1" style="margin:8px 0">Protocolo Barriga Desinchada 21 Dias</div>
+      <p class="sub" style="margin-bottom:16px">Um passo a passo de 21 dias para usar junto com o Domy: cardápio simples de cada dia, uma missão diária e dicas para desinchar, controlar a fome e criar leveza que fica.</p>
+      <div style="text-align:left;margin-bottom:18px">
+        ${["21 cardápios prontos com comida de verdade","Uma missão por dia, de 5 minutos","3 fases: desinchar, saciedade e leveza","Revisões semanais com suas medidas"].map(x => `<div class="row" style="margin-bottom:8px"><span class="chk on" style="width:24px;height:24px">${CHECK}</span><span>${x}</span></div>`).join("")}
+      </div>
+      <a class="btn lemon" href="${CONFIG.CHECKOUT_PROTOCOLO}" target="_blank" rel="noopener">Quero o Protocolo por ${esc(CONFIG.PRECO_PROTOCOLO)}</a>
+      <button class="btn sec" style="margin-top:10px" id="haveCode">Já comprei, tenho o código</button>
+    </div></div>`;
+    $("#haveCode").onclick = () => {
+      const s = sheet(`<div class="h2" style="margin-bottom:10px">Liberar Protocolo</div><div class="field"><label for="pc">Código do protocolo</label><input id="pc" autocapitalize="characters" placeholder="Código do e-mail"></div><div id="pcErr" class="err hide">Código inválido.</div><button class="btn" id="pcBtn">Liberar</button>`);
+      s.querySelector("#pcBtn").onclick = () => { const v = s.querySelector("#pc").value.trim().toUpperCase(); if (CONFIG.CODIGOS_PROTOCOLO.includes(v)) { S.protocolo = true; S.proto.inicio ??= todayKey(); save(); s.remove(); toast("Protocolo liberado! 🎉"); vProto(); } else s.querySelector("#pcErr").classList.remove("hide"); };
+    };
+    return;
+  }
+  S.proto.inicio ??= todayKey(); save();
+  const atual = Math.min(21, Math.max(1, daysBetween(S.proto.inicio, todayKey()) + 1));
+  const sel = protoSel || atual, p = P[sel-1], fase = FASES[Math.floor((sel-1)/7)];
+  const feitos = Object.keys(S.proto.feitos).length;
+  $("#view").innerHTML = `<div class="wrap">
+    <div class="h1">Protocolo 21 Dias</div><p class="sub">Você está no dia ${atual} · ${feitos}/21 missões concluídas</p>
+    <div class="bar" style="margin:10px 0 4px"><i style="width:${feitos/21*100}%"></i></div>
+    <div class="days">${P.map((_,i) => { const n = i+1; return `<button data-d="${n}" class="${S.proto.feitos[n]?"done":""} ${n===sel?"cur":""} ${n>atual?"lockd":""}">${n}</button>`; }).join("")}</div>
+    <div class="card">
+      <div class="phase">${fase.nome}</div><div class="small" style="margin-bottom:10px">${fase.desc}</div>
+      <div class="h2" style="margin-bottom:10px">Dia ${sel}: ${esc(p.t)}</div>
+      <div class="card" style="background:var(--blush);box-shadow:none;margin-bottom:12px"><b>🎯 Missão do dia</b><div style="margin-top:4px">${esc(p.m)}</div></div>
+      <div class="h3" style="margin-bottom:4px">Cardápio sugerido</div>
+      ${["Café","Almoço","Lanche","Jantar"].map((n,i) => `<div class="meal"><b>${n}</b><span>${esc(p.c[i])}</span></div>`).join("")}
+      <div class="small" style="margin-top:6px">Tome seu Domy no horário de sempre. Ajuste as porções à sua fome.</div>
+      <div class="card" style="background:#FFF8D6;box-shadow:none;margin:14px 0 12px">💡 ${esc(p.d)}</div>
+      ${sel > atual ? `<button class="btn sec" disabled style="opacity:.6">Libera no dia ${sel}</button>` :
+        `<button class="btn ${S.proto.feitos[sel]?"sec":""}" id="feito">${S.proto.feitos[sel] ? "✔️ Missão concluída" : "Concluí a missão de hoje"}</button>`}
+    </div>
+    <p class="disc">O protocolo traz orientações gerais de hábitos. Gestantes, lactantes e pessoas com condições de saúde devem consultar um profissional.</p>
+  </div>`;
+  document.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { const n = +b.dataset.d; if (n > atual) return toast(`O dia ${n} libera no dia ${n} do protocolo`); protoSel = n; vProto(); });
+  $("#feito") && ($("#feito").onclick = () => { if (S.proto.feitos[sel]) delete S.proto.feitos[sel]; else { S.proto.feitos[sel] = todayKey(); toast(sel === 21 ? "Protocolo concluído! 🏆" : "Missão concluída! 💗"); } save(); vProto(); });
+}
+
+/* ---------------- EVOLUÇÃO ---------------- */
+function vEvol(){
+  const M = [...S.medidas].sort((a,b) => a.data.localeCompare(b.data));
+  const pesos = M.filter(m => m.peso), cint = M.filter(m => m.cintura);
+  const dif = (arr, k) => arr.length > 1 ? (arr[arr.length-1][k] - arr[0][k]) : null;
+  const dp = dif(pesos, "peso"), dc = dif(cint, "cintura");
+  const fmtDif = (v, u) => v === null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(1).replace(".", ",")} ${u}`;
+  const last7 = Array.from({length:7}, (_,i) => { const d = new Date(); d.setDate(d.getDate() - (6-i)); const k = todayKey(d); return { k, v: S.dias[k] }; });
+  const doses = Object.values(S.dias).filter(d => d.dose).length;
+  $("#view").innerHTML = `<div class="wrap">
+    <div class="h1" style="margin-bottom:12px">Sua evolução</div>
+    <div class="grid2" style="margin-bottom:14px">
+      <div class="stat"><b>${fmtDif(dp, "kg")}</b><span>Peso desde o início</span></div>
+      <div class="stat"><b>${fmtDif(dc, "cm")}</b><span>Cintura desde o início</span></div>
+      <div class="stat"><b>${doses}</b><span>Doses de Domy</span></div>
+      <div class="stat"><b>${sequencia()}</b><span>Dias seguidos</span></div>
+    </div>
+    <div class="card"><div class="row between"><div class="h3">Peso</div><button class="btn sm" id="addM">+ Registrar</button></div>${chart(pesos.map(m => ({ x: m.data, y: m.peso })), "kg")}</div>
+    <div class="card"><div class="h3">Cintura</div>${chart(cint.map(m => ({ x: m.data, y: m.cintura })), "cm")}</div>
+    <div class="card"><div class="h3" style="margin-bottom:8px">Últimos 7 dias</div>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:11px">
+      ${last7.map(({k,v}) => `<div><div style="height:58px;display:flex;align-items:flex-end;justify-content:center"><div style="width:16px;border-radius:6px;background:${v?.dose?"var(--pink)":"var(--blush-2)"};height:${Math.max(8, v ? pctDia(v) * .58 : 8)}px"></div></div><div class="small">${fmtDate(k)}</div><div>${v?.inchaco ? ["😌","🙂","😐","😕","🎈"][v.inchaco-1] : "·"}</div></div>`).join("")}
+      </div><div class="small" style="margin-top:8px">Barras = hábitos do dia (rosa = tomou Domy). Emoji = inchaço.</div></div>
+    ${M.length ? `<div class="card hist"><div class="h3" style="margin-bottom:4px">Histórico</div>${M.slice().reverse().map((m,i) => `<div><span>${fmtDate(m.data)}</span><span>${m.peso ? String(m.peso).replace(".", ",")+" kg" : "—"} · ${m.cintura ? String(m.cintura).replace(".", ",")+" cm" : "—"}</span></div>`).join("")}</div>` : ""}
+  </div>`;
+  $("#addM").onclick = () => {
+    const s = sheet(`<div class="h2" style="margin-bottom:12px">Registrar medidas</div>
+      <div class="grid2"><div class="field"><label for="mp">Peso (kg)</label><input id="mp" inputmode="decimal" placeholder="72,5"></div><div class="field"><label for="mc">Cintura (cm)</label><input id="mc" inputmode="decimal" placeholder="84"></div></div>
+      <p class="small" style="margin-bottom:12px">Dica: pese-se de manhã, em jejum, sempre no mesmo dia da semana.</p><button class="btn" id="ms">Salvar</button>`);
+    s.querySelector("#ms").onclick = () => {
+      const p = parseFloat((s.querySelector("#mp").value||"").replace(",", ".")), c = parseFloat((s.querySelector("#mc").value||"").replace(",", "."));
+      if (!p && !c) return toast("Preencha peso ou cintura");
+      const k = todayKey(), ex = S.medidas.find(m => m.data === k);
+      if (ex) { if (p) ex.peso = p; if (c) ex.cintura = c; } else S.medidas.push({ data:k, peso:p||null, cintura:c||null });
+      save(); s.remove(); toast("Medidas salvas 💗"); vEvol();
+    };
+  };
+}
+function chart(pts, u){
+  if (pts.length < 2) return `<div class="small" style="padding:22px 0;text-align:center">${pts.length ? `Primeiro registro: ${String(pts[0].y).replace(".", ",")} ${u}. Registre de novo na próxima semana para ver o gráfico.` : "Registre suas medidas para ver o gráfico."}</div>`;
+  const W = 320, H = 150, pad = 26, ys = pts.map(p => p.y), mn = Math.min(...ys), mx = Math.max(...ys), rg = (mx - mn) || 1;
+  const X = i => pad + i * (W - pad*2) / (pts.length - 1), Y = v => 16 + (1 - (v - mn) / rg) * (H - 46);
+  const d = pts.map((p,i) => `${i?"L":"M"}${X(i).toFixed(1)},${Y(p.y).toFixed(1)}`).join(" ");
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="gráfico de ${u}">
+    <defs><linearGradient id="g${u}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#EE4E86" stop-opacity=".28"/><stop offset="1" stop-color="#EE4E86" stop-opacity="0"/></linearGradient></defs>
+    <path d="${d} L${X(pts.length-1)},${H-30} L${X(0)},${H-30} Z" fill="url(#g${u})"/>
+    <path d="${d}" fill="none" stroke="#EE4E86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    ${pts.map((p,i) => `<circle cx="${X(i)}" cy="${Y(p.y)}" r="4.5" fill="#fff" stroke="#EE4E86" stroke-width="2.5"/>${i===0||i===pts.length-1?`<text x="${X(i)}" y="${Y(p.y)-10}" text-anchor="middle" font-size="11" font-weight="700" fill="#3B1530">${String(p.y).replace(".", ",")}</text>`:""}<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="10" fill="#9A7A8E">${fmtDate(p.x)}</text>`).join("")}
+  </svg>`;
+}
+
+/* ---------------- MAIS ---------------- */
+let deferredInstall = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; });
+function vMais(){
+  const pf = S.perfil, j = jornada();
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  $("#view").innerHTML = `<div class="wrap">
+    <div class="h1" style="margin-bottom:14px">Mais</div>
+    <div class="card"><div class="row between"><div><div class="h3">Meu Domy</div><div class="small">${pf.potes} pote${pf.potes>1?"s":""} · ${j.resta} dia${j.resta===1?"":"s"} restante${j.resta===1?"":"s"}</div></div><button class="btn sm" id="kits">Recomprar</button></div>
+      <div class="bar" style="margin-top:12px"><i style="width:${Math.min(100, (j.dia/j.total)*100)}%"></i></div></div>
+    <div class="card">
+      <button class="task" style="width:100%;text-align:left" id="lembrete"><div class="ic">⏰</div><div class="tx"><b>Lembrete diário do Domy</b><span>Adicionar ao calendário do celular (${esc(pf.horario)})</span></div><span>›</span></button>
+      ${!standalone ? `<button class="task" style="width:100%;text-align:left" id="instalar"><div class="ic">📲</div><div class="tx"><b>Instalar o app na tela inicial</b><span>Abra o Domy+ com um toque</span></div><span>›</span></button>` : ""}
+      <button class="task" style="width:100%;text-align:left" id="editar"><div class="ic">✏️</div><div class="tx"><b>Editar minha rotina</b><span>Nome, horário, potes e data de início</span></div><span>›</span></button>
+      <a class="task" style="text-decoration:none;color:inherit" href="${wa()}" target="_blank" rel="noopener"><div class="ic">💬</div><div class="tx"><b>Falar com o suporte</b><span>WhatsApp Domy</span></div><span>›</span></a>
+      <a class="task" style="text-decoration:none;color:inherit" href="${CONFIG.INSTAGRAM}" target="_blank" rel="noopener"><div class="ic">📸</div><div class="tx"><b>Siga a Domy</b><span>Receitas e novidades no Instagram</span></div><span>›</span></a>
+    </div>
+    <div id="iosTip" class="ios-tip hide">No iPhone: toque em <b>Compartilhar</b> (quadrado com seta) e depois em <b>Adicionar à Tela de Início</b>.</div>
+    <button class="btn sec" id="reset" style="margin-top:6px">Apagar meus dados deste aparelho</button>
+    <p class="disc">Domy+ é um app de acompanhamento de hábitos. Não substitui orientação de médico ou nutricionista. Seus dados ficam salvos só neste aparelho.</p>
+  </div>`;
+  $("#kits").onclick = abrirKits;
+  $("#lembrete").onclick = baixarLembrete;
+  $("#instalar") && ($("#instalar").onclick = async () => { if (deferredInstall) { deferredInstall.prompt(); deferredInstall = null; } else $("#iosTip").classList.remove("hide"); });
+  $("#editar").onclick = () => { OB = { ...S.perfil }; delete S.perfil; save(); boot(); };
+  $("#reset").onclick = () => { if (confirm("Apagar todos os seus registros deste aparelho?")) { localStorage.removeItem(K); location.reload(); } };
+}
+function abrirKits(){
+  sheet(`<div class="h2" style="margin-bottom:4px">Continue sua rotina</div><p class="sub" style="margin-bottom:16px">Quem mantém o Domy todos os dias sente mais a diferença. Escolha seu kit:</p>
+    ${CONFIG.KITS.map(k => `<a class="kit ${k.best?"best":""}" href="${k.link}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span style="font-size:28px">${"🫙".repeat(Math.min(k.potes,3))}</span><span><b style="display:block">${k.potes} pote${k.potes>1?"s":""}</b><span class="small">${k.dias} dias</span></span><span class="p"><b>${k.preco}</b><span>${k.porPote}</span></span></a>`).join("")}
+    ${CONFIG.CUPOM_RECOMPRA ? `<div class="card" style="background:#FFF8D6;box-shadow:none;text-align:center">Cupom de cliente: <b>${esc(CONFIG.CUPOM_RECOMPRA)}</b></div>` : ""}
+    <p class="small" style="text-align:center">Frete grátis para todo o Brasil.</p>`);
+}
+function baixarLembrete(){
+  const [h, m] = (S.perfil.horario || "08:00").split(":");
+  const d = todayKey().replace(/-/g, "");
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Domy+//PT-BR","BEGIN:VEVENT",`UID:domyplus-${Date.now()}@domy`,`DTSTAMP:${d}T000000Z`,`DTSTART:${d}T${h}${m}00`,"RRULE:FREQ=DAILY","SUMMARY:💗 Hora do seu Domy","DESCRIPTION:Tome seu Domy e marque no app Domy+.","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Hora do seu Domy","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "lembrete-domy.ics"; document.body.appendChild(a); a.click(); a.remove();
+  toast("Abra o arquivo para salvar no calendário");
+}
+
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+boot();
+</script>
+</body>
+</html>
