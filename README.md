@@ -5,8 +5,8 @@ Arquivos prontos para o funil da **Domy** (checkout B4you): o app **Domy+** vend
 ```
 domy-funil/
 ├── app/            → App Domy+ (PWA): rotina, receitas, evolução e Protocolo 21 Dias
-├── upsell/         → Oferta 1: +2 potes por R$ 247
-├── downsell/       → Se recusar o upsell: +1 pote por R$ 127
+├── upsell/         → Oferta 1: 2 potes por R$ 247
+├── downsell/       → Se recusar o upsell: 1 pote por R$ 127
 ├── cross-sell/     → Protocolo Barriga Desinchada 21 Dias por R$ 47
 ├── obrigado/       → Página final (obrigado e próximos passos)
 ├── assets/         → Imagens do order bump e mockups do app
@@ -21,9 +21,9 @@ domy-funil/
 Checkout B4you (kit de potes)
   └─ Order bump: App Domy+ ........................ R$ 27,90
         ↓ pagamento aprovado
-UPSELL  +2 potes ..................................... R$ 247,00
+UPSELL  2 potes   ..................................... R$ 247,00
   ├─ SIM → CROSS-SELL
-  └─ NÃO → DOWNSELL  +1 pote ......................... R$ 127,00
+  └─ NÃO → DOWNSELL  1 pote  ......................... R$ 127,00
               ├─ SIM → CROSS-SELL
               └─ NÃO → CROSS-SELL
 CROSS-SELL  Protocolo 21 Dias ........................ R$ 47,00
@@ -34,8 +34,8 @@ CROSS-SELL  Protocolo 21 Dias ........................ R$ 47,00
 | Oferta | Preço | De | Desconto | Tipo |
 |---|---|---|---|---|
 | App Domy+ (order bump) | R$ 27,90 | — | — | Digital |
-| Upsell +2 potes | R$ 247,00 | R$ 394,00 | 37% (R$ 123,50 o pote) | Físico |
-| Downsell +1 pote | R$ 127,00 | R$ 197,00 | 35% | Físico |
+| Upsell 2 potes | R$ 247,00 | R$ 394,00 | 37% (R$ 123,50 o pote) | Físico |
+| Downsell 1 pote | R$ 127,00 | R$ 197,00 | 35% | Físico |
 | Protocolo 21 Dias (cross-sell) | R$ 47,00 | R$ 97,00 | 51% | Digital (dentro do app) |
 
 Todos os preços aparecem no texto das páginas. Se mudar algum valor, troque também na página correspondente (procure por `247`, `127` ou `47`).
@@ -65,8 +65,8 @@ Suba as pastas por FTP / gerenciador de arquivos na raiz do WordPress, por exemp
 | Produto na B4you | Preço | Entrega |
 |---|---|---|
 | App Domy+ | R$ 27,90 | Digital: e-mail com link e código (ver 3.5) |
-| Domy +2 potes (oferta pós-compra) | R$ 247,00 | Físico, frete grátis |
-| Domy +1 pote (oferta pós-compra) | R$ 127,00 | Físico, frete grátis |
+| Domy 2 potes (oferta pós-compra) | R$ 247,00 | Físico, frete grátis |
+| Domy 1 pote (oferta pós-compra) | R$ 127,00 | Físico, frete grátis |
 | Protocolo Barriga Desinchada 21 Dias | R$ 47,00 | Digital: e-mail com link e código (ver 3.5) |
 
 ### 3.2 Order bump (no checkout dos kits Domy)
@@ -83,8 +83,8 @@ Adicione o produto **App Domy+** como order bump em todas as ofertas de potes (1
 ### 3.3 Upsell, downsell e cross-sell
 No funil / pós-venda do produto principal:
 
-1. **Página de upsell:** URL da pasta `upsell/`, ofertando o produto *Domy +2 potes*.
-2. **Se recusar o upsell:** URL da pasta `downsell/`, ofertando *Domy +1 pote*.
+1. **Página de upsell:** URL da pasta `upsell/`, ofertando o produto *Domy 2 potes*.
+2. **Se recusar o upsell:** URL da pasta `downsell/`, ofertando *Domy 1 pote*.
 3. **Depois do upsell ou do downsell (aceitando ou recusando):** URL da pasta `cross-sell/`, ofertando o *Protocolo 21 Dias*.
 4. **Página final (obrigado):** URL da pasta `obrigado/`.
 
@@ -157,4 +157,4 @@ Os dados da cliente ficam salvos só no celular dela (nada vai para servidor).
 ## 6. Cuidados
 - **Códigos de acesso:** a liberação é simples, feita no próprio app. Serve para infoproduto de ticket baixo, mas quem tiver o código consegue abrir. Se vazar, troque o código e reenvie para as compradoras.
 - **Promessas:** as páginas falam de rotina, saciedade, inchaço e leveza, sem prometer emagrecimento garantido. Mantenha essa linha também nos anúncios, para evitar reprovação no Meta e problemas com a Anvisa.
-- **Imagem do produto no upsell:** a página usa a foto do kit hospedada em `drinkdomy.com.br`. Se a imagem não carregar, aparece um pote desenhado no lugar.
+- **Fotos do produto:** as páginas usam as fotos reais hospedadas em `drinkdomy.com.br/wp-content/uploads/2026/04/`. Se alguma foto for trocada ou apagada no site, ela some da página (o upsell e o downsell mostram um pote desenhado no lugar).
