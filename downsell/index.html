@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tudo bem! Uma última condição Domy</title>
+<meta name="theme-color" content="#EE4E86">
+<link rel="icon" href="../app/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#EE4E86;--pink-d:#D33A71;--pink-2:#FF8FB3;--blush:#FFF1F6;--blush-2:#FFE3EE;--plum:#3B1530;--plum-2:#6E4060;--muted:#9A7A8E;--lemon:#FFE45C;--green:#13A35E;--green-d:#0E8A4E;--line:#F3D7E3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--plum);background:#fff;line-height:1.5;font-size:16px}
+img{max-width:100%;display:block}
+a{color:var(--pink-d)}
+.hide{display:none!important}
+.bar-top{background:var(--plum);color:#fff;text-align:center;font-size:13.5px;font-weight:600;padding:9px 14px}
+.bar-top b{color:var(--lemon)}
+.steps{display:flex;justify-content:center;gap:6px;padding:14px 16px 0;max-width:560px;margin:0 auto}
+.steps div{flex:1;text-align:center;font-size:11.5px;font-weight:600;color:var(--muted)}
+.steps i{display:block;height:6px;border-radius:9px;background:var(--line);margin-bottom:6px}
+.steps .done i{background:var(--green)}
+.steps .done{color:var(--green)}
+.steps .cur i{background:var(--pink)}
+.steps .cur{color:var(--pink-d)}
+.wrap{max-width:560px;margin:0 auto;padding:18px 18px 34px}
+.tag{display:inline-block;background:var(--lemon);color:var(--plum);font-weight:800;font-size:12.5px;letter-spacing:.4px;padding:6px 12px;border-radius:8px;text-transform:uppercase}
+h1{font-size:27px;line-height:1.18;font-weight:800;letter-spacing:-.4px;margin:12px 0 10px}
+h1 em{font-style:normal;color:var(--pink)}
+h2{font-size:21px;line-height:1.22;font-weight:800;margin:30px 0 12px;letter-spacing:-.2px}
+.lead{font-size:16.5px;color:var(--plum-2)}
+.hero{background:radial-gradient(circle at 50% 40%,#fff 0%,var(--blush) 58%,var(--blush-2) 100%);border-radius:24px;margin:18px 0 16px;padding:18px;position:relative;min-height:220px;display:flex;align-items:center;justify-content:center}
+.hero img{max-height:300px;width:auto;margin:0 auto}
+.badge{position:absolute;top:14px;right:14px;background:var(--pink);color:#fff;border-radius:50%;width:84px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1;transform:rotate(8deg);box-shadow:0 6px 18px rgba(238,78,134,.4)}
+.badge b{font-size:26px}
+.badge span{font-size:11px;margin-top:3px}
+.pot{width:110px;height:150px;border-radius:18px 18px 26px 26px;background:linear-gradient(160deg,#FF9DC0,var(--pink));position:relative;box-shadow:0 14px 30px rgba(238,78,134,.35);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:22px}
+.pot:before{content:"";position:absolute;top:-18px;left:10px;right:10px;height:26px;border-radius:10px;background:var(--plum)}
+.pots{display:flex;gap:10px;align-items:flex-end}
+.price{border:3px solid var(--pink);border-radius:22px;padding:20px 18px;text-align:center;background:#fff;box-shadow:0 10px 30px rgba(238,78,134,.15);margin:18px 0}
+.price .de{color:var(--muted);text-decoration:line-through;font-size:16px}
+.price .por{font-size:44px;font-weight:800;line-height:1.1;color:var(--plum);letter-spacing:-1px}
+.price .por small{font-size:20px;letter-spacing:0}
+.price .un{display:inline-block;background:var(--blush);color:var(--pink-d);font-weight:700;border-radius:99px;padding:5px 12px;font-size:14px;margin-top:6px}
+.price ul{list-style:none;text-align:left;margin:16px 0 4px;display:grid;gap:8px}
+.price li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.price li:before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.cta{display:block;width:100%;border:0;cursor:pointer;background:var(--green);color:#fff;font-family:inherit;font-size:18px;font-weight:800;padding:19px 16px;border-radius:16px;text-decoration:none;text-align:center;box-shadow:0 8px 0 var(--green-d),0 14px 26px rgba(19,163,94,.35);text-transform:uppercase;letter-spacing:.2px;animation:pulse 2.2s infinite;line-height:1.25}
+.cta small{display:block;font-size:13px;font-weight:600;text-transform:none;opacity:.95;margin-top:3px}
+.cta:active{transform:translateY(4px);box-shadow:0 4px 0 var(--green-d)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+.no{display:block;text-align:center;margin:20px auto 4px;color:var(--muted);font-size:14px;text-decoration:underline;max-width:420px;background:none;border:0;font-family:inherit;cursor:pointer}
+.secure{display:flex;justify-content:center;gap:16px;font-size:12.5px;color:var(--muted);margin-top:14px;flex-wrap:wrap}
+.box{background:var(--blush);border-radius:20px;padding:18px;margin:14px 0}
+.box.lemon{background:#FFF8D6}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.timeline div{background:#fff;border-radius:14px;padding:12px 8px;text-align:center;border:2px solid var(--line)}
+.timeline div.on{border-color:var(--pink)}
+.timeline b{display:block;font-size:18px;color:var(--pink-d)}
+.timeline span{font-size:12.5px;color:var(--plum-2);line-height:1.3;display:block}
+.cmp{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px;background:#fff;border-radius:16px;overflow:hidden}
+.cmp td{padding:12px 14px;border-bottom:1px solid var(--line)}
+.cmp tr:last-child td{border:0}
+.cmp td:last-child{text-align:right;font-weight:700}
+.cmp .win td{background:#E9F8F0;color:var(--green-d)}
+.list{list-style:none;display:grid;gap:12px;margin-top:8px}
+.list li{display:flex;gap:12px;align-items:flex-start}
+.list .ic{flex:none;width:42px;height:42px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 12px rgba(238,78,134,.12)}
+.list b{display:block}
+.list span{font-size:14.5px;color:var(--plum-2)}
+.guar{display:flex;gap:14px;align-items:center;border:2px dashed var(--pink-2);border-radius:20px;padding:16px;margin:18px 0}
+.guar .seal{flex:none;width:72px;height:72px;border-radius:50%;background:var(--pink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
+.guar .seal b{font-size:24px}
+.guar .seal span{font-size:10px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--pink);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin-top:8px;color:var(--plum-2);font-size:15px}
+.phone{width:230px;margin:0 auto;border-radius:34px;padding:9px;background:var(--plum);box-shadow:0 18px 40px rgba(59,21,48,.3)}
+.phone img{border-radius:26px}
+.foot{text-align:center;font-size:12px;color:var(--muted);padding:20px 18px 30px;max-width:560px;margin:0 auto}
+#b4you-embed:empty{display:none}
+#b4you-embed{margin:10px 0}
+</style>
+</head>
+<body>
+<script>
+/* ===================== CONFIGURAÇÃO — edite só aqui ===================== */
+var CONFIG = {
+  PRODUTO: "Downsell +1 pote Domy",
+  LINK_SIM: "https://checkout.b4you.com.br/COLE-AQUI-LINK-ACEITAR-DOWNSELL",  // link do botão SIM gerado na B4you
+  LINK_NAO: "../cross-sell/",  // para onde vai quem recusa (cross-sell)
+  GARANTIA_DIAS: 0,  // coloque 30 para mostrar o selo de garantia; 0 esconde
+  META_PIXEL_ID: "",  // opcional
+};
+/* ======================================================================== */
+</script>
+<div class="bar-top">Seu pedido continua aprovado ✅ <b>Só mais um instante.</b></div>
+<div class="steps"><div class="done"><i></i>✓ Pedido aprovado</div><div class="cur"><i></i>Oferta especial</div><div class=""><i></i>Acesso</div></div>
+<main class="wrap">
+  <span class="tag">Condição final</span>
+  <h1>Tudo bem! Que tal só <em>+1 pote</em> por R$ 127?</h1>
+  <p class="lead">Entendemos que 2 potes pode ser demais agora. Mas não deixe sua rotina parar no dia 30: leve só mais 1 pote com 35% de desconto e frete grátis.</p>
+
+  <div class="hero">
+    <div class="pots"><div class="pot">domy</div></div>
+    <div class="badge"><b>-35%</b><span>ÚLTIMA</span></div>
+  </div>
+
+  <div class="price">
+    <div class="de">De R$ 197,00</div>
+    <div class="por"><small>R$</small> 127<small>,00</small></div>
+    <div class="un">+30 dias de rotina</div>
+    <ul>
+      <li><span><b>+1 pote de Domy</b></span></li>
+      <li><span><b>Frete grátis</b></span></li>
+      <li><span><b>App Domy+ incluso</b></span></li>
+      <li><span>Compra única, <b>sem assinatura</b></span></li>
+    </ul>
+  </div>
+
+  <!-- =====================================================================
+     OPCIONAL: se a B4you te der um código de botão de upsell (1 clique),
+     cole aqui dentro. O nosso botão verde some automaticamente.
+     ===================================================================== -->
+<div id="b4you-embed"></div>
+  <a class="cta" data-sim href="#">Sim! Quero +1 pote por R$ 127<small>Adicionar ao meu pedido</small></a>
+  <div class="secure"><span>🔒 Pagamento seguro</span><span>🚚 Frete grátis</span></div>
+
+  <div class="box lemon" style="margin-top:24px">
+    <b>Pensa assim:</b> R$ 127 dá cerca de R$ 4,23 por dia para manter a rotina por mais 30 dias, sem pausa no meio do caminho.
+  </div>
+
+  <div class="guar hide" data-garantia><div class="seal"><b class="gd">30</b><span>DIAS</span></div><div><b>Garantia de <span class="gd">30</span> dias</b><div style="font-size:14.5px;color:var(--plum-2)">Se não gostar, é só pedir o reembolso dentro do prazo, sem burocracia.</div></div></div>
+
+  <a class="no" data-nao href="#">Não, obrigada. Não quero continuar minha rotina com desconto.</a>
+</main>
+<div class="foot">DOMY NUTRITION LTDA · Pagamento processado com segurança pela B4you.<br>Este produto não é um medicamento. Os resultados podem variar de pessoa para pessoa. Gestantes e lactantes: consulte seu médico.</div>
+
+<script>
+/* Leva os parâmetros que a B4you colocar na URL (ex.: id da venda) para os links de SIM e NÃO. */
+(function(){
+  var q = location.search.replace(/^\?/, "");
+  function withParams(url){ if (!q || !url || url.indexOf("COLE-AQUI") > -1) return url; return url + (url.indexOf("?") > -1 ? "&" : "?") + q; }
+  document.querySelectorAll("[data-sim]").forEach(function(a){ a.href = withParams(CONFIG.LINK_SIM); });
+  document.querySelectorAll("[data-nao]").forEach(function(a){ a.href = withParams(CONFIG.LINK_NAO); });
+  // Se você colou o botão/script de upsell da B4you dentro de #b4you-embed, escondemos o nosso botão.
+  var emb = document.getElementById("b4you-embed");
+  if (emb && emb.children.length) document.querySelectorAll("[data-sim]").forEach(function(a){ a.classList.add("hide"); });
+  // Garantia (mostra só se GARANTIA_DIAS > 0)
+  document.querySelectorAll("[data-garantia]").forEach(function(el){ if (CONFIG.GARANTIA_DIAS > 0) { el.classList.remove("hide"); el.querySelectorAll(".gd").forEach(function(s){ s.textContent = CONFIG.GARANTIA_DIAS; }); } });
+  // Meta Pixel (opcional)
+  if (CONFIG.META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', CONFIG.META_PIXEL_ID); fbq('track', 'PageView'); fbq('track', 'ViewContent', { content_name: CONFIG.PRODUTO });
+    document.querySelectorAll("[data-sim]").forEach(function(a){ a.addEventListener("click", function(){ fbq('track', 'AddToCart', { content_name: CONFIG.PRODUTO }); }); });
+  }
+})();
+</script>
+</body>
+</html>
