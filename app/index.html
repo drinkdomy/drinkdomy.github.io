@@ -173,6 +173,19 @@ a{color:var(--pink-d)}
 .banner{position:relative;border-radius:22px;overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow)}
 .banner img{width:100%;aspect-ratio:2.1;object-fit:cover;display:block;background:var(--blush-2)}
 .banner>div{position:absolute;inset:auto 0 0 0;padding:28px 16px 14px;background:linear-gradient(transparent,rgba(59,21,48,.75));color:#fff}
+.pk{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px 14px;margin-bottom:12px}
+.pk-l{font-weight:600;font-size:13.5px;margin-bottom:6px;display:flex;justify-content:space-between}
+.pk-row{display:flex;align-items:center;gap:10px}
+.pk-b{width:52px;height:52px;border-radius:14px;background:var(--blush);color:var(--pink-d);font-size:28px;font-weight:700;flex:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.pk-b:active{background:var(--pink);color:#fff}
+.pk-v{flex:1;text-align:center;line-height:1}
+.pk-v b{font-size:34px;font-weight:800;letter-spacing:-1px}
+.pk-v span{font-size:15px;color:var(--muted);margin-left:4px;font-weight:600}
+.pk input[type=range]{width:100%;margin-top:12px;accent-color:var(--pink);height:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chips button{padding:10px 14px;border-radius:12px;background:#fff;border:2px solid var(--line);font-weight:700;font-size:14px}
+.chips button.on{border-color:var(--pink);background:var(--blush);color:var(--pink-d)}
+.linkbtn{display:block;margin:12px auto 0;color:var(--muted);font-size:14px;text-decoration:underline}
 .disc{font-size:11.5px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.5}
 .ios-tip{background:var(--blush);border-radius:14px;padding:12px;font-size:13px;margin-top:10px}
 </style>
@@ -379,21 +392,29 @@ function showOnb(step){
   }
   if (step === 3) {
     b.innerHTML = `<img class="ph-hero" style="aspect-ratio:1.9;object-position:center" src="${F.drink}" alt="Drink Domy" ${IMGERR}>
-      <div class="h1" style="margin-top:16px">Último passo ✨</div><p class="sub" style="margin:8px 0 18px">Horário da dose e o seu ponto de partida. Peso e cintura são opcionais.</p>
-      <div class="field"><label for="hor">Horário do seu Domy</label><input type="time" id="hor" value="${OB.horario||"08:00"}"></div>
-      <div class="grid2"><div class="field"><label for="p0">Peso (kg)</label><input id="p0" inputmode="decimal" placeholder="Ex.: 72,5"></div>
-      <div class="field"><label for="c0">Cintura (cm)</label><input id="c0" inputmode="decimal" placeholder="Ex.: 84"></div></div>
+      <div class="h1" style="margin-top:16px">Último passo ✨</div><p class="sub" style="margin:8px 0 18px">Toque no horário do seu Domy e ajuste seu ponto de partida. Sem precisar digitar.</p>
+      <div class="h3" style="margin-bottom:8px">Horário do seu Domy</div>
+      ${horaChips(OB.horario||"08:00")}
+      <div class="field" style="margin-bottom:16px"><label for="hor" class="small" style="font-weight:500">ou escolha outro horário</label><input type="time" id="hor" value="${OB.horario||"08:00"}"></div>
+      ${picker("peso", "Peso", "kg", 35, 180, 0.1, ultimaMedida("peso") || 70)}
+      ${picker("cintura", "Cintura", "cm", 50, 160, 0.5, ultimaMedida("cintura") || 85)}
       <button class="btn" id="n3">Criar minha rotina</button>
+      <button type="button" class="linkbtn" id="n3skip">Pular peso e cintura por enquanto</button>
       <p class="disc">O Domy+ é um app de rotina e hábitos. Não substitui orientação de médico ou nutricionista.</p>`;
-    $("#n3").onclick = () => {
+    bindPickers(b);
+    b.querySelectorAll("#horChips button").forEach(x => x.onclick = () => { $("#hor").value = x.dataset.h; b.querySelectorAll("#horChips button").forEach(y => y.classList.toggle("on", y === x)); });
+    $("#hor").onchange = () => b.querySelectorAll("#horChips button").forEach(y => y.classList.toggle("on", y.dataset.h === $("#hor").value));
+    const criar = (comMedidas) => {
       OB.horario = $("#hor").value || "08:00";
-      const p = parseFloat(($("#p0").value||"").replace(",", ".")), c = parseFloat(($("#c0").value||"").replace(",", "."));
+      const p = comMedidas ? pkVal(b, "peso") : null, c = comMedidas ? pkVal(b, "cintura") : null;
       if (OB.protocolo) { S.protocolo = true; S.proto.inicio ??= todayKey(); }
       const { protocolo, ...perfil } = OB;
       S.perfil = { ...perfil, criado: S.perfil?.criado || todayKey() };
       if (p || c) S.medidas.push({ data: todayKey(), peso: p || null, cintura: c || null });
       save(); toast(`Rotina criada, ${OB.nome}! 💗`); boot();
     };
+    $("#n3").onclick = () => criar(true);
+    $("#n3skip").onclick = () => criar(false);
   }
   window.scrollTo(0,0);
 }
@@ -480,6 +501,29 @@ function vReceitas(){
   document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { const id = +b.dataset.f; S.favs = S.favs.includes(id) ? S.favs.filter(x => x !== id) : [...S.favs, id]; save(); vReceitas(); });
 }
 function fotoR(r){ if (r.cat !== "drinks") return null; const fs = [F.drink, F.pote, F.rotina]; return fs[r.id % fs.length]; }
+function picker(k, label, unit, min, max, step, v){
+  return `<div class="pk" data-pk="${k}" data-step="${step}" data-v="${v}"><div class="pk-l"><span>${label}</span><span class="small">arraste ou toque em − e +</span></div>
+    <div class="pk-row"><button type="button" class="pk-b" data-d="-1" aria-label="diminuir ${label}">−</button><div class="pk-v"><b></b><span>${unit}</span></div><button type="button" class="pk-b" data-d="1" aria-label="aumentar ${label}">+</button></div>
+    <input type="range" min="${min}" max="${max}" step="${step}" value="${v}" aria-label="${label}"></div>`;
+}
+function bindPickers(root){
+  root.querySelectorAll(".pk").forEach(pk => {
+    const r = pk.querySelector("input"), out = pk.querySelector(".pk-v b"), st = +pk.dataset.step;
+    const set = v => { v = Math.min(+r.max, Math.max(+r.min, Math.round(v / st) * st)); v = +v.toFixed(1); r.value = v; pk.dataset.v = v; out.textContent = v.toFixed(st < 1 ? 1 : 0).replace(".", ","); };
+    r.oninput = () => set(+r.value);
+    pk.querySelectorAll(".pk-b").forEach(b => {
+      let t, iv; const go = () => set(+pk.dataset.v + (+b.dataset.d) * st);
+      const stop = () => { clearTimeout(t); clearInterval(iv); };
+      b.addEventListener("pointerdown", e => { e.preventDefault(); go(); t = setTimeout(() => iv = setInterval(go, 70), 380); });
+      ["pointerup","pointerleave","pointercancel"].forEach(ev => b.addEventListener(ev, stop));
+      b.addEventListener("click", e => { if (e.detail === 0) go(); });
+    });
+    set(+pk.dataset.v);
+  });
+}
+const pkVal = (root, k) => +root.querySelector(`[data-pk="${k}"]`).dataset.v;
+function ultimaMedida(k){ const m = [...S.medidas].reverse().find(x => x[k]); return m ? m[k] : null; }
+function horaChips(cur){ return `<div class="chips" id="horChips">${["07:00","08:00","09:00","10:00","12:00","15:00","18:00"].map(h => `<button type="button" data-h="${h}" class="${cur===h?"on":""}">${h}</button>`).join("")}</div>`; }
 function sheet(html){ const s = document.createElement("div"); s.className = "sheet"; s.innerHTML = `<div class="in"><div class="grab"></div>${html}</div>`; s.onclick = e => { if (e.target === s || e.target.closest("[data-close]")) s.remove(); }; document.body.appendChild(s); return s; }
 function abrirReceita(id){
   const r = R.find(x => x.id === id);
@@ -560,11 +604,12 @@ function vEvol(){
   </div>`;
   $("#addM").onclick = () => {
     const s = sheet(`<div class="h2" style="margin-bottom:12px">Registrar medidas</div>
-      <div class="grid2"><div class="field"><label for="mp">Peso (kg)</label><input id="mp" inputmode="decimal" placeholder="72,5"></div><div class="field"><label for="mc">Cintura (cm)</label><input id="mc" inputmode="decimal" placeholder="84"></div></div>
+      ${picker("peso", "Peso", "kg", 35, 180, 0.1, ultimaMedida("peso") || 70)}
+      ${picker("cintura", "Cintura", "cm", 50, 160, 0.5, ultimaMedida("cintura") || 85)}
       <p class="small" style="margin-bottom:12px">Dica: pese-se de manhã, em jejum, sempre no mesmo dia da semana.</p><button class="btn" id="ms">Salvar</button>`);
+    bindPickers(s);
     s.querySelector("#ms").onclick = () => {
-      const p = parseFloat((s.querySelector("#mp").value||"").replace(",", ".")), c = parseFloat((s.querySelector("#mc").value||"").replace(",", "."));
-      if (!p && !c) return toast("Preencha peso ou cintura");
+      const p = pkVal(s, "peso"), c = pkVal(s, "cintura");
       const k = todayKey(), ex = S.medidas.find(m => m.data === k);
       if (ex) { if (p) ex.peso = p; if (c) ex.cintura = c; } else S.medidas.push({ data:k, peso:p||null, cintura:c||null });
       save(); s.remove(); toast("Medidas salvas 💗"); vEvol();
