@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avaliação rápida | Domy</title>
-<meta name="description" content="Responda em 2 minutos e descubra o que está travando o seu corpo: inchaço, fome fora de hora e falta de energia.">
+<meta name="description" content="Responda em 1 minuto e descubra o que está travando o seu corpo: inchaço, fome fora de hora e falta de energia.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#EE4E86">
 <link rel="icon" href="../app/icon-192.png">
@@ -324,17 +324,17 @@ $("#back").onclick = () => { if (!hist.length || busy) return; busy = true; idx 
 function vIntro(el){
   el.innerHTML = `<div class="stag">
     <div class="hero"><img src="${FOTO.dor}" alt="Mulher com a mão na barriga, desconfortável" style="object-position:center 30%" onerror="this.parentNode.style.display='none'"></div>
-    <span class="kicker">⏱ Avaliação rápida · 2 minutos</span>
+    <span class="kicker">⏱ Avaliação rápida · leva 1 minuto</span>
     <h1>Quantas vezes você já <em>trocou de roupa por causa da barriga?</em></h1>
     <p class="lead">Quantas segundas-feiras você prometeu que agora ia? Quantas tardes perdeu para a vontade de doce? Quantas noites foi dormir achando que o problema era você?</p>
-    <p class="lead"><b style="color:var(--plum)">Respira. Não é você.</b> Em 2 minutos você vai entender o que está acontecendo com o seu corpo, e por que tudo o que tentou até agora parecia não funcionar.</p>
+    <p class="lead"><b style="color:var(--plum)">Respira. Não é você.</b> Em um minuto você vai entender o que está acontecendo com o seu corpo, e por que tudo o que tentou até agora parecia não funcionar.</p>
     <ul class="how">
-      <li><b class="n">1</b><span>Você responde ${PERG} perguntas rápidas, como numa conversa, sobre a sua rotina, o seu intestino, a sua fome e a sua energia.</span></li>
+      <li><b class="n">1</b><span>Você responde algumas perguntas rápidas, como numa conversa, sobre a sua rotina, o seu intestino, a sua fome e a sua energia.</span></li>
       <li><b class="n">2</b><span>A avaliação cruza as respostas e mostra o que está travando o seu corpo.</span></li>
       <li><b class="n">3</b><span>No final, você descobre o caminho certo para o seu caso.</span></li>
     </ul>
     <div><button class="cta" id="go">Quero entender o que acontece comigo →</button>
-    <div class="micro"><span>🔒 Sem cadastro</span><span>⏱ Menos de 2 minutos</span><span>🎧 Melhor com som</span></div></div>
+    <div class="micro"><span>🔒 Sem cadastro</span><span>⏱ Leva só 1 minuto</span><span>🎧 Melhor com som</span></div></div>
     <p class="disc">Avaliação de hábitos e rotina. Não é diagnóstico médico e não substitui consulta com nutricionista ou médico.</p>
   </div>`;
   el.querySelector("#go").onclick = () => { MUSICA.start(); px("QuizInicio"); next(); };
