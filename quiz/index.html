@@ -226,6 +226,20 @@ h1.big em{display:block;color:var(--pink)}
 .vision h3{color:#fff;font-size:19px}
 .vision p{color:rgba(255,255,255,.92);font-size:15.5px;line-height:1.6}
 .vision img{width:100%;aspect-ratio:1.3;object-fit:cover;border-radius:16px;margin:4px 0 14px;background:rgba(255,255,255,.1)}
+.oferta{background:linear-gradient(150deg,#FFF6D6,#FFE3EE);border-radius:20px;padding:16px;margin:6px 0 12px;border:1.5px dashed var(--pink-2);position:relative;overflow:hidden}
+.oferta:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:brilho 3.6s ease-in-out infinite}
+.of-top{display:flex;gap:12px;align-items:center}
+.of-lock{flex:none;width:40px;height:40px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;box-shadow:0 6px 14px rgba(238,78,134,.35);animation:aperta 2.4s ease-in-out infinite}
+.of-top b{display:block;font-size:16px;line-height:1.25}
+.of-top span{font-size:13px;color:var(--plum-2)}
+.of-blur{display:flex;align-items:baseline;gap:10px;justify-content:center;margin:14px 0 10px;filter:blur(7px);user-select:none;pointer-events:none}
+.of-blur s{font-size:15px;color:var(--muted)}.of-blur b{font-size:30px;font-weight:800}.of-blur i{font-style:normal;background:var(--green);color:#fff;font-weight:800;font-size:12px;padding:3px 8px;border-radius:8px}
+.of-list{list-style:none;display:grid;gap:6px;font-size:14px}
+.of-list li{display:flex;gap:8px;align-items:flex-start}
+.of-list li:before{content:"✓";flex:none;width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+.of-hint{font-size:13.5px;color:var(--plum-2);text-align:center;margin:0 0 10px}
+.cta.big{flex-direction:column;gap:2px;padding:17px}
+.cta.big span{font-size:18px;font-weight:800}.cta.big small{font-size:12.5px;font-weight:600;opacity:.92}
 .sticky{position:sticky;bottom:0;padding:12px 0 calc(6px + var(--safe-b));background:linear-gradient(transparent,#FFF6F9 30%);z-index:5}
 </style>
 </head>
@@ -290,23 +304,23 @@ const Q = [
   { id:"intro", type:"intro" },
   { id:"nome", type:"nome" },
   { id:"carta", type:"carta" },
-  { id:"rotina", type:"choice", t:() => `Me conta${N()}: como é o seu dia a dia hoje?`, s:"Assim a avaliação entende a sua vida real, não a ideal.",
+  { id:"rotina", type:"choice", t:() => `Me conta${N()}: como é o seu dia a dia hoje?`, s:"Assim eu entendo a sua vida real, e não a ideal.",
     o:[ ["🏃‍♀️","Corrida, trabalho fora o dia todo","", "Dia corrido assim deixa pouco espaço para você. Vou levar isso em conta."],
         ["💻","Trabalho em casa, mas não paro um minuto","", "Em casa parece mais fácil, mas a gente sabe que o dia não para. Anotado."],
         ["🏡","Cuido da casa e da família","", "Cuidar de todo mundo é lindo. E, muitas vezes, você fica por último. Vamos mudar isso."],
         ["📚","Me divido entre estudo, trabalho e família","", "Muita coisa ao mesmo tempo. Qualquer cuidado precisa caber nessa correria."] ] },
   { id:"inchaco", type:"choice", t:() => "Com que frequência você sente a barriga inchada?", s:"Pense nas últimas semanas.",
     o:[ ["🎈","Quase todo dia, já virou parte de mim","I3","Conviver com isso todo santo dia cansa. E não, isso não é normal."],
-        ["🍝","Principalmente depois de comer","I2","Esse estufamento depois das refeições diz muito sobre o seu intestino. Guarda essa informação."],
+        ["🍝","Principalmente depois de comer","I2","Esse estufamento depois das refeições diz muito sobre o seu intestino. Guarde essa informação."],
         ["🌤️","Em alguns dias da semana","I1","Mesmo de vez em quando, incomoda. E quase sempre existe um padrão por trás."],
-        ["😌","Quase nunca","I0","Ótimo sinal. Vamos ver o resto."] ] },
+        ["😌","Quase nunca","I0","Que bom sinal. Vamos ver o resto."] ] },
   { id:"espelho", type:"choice", t:() => "E quando você se olha no espelho no fim do dia, o que sente?", s:"Responda com o coração. Ninguém vai ver isso além de você.",
     o:[ ["🙈","Evito me olhar","M3","Eu sei o quanto isso pesa. Você não deveria ter que se esconder de si mesma."],
         ["😔","Me sinto pesada, como se a roupa não fosse minha","M2","Aquela calça que de manhã servia e à noite aperta… você não está imaginando coisas."],
         ["🤷‍♀️","Depende do dia","M1","Tem dia bom e dia ruim. A ideia aqui é você ter muito mais dias bons."],
         ["💖","Me sinto bem comigo","M0","Que bom. Cuidar de você continua valendo a pena."] ] },
   { id:"intestino", type:"choice", t:() => "Seu intestino funciona todos os dias?", s:"Esse ponto é mais importante do que parece.",
-    o:[ ["👍","Sim, funciona certinho","I0","Ótimo, um ponto a menos para se preocupar."],
+    o:[ ["👍","Sim, funciona certinho","I0","Que bom! Um ponto a menos para você se preocupar."],
         ["📅","Dia sim, dia não","I1","Quando o intestino falha um dia, o inchaço aparece logo no seguinte."],
         ["⏳","Às vezes fico dias sem ir","I3","Ficar dias sem ir não é frescura. Isso explica boa parte do estufamento."],
         ["😕","Vou, mas sinto que não esvazia","I2","Essa sensação de que não esvaziou é o seu intestino pedindo ajuda."] ] },
@@ -314,30 +328,30 @@ const Q = [
     o:[ ["🍫","Todo dia, parece automático","S3","Isso não é falta de controle. Quando a energia despenca à tarde, o corpo grita por açúcar."],
         ["🍩","Na maioria dos dias","S2","Quase todo dia, no mesmo horário. Isso tem explicação, e não é fraqueza."],
         ["🍓","De vez em quando","S1","Acontece. O importante é não deixar virar rotina."],
-        ["✅","Quase não sinto","S0","Que bom. Menos uma briga para você comprar."] ] },
-  { id:"emocional", type:"choice", t:() => "Você já comeu sem fome, só porque estava ansiosa, cansada ou triste?", s:"Isso é muito mais comum do que parece.",
+        ["✅","Quase não sinto","S0","Que bom! Uma briga a menos para você."] ] },
+  { id:"emocional", type:"choice", t:() => "Você já comeu sem fome, só porque estava ansiosa, cansada ou triste?", s:"Você não é a única. Isso é muito mais comum do que parece.",
     o:[ ["😮‍💨","Muitas vezes, e depois vem a culpa","S3 M2","Comer para aliviar um dia difícil é humano. A culpa que vem depois é que precisa sair da sua vida."],
         ["🌪️","Nos dias mais estressantes","S2","O estresse mexe com a fome. Não é fraqueza, é o seu corpo reagindo."],
-        ["🌱","Raramente","S1","Bom saber. Vamos seguir."],
-        ["🙂","Não acontece comigo","S0","Ótimo. Vamos seguir."] ] },
+        ["🌱","Raramente","S1","Que bom saber. Vamos para a próxima."],
+        ["🙂","Não acontece comigo","S0","Que ótimo. Vamos para a próxima."] ] },
   { id:"ciclo", type:"story" },
   { id:"tentou", type:"multi", t:() => `O que você já tentou${N()}?`, s:"Pode marcar mais de uma opção.",
     o:[ ["🥗","Dietas e cortes radicais"],["🏋️‍♀️","Academia ou treino em casa"],["🍵","Chás, detox e shakes"],["🚫","Cortar o doce na marra"],["💊","Remédios ou cápsulas"],["🌱","Ainda não tentei nada"] ] },
-  { id:"energia", type:"choice", t:() => "E a sua energia ao longo do dia?", s:"",
+  { id:"energia", type:"choice", t:() => "E como anda a sua energia ao longo do dia?", s:"",
     o:[ ["🪫","Me arrasto do começo ao fim","E3","Viver no modo cansada consome tudo, até a vontade de cuidar de você."],
         ["🌇","Começo bem, mas desabo à tarde","E2","Essa queda da tarde é a mesma que traz a vontade de doce. Está tudo ligado."],
-        ["🌤️","Só nos dias mais puxados","E1","Normal sentir nos dias pesados. A ideia é ter energia sobrando para os outros."],
+        ["🌤️","Só nos dias mais puxados","E1","É normal sentir isso nos dias mais puxados. A ideia é você ter energia de sobra em todos os outros."],
         ["⚡","Tenho energia o dia todo","E0","Que ótimo. Isso ajuda muito no que vem pela frente."] ] },
-  { id:"tempo", type:"choice", t:() => "Há quanto tempo você convive com isso?", s:"",
+  { id:"tempo", type:"choice", t:() => "Há quanto tempo você vem convivendo com isso?", s:"",
     o:[ ["🗓️","Poucos meses","T0","Que bom que você está olhando para isso cedo."],
         ["⏰","Uns 1 ou 2 anos","T1","É bastante tempo. Você merece se sentir bem de novo."],
         ["🕰️","Mais de 3 anos","T2","É muito tempo carregando isso sozinha. Chegou a hora de ficar mais leve."],
         ["💭","Desde que me lembro","T3","Talvez você nem lembre mais como é se sentir leve. Vamos devolver isso para você."] ] },
-  { id:"sonho", type:"choice", t:() => "Daqui a 30 dias, o que você mais quer sentir?", s:"Escolha a que fez o seu coração apertar.",
-    o:[ ["🌸","Acordar e passar o dia leve, sem barriga estufada","","Guarde essa imagem. É para ela que a gente vai olhar no final."],
-        ["🌿","Um intestino que funciona sozinho, todo dia","","Guarde essa imagem. É para ela que a gente vai olhar no final."],
-        ["🍰","Passar a tarde sem atacar o doce","","Guarde essa imagem. É para ela que a gente vai olhar no final."],
-        ["💃","Energia para viver os meus dias de verdade","","Guarde essa imagem. É para ela que a gente vai olhar no final."] ] },
+  { id:"sonho", type:"choice", t:() => "Daqui a 30 dias, o que você mais quer sentir?", s:"Escolha aquela que fez o seu coração apertar.",
+    o:[ ["🌸","Acordar e passar o dia leve, sem barriga estufada","","Guarde essa imagem com carinho. A gente volta nela no final."],
+        ["🌿","Um intestino que funciona sozinho, todo dia","","Guarde essa imagem com carinho. A gente volta nela no final."],
+        ["🍰","Passar a tarde sem atacar o doce","","Guarde essa imagem com carinho. A gente volta nela no final."],
+        ["💃","Energia para viver os meus dias de verdade","","Guarde essa imagem com carinho. A gente volta nela no final."] ] },
   { id:"compromisso", type:"choice", t:() => "Se o cuidado coubesse em 30 segundos por dia, você conseguiria manter?", s:"Última pergunta.",
     o:[ ["💪","Sim, 30 segundos eu consigo","","É isso que muda tudo: constância, não sofrimento."],
         ["🍋","Se for gostoso, com certeza","","Então você vai gostar do que vem aí."],
@@ -398,10 +412,10 @@ $("#back").onclick = () => { if (!hist.length || busy) return; busy = true; idx 
 /* ---------- telas ---------- */
 function vIntro(el){
   el.innerHTML = `<div class="stag intro">
-    <span class="eyebrow">Para quem já tentou de tudo</span>
-    <h1 class="big">Você não precisa de mais força de vontade. <em>Só do caminho certo.</em></h1>
-    <p class="intro-sub">Responda algumas perguntas rápidas e descubra o que está travando o seu corpo e qual é o próximo passo.</p>
-    <div class="intro-cta"><button class="cta pill pulse" id="go"><span>Fazer minha avaliação</span><small>leva menos de 1 minuto</small></button></div>
+    <span class="eyebrow">Para você que já tentou de tudo</span>
+    <h1 class="big">Você não precisa de mais força de vontade. <em>Só precisa conhecer o caminho certo.</em></h1>
+    <p class="intro-sub">Responda algumas perguntinhas e descubra o que está travando o seu corpo e qual é o seu próximo passo.</p>
+    <div class="intro-cta"><button class="cta pill pulse" id="go"><span>Quero fazer minha avaliação</span><small>leva menos de 1 minuto</small></button></div>
     <div class="chips"><span>${IC.clock} 1 minuto</span><span>${IC.gift} gratuita</span><span>${IC.lock} sem cadastro</span></div>
     <div class="intro-photo"><img src="${FOTO.dor}" alt="Mulher tentando fechar a calça" onerror="this.parentNode.style.display='none'"><div class="tag-dor">“A roupa que não fecha. O espelho que não mostra quem eu sou.”</div></div>
     <div class="conf">
@@ -415,7 +429,7 @@ function vIntro(el){
 function vNome(el){
   el.innerHTML = `<div class="stag">
     <h2>Antes de começar: como você gosta de ser chamada?</h2>
-    <p class="q-sub">É só para a conversa ficar do seu jeito.</p>
+    <p class="q-sub">É só para eu poder te chamar pelo nome.</p>
     <input class="field" id="nm" placeholder="Seu primeiro nome" autocomplete="given-name" autocapitalize="words" maxlength="20" value="${esc(nome)}" enterkeyhint="next">
     <button class="cta" id="ok" ${nome ? "" : "disabled"}>Continuar →</button>
     <button class="skip" id="sk">Prefiro não dizer</button>
@@ -557,11 +571,11 @@ function cartaFuturo(r, dias, n0, tentou, medo){
   ps.push(medo ? "Você tinha medo de desistir de novo. Não desistiu, porque dessa vez não dependia de força de vontade." : "Não foi sacrifício. Foi um cuidado de 30 segundos, todos os dias.");
   ps.push("Obrigada por não ter desistido de mim.");
   ps.push(`<span class="ass">Com carinho,<br>${n0 || "você"} do futuro</span>`);
-  return ps.map(t => `<p>${t}</p>`).join("") + `<div class="obs">Carta imaginada a partir das suas respostas. Os resultados variam de pessoa para pessoa.</div>`;
+  return ps.map(t => `<p>${t}</p>`).join("");
 }
 function vResult(el){
   MUSICA.swell(); ceu(2);
-  const r = score(), c = CICLOS[r.dom], dias = r.kit * 30, pr = CONFIG.PRECOS[r.kit] || CONFIG.PRECOS[3];
+  const r = score(), c = CICLOS[r.dom], dias = r.kit * 30;
   const tentou = A.tentou?.nomes || [];
   const n0 = nome ? esc(nome) : "";
   const sonhos = [
@@ -623,12 +637,14 @@ function vResult(el){
 
     <div class="card plan"><span class="tag">SUGESTÃO PARA O SEU CASO</span>
       <div class="plan-row"><img src="${FOTO.kit3}" alt="Kit Domy" onerror="this.src='${FOTO.flat}'"><div><span style="font-size:12.5px;font-weight:700;color:var(--pink-d)">NOSSA SUGESTÃO</span><b>Começar com ${dias} dias</b><span style="font-size:14px;color:var(--plum-2)">${r.kit} potes · 1 drink por dia</span></div></div>
-      <p style="font-size:14.5px">${r.kit >= 3 ? `Pelo que você contou${r.sc.T >= 2 ? ", e pelo tempo que você convive com isso" : ""}, sugerimos começar com ${dias} dias: o seu corpo precisa de constância para sair do ciclo de vez. Os primeiros sinais aparecem nas primeiras semanas, mas é com ${dias} dias que o cuidado vira hábito e a leveza fica.` : `Como o seu corpo já está em um bom momento, sugerimos começar com ${dias} dias para criar o hábito e manter o equilíbrio.`}</p>
-      <div class="price"><s>${brl(pr.de)}</s><b>${brl(pr.por)}</b><span style="font-size:14px;color:var(--plum-2)">ou ${pr.parc}</span></div>
-      <span class="perday">Menos de ${brl(Math.ceil(pr.por / dias * 10) / 10)} por dia. Menos que um cafezinho.</span>
-      <p style="font-size:13px;color:var(--plum-2);margin:-2px 0 10px">Na próxima página você escolhe o kit que preferir: 1, 2 ou 3 potes.</p>
-      <ul class="ul"><li>Compra única, sem assinatura</li><li>Frete grátis nos kits de 2 e 3 potes</li><li>Pix ou até 12x no cartão</li></ul>
-      <a class="cta green pulse" href="${url}" data-cta>Quero conhecer os kits da Domy →</a></div>
+      <p style="font-size:14.5px">${r.kit >= 3 ? `Pelo que você me contou${r.sc.T >= 2 ? ", e pelo tempo que você convive com isso" : ""}, a nossa sugestão é começar com ${dias} dias. Os primeiros sinais aparecem já nas primeiras semanas, mas é com ${dias} dias que o cuidado vira hábito e a leveza fica de vez.` : `Como o seu corpo já está em um bom momento, sugerimos começar com ${dias} dias para criar o hábito e manter o equilíbrio.`}</p>
+      <div class="oferta">
+        <div class="of-top"><span class="of-lock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><b>Sua oferta já está separada${n0 ? ", " + n0 : ""}</b><span>Ela está esperando por você na próxima página</span></div></div>
+        <div class="of-blur" aria-hidden="true"><s>R$ 000,00</s><b>R$ 000,00</b><i>até 42% OFF</i></div>
+        <ul class="of-list"><li><span><b>Descontos de até 42%</b> nos kits</span></li><li><span><b>Frete grátis</b> nos kits de 2 e 3 potes</span></li><li><span><b>Pix ou até 12x</b> no cartão</span></li><li><span><b>Compra única</b>, sem assinatura</span></li></ul>
+      </div>
+      <p class="of-hint">É só tocar no botão para ver a sua oferta e escolher o kit: 1, 2 ou 3 potes.</p>
+      <a class="cta green pulse big" href="${url}" data-cta><span>Ver minha oferta agora</span><small>a sua sugestão de ${dias} dias já vai marcada</small></a></div>
 
     <div class="card"><h3>O que você vai sentir</h3>
       <div class="tl"><div><b>3 a 7 dias</b><span>O drink entra na rotina. Mais energia e disposição no dia a dia.</span></div>
@@ -641,8 +657,8 @@ function vResult(el){
 
     <div class="card rev" style="text-align:center"><p class="big-quote" style="font-size:20px;margin-bottom:6px">Os próximos ${dias} dias vão passar de qualquer jeito.</p><p style="font-size:15px;margin:0">A pergunta é: como você quer estar quando eles terminarem? <b>Essa escolha é sua, e ela começa hoje.</b></p></div>
 
-    <div class="sticky"><a class="cta green pulse" href="${url}" data-cta>Quero começar minha mudança →</a></div>
-    <p class="disc">Avaliação de hábitos e rotina feita a partir das suas respostas. Não é diagnóstico e não substitui consulta com nutricionista ou médico. A Domy é um suplemento alimentar e não substitui uma alimentação equilibrada. Gestantes e lactantes devem consultar o médico antes de usar.</p>
+    <div class="sticky"><a class="cta green pulse" href="${url}" data-cta>Ver minha oferta agora →</a></div>
+    <p class="disc">Avaliação de hábitos e rotina feita a partir das suas respostas. Os resultados variam de pessoa para pessoa. Não é diagnóstico e não substitui consulta com nutricionista ou médico. A Domy é um suplemento alimentar e não substitui uma alimentação equilibrada. Gestantes e lactantes devem consultar o médico antes de usar.</p>
   </div>`;
   setTimeout(() => el.querySelectorAll(".bar i").forEach(b => b.style.width = b.dataset.w + "%"), 400);
   el.querySelectorAll(".stag > .card, .stag > .vision").forEach(c => c.classList.add("rev"));
