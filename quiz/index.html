@@ -135,12 +135,36 @@ p{margin-bottom:12px}
 .trust div{background:#fff;border-radius:12px;padding:8px 4px;border:1px solid var(--line)}
 .trust b{display:block;font-size:17px}
 .disc{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.5;margin-top:18px}
+.snd{position:absolute;right:-4px;top:10px;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(59,21,48,.1);display:grid;place-items:center;font-size:17px;opacity:0;pointer-events:none;transition:opacity .4s}
+.snd.on{opacity:1;pointer-events:auto}
+.carta{background:#fff;border-radius:24px;padding:22px 20px;box-shadow:0 12px 34px rgba(238,78,134,.14);margin-bottom:16px;font-size:16.5px;line-height:1.6}
+.carta p{opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform .9s ease;margin-bottom:14px}
+.carta p.v{opacity:1;transform:none}
+.carta .ass{font-weight:700;color:var(--pink-d);margin:0}
+.pens{display:grid;gap:10px}
+.pen{background:var(--blush);border-radius:16px;padding:13px 15px}
+.pen i{display:block;font-style:italic;font-weight:600;color:var(--plum);font-size:15.5px}
+.pen span{display:block;font-size:14px;color:var(--plum-2);margin-top:4px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.path{border-radius:16px;padding:13px 12px;font-size:13.5px}
+.path h4{font-size:14px;margin-bottom:8px;line-height:1.25}
+.path ul{list-style:none;display:grid;gap:7px}
+.path li{display:flex;gap:6px;line-height:1.35}
+.path.a{background:#F4EEF1;color:#6E5A66}.path.a li:before{content:"✕";color:#B9A3B1;font-weight:800}
+.path.b{background:linear-gradient(160deg,#FFF1F6,#E9F7B5);border:2px solid var(--pink-2)}.path.b li:before{content:"✓";color:var(--green);font-weight:800}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 2px}
+.price s{color:var(--muted);font-size:15px}.price b{font-size:30px;font-weight:800;letter-spacing:-.6px}
+.perday{display:inline-block;background:var(--lemon);color:var(--plum);font-weight:700;font-size:13px;padding:4px 10px;border-radius:8px;margin-bottom:10px}
+.vision{background:linear-gradient(165deg,var(--plum),#6E2B57);color:#fff;border-radius:24px;padding:22px 20px;margin-bottom:14px}
+.vision h3{color:#fff;font-size:19px}
+.vision p{color:rgba(255,255,255,.92);font-size:15.5px;line-height:1.6}
+.vision img{width:100%;aspect-ratio:1.3;object-fit:cover;border-radius:16px;margin:4px 0 14px;background:rgba(255,255,255,.1)}
 .sticky{position:sticky;bottom:0;padding:12px 0 calc(6px + var(--safe-b));background:linear-gradient(transparent,#FFF6F9 30%);z-index:5}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="hdr"><button class="back hide" id="back" aria-label="Voltar">‹</button><div class="logo">dômy</div></div>
+  <div class="hdr"><button class="back hide" id="back" aria-label="Voltar">‹</button><div class="logo">dômy</div><button class="snd" id="snd" aria-label="Ligar ou desligar a música">🔊</button></div>
   <div class="prog hide" id="prog"><i></i></div>
   <div class="stage" id="stage"></div>
 </div>
@@ -152,7 +176,10 @@ const CONFIG = {
   OFERTA: "https://drinkdomy.com.br/oferta/",
   KIT_FORTE: 3,          // kit indicado quando o caso pede mais tempo
   KIT_LEVE: 2,           // kit indicado quando as três frentes estão leves
-  PROVA_SOCIAL: "+29.000 mulheres já começaram por aqui",
+  PRECOS: {              // mesmos valores da página de oferta
+    2: { de: 597, por: 347, parc: "12x de R$ 35,89" },
+    3: { de: 797, por: 497, parc: "12x de R$ 51,40" }
+  },
   META_PIXEL_ID: ""      // opcional: eventos do quiz no Meta
 };
 const U = "https://drinkdomy.com.br/wp-content/uploads/";
@@ -165,7 +192,8 @@ const FOTO = {
   maos:   U + "2026/04/Rectangle-28726_11zon.webp",
   drink:  U + "2026/04/7-%E2%86%92-Figure-18.webp",
   pote:   U + "2026/11/domy-quiz-pote.webp",
-  ret:    U + "2026/04/Frame-1948758580_11zon-scaled.webp"
+  ret:    U + "2026/04/Frame-1948758580_11zon-scaled.webp",
+  dor:    U + "2026/04/flowtina-na-rotina-6_11zon-1.webp"
 };
 const DEPO = [
   { n:"carol.lima_",   t:"Sinceramente, nunca mais tive problema com barriga inchada! Eu tô realmente muito bem. E o sabor então… incrível!" },
@@ -187,6 +215,7 @@ function px(ev, data){ try { if (window.fbq) fbq("trackCustom", ev, data || {});
 const Q = [
   { id:"intro", type:"intro" },
   { id:"nome", type:"nome" },
+  { id:"carta", type:"carta" },
   { id:"rotina", type:"choice", t:() => `Me conta${N()}: como é o seu dia a dia hoje?`, s:"Assim a avaliação entende a sua vida real, não a ideal.",
     o:[ ["🏃‍♀️","Corrida, trabalho fora o dia todo","", "Dia corrido assim deixa pouco espaço para você. Vou levar isso em conta."],
         ["💻","Trabalho em casa, mas não paro um minuto","", "Em casa parece mais fácil, mas a gente sabe que o dia não para. Anotado."],
@@ -278,9 +307,9 @@ function render(dir = 1){
   const build = () => {
     st.innerHTML = "";
     const el = document.createElement("div"); el.className = "screen" + (dir < 0 ? " back-in" : ""); st.appendChild(el);
-    ({ intro: vIntro, nome: vNome, choice: vChoice, multi: vMulti, story: vStory, loading: vLoading, result: vResult })[q.type](el, q);
+    ({ intro: vIntro, nome: vNome, carta: vCarta, choice: vChoice, multi: vMulti, story: vStory, loading: vLoading, result: vResult })[q.type](el, q);
     const pos = Q.slice(0, idx + 1).filter(x => ["nome","choice","multi"].includes(x.type)).length;
-    $("#prog").classList.toggle("hide", ["intro","loading","result"].includes(q.type));
+    $("#prog").classList.toggle("hide", ["intro","carta","loading","result"].includes(q.type));
     $("#prog i").style.width = Math.round(pos / PERG * 100) + "%";
     $("#back").classList.toggle("hide", !hist.length || ["loading","result"].includes(q.type));
     window.scrollTo(0, 0);
@@ -294,22 +323,21 @@ $("#back").onclick = () => { if (!hist.length || busy) return; busy = true; idx 
 /* ---------- telas ---------- */
 function vIntro(el){
   el.innerHTML = `<div class="stag">
-    <div class="hero"><img src="${FOTO.capa}" alt="Mulher sorrindo com o pote de Domy" onerror="this.src='${FOTO.flat}'"></div>
+    <div class="hero"><img src="${FOTO.dor}" alt="Mulher com a mão na barriga, desconfortável" style="object-position:center 30%" onerror="this.parentNode.style.display='none'"></div>
     <span class="kicker">⏱ Avaliação rápida · 2 minutos</span>
-    <h1>Você faz tudo “certo” e o seu corpo <em>continua não respondendo?</em></h1>
-    <p class="lead">Acorda inchada, passa a tarde brigando com a vontade de doce, chega à noite sem energia. E, no fundo, acha que o problema é você.</p>
-    <p class="lead"><b style="color:var(--plum)">Não é. E em 2 minutos você vai entender por quê.</b></p>
+    <h1>Quantas vezes você já <em>trocou de roupa por causa da barriga?</em></h1>
+    <p class="lead">Quantas segundas-feiras você prometeu que agora ia? Quantas tardes perdeu para a vontade de doce? Quantas noites foi dormir achando que o problema era você?</p>
+    <p class="lead"><b style="color:var(--plum)">Respira. Não é você.</b> Em 2 minutos você vai entender o que está acontecendo com o seu corpo, e por que tudo o que tentou até agora parecia não funcionar.</p>
     <ul class="how">
-      <li><b class="n">1</b><span>Você responde ${PERG} perguntas rápidas, como numa conversa, sobre sua rotina, seu intestino, sua fome e sua energia.</span></li>
+      <li><b class="n">1</b><span>Você responde ${PERG} perguntas rápidas, como numa conversa, sobre a sua rotina, o seu intestino, a sua fome e a sua energia.</span></li>
       <li><b class="n">2</b><span>A avaliação cruza as respostas e mostra o que está travando o seu corpo.</span></li>
-      <li><b class="n">3</b><span>No final, você recebe a indicação certa para o seu caso.</span></li>
+      <li><b class="n">3</b><span>No final, você descobre o caminho certo para o seu caso.</span></li>
     </ul>
-    <div><button class="cta" id="go">Começar minha avaliação →</button>
-    <div class="micro"><span>🔒 Sem cadastro</span><span>⏱ Menos de 2 minutos</span><span>💗 Respostas só suas</span></div></div>
-    <div class="social"><div class="avatars"><img src="${FOTO.amigas}" alt=""><img src="${FOTO.sorriso}" alt=""><img src="${FOTO.ret}" alt=""></div><span>${esc(CONFIG.PROVA_SOCIAL)}</span></div>
+    <div><button class="cta" id="go">Quero entender o que acontece comigo →</button>
+    <div class="micro"><span>🔒 Sem cadastro</span><span>⏱ Menos de 2 minutos</span><span>🎧 Melhor com som</span></div></div>
     <p class="disc">Avaliação de hábitos e rotina. Não é diagnóstico médico e não substitui consulta com nutricionista ou médico.</p>
   </div>`;
-  el.querySelector("#go").onclick = () => { px("QuizInicio"); next(); };
+  el.querySelector("#go").onclick = () => { MUSICA.start(); px("QuizInicio"); next(); };
 }
 function vNome(el){
   el.innerHTML = `<div class="stag">
@@ -324,6 +352,23 @@ function vNome(el){
   i.onkeydown = e => { if (e.key === "Enter" && i.value.trim()) b.click(); };
   b.onclick = () => { nome = cap(i.value.trim().split(" ")[0]); i.blur(); reagir(el, `Prazer, ${esc(nome)} 💗 Responda com sinceridade. Aqui ninguém vai te julgar.`); };
   el.querySelector("#sk").onclick = () => { nome = ""; next(); };
+}
+function vCarta(el){
+  const ps = [
+    `${nome ? `Antes da primeira pergunta, ${esc(nome)}…` : "Antes da primeira pergunta…"}`,
+    "Eu sei como é acordar já cansada. Abrir o armário e escolher a roupa que esconde, não a que você gosta.",
+    "Sei como é prometer que hoje vai ser diferente e, às 4 da tarde, se pegar com um doce na mão e a culpa logo atrás.",
+    "Sei como é olhar uma foto e pensar: “quando foi que eu deixei de me reconhecer?”",
+    "E sei que você já tentou. Mais de uma vez. De tanto não dar certo, começou a acreditar que o problema é você.",
+    "<b>Não é.</b> As próximas perguntas vão te mostrar o porquê. Responda com sinceridade. Isso aqui fica só entre a gente."
+  ];
+  el.innerHTML = `<div class="carta">${ps.map((t, i) => `<p class="${i === 0 ? "ass" : ""}">${t}</p>`).join("")}</div>
+    <button class="cta" id="ok" style="opacity:0;transition:opacity .6s">Vamos lá →</button>`;
+  const P = el.querySelectorAll(".carta p"), ok = el.querySelector("#ok");
+  P.forEach((p, i) => setTimeout(() => p.classList.add("v"), 300 + i * 1350));
+  setTimeout(() => { ok.style.opacity = 1; }, 300 + P.length * 1350);
+  el.querySelector(".carta").onclick = () => { P.forEach(p => p.classList.add("v")); ok.style.opacity = 1; };
+  ok.onclick = next;
 }
 function vChoice(el, q){
   const prev = A[q.id];
@@ -395,6 +440,7 @@ function vStory(el){
       : `<p>Pelas suas respostas, ${lista ? `tudo o que você sente (${lista})` : "os sinais que você sente"} faz parte do <b>ciclo ${c.nome}</b>:</p>
       <div class="cycle">${c.passos.map((p, i) => `${i ? '<div class="cy-arrow">↓</div>' : ""}<div class="cy ${i === c.passos.length - 1 ? "loop" : ""}"><span>${p[0]}</span>${p[1]}</div>`).join("")}<div class="cy-arrow">↺ e tudo começa de novo</div></div>
       <p style="margin-top:12px">Enquanto esse ciclo estiver ligado, <b>nenhuma dieta vai parecer suficiente</b>. Por isso você sente que tenta, tenta, e não sai do lugar.</p>`}
+      ${r.leve ? "" : `<p>E o pior desse ciclo nem é o que ele faz com o seu corpo. É o que ele faz com você por dentro: a cada recomeço que não dá certo, você confia um pouco menos em si mesma.</p>`}
       <p style="margin:0;font-weight:700;color:var(--pink-d)">A boa notícia: ciclo se quebra. E é isso que a gente vai ver agora.</p>
     </div>
     <button class="cta" id="ok">Continuar →</button></div>`;
@@ -410,7 +456,10 @@ function vLoading(el){
     <div class="testi" id="tt"></div></div>`;
   const arc = el.querySelector("#arc"), pc = el.querySelector("#pc"), ls = el.querySelectorAll(".lsteps div"), tt = el.querySelector("#tt");
   let t0 = performance.now(), dur = 6200, di = 0;
-  const showT = () => { const d = DEPO[di++ % DEPO.length]; tt.style.opacity = 0; setTimeout(() => { tt.innerHTML = `<div class="stars">★★★★★</div><p>“${esc(d.t)}”</p><small>@${esc(d.n)}</small>`; tt.style.opacity = 1; }, 250); };
+  const FR = ["Inchaço, vontade de doce e cansaço da tarde costumam aparecer juntos. Por isso tantas tentativas isoladas não funcionam.",
+              "Quando o intestino trava, o corpo segura líquido e a barriga estufa, mesmo comendo pouco.",
+              "A vontade de doce no fim da tarde quase sempre vem junto com a queda de energia. Não é falta de força de vontade."];
+  const showT = () => { const d = FR[di++ % FR.length]; tt.style.opacity = 0; setTimeout(() => { tt.innerHTML = `<small style="color:var(--pink-d)">VOCÊ SABIA?</small><p style="margin-top:4px">${esc(d)}</p>`; tt.style.opacity = 1; }, 250); };
   showT(); const ti = setInterval(showT, 2600);
   const tick = now => {
     const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 2.2);
@@ -421,28 +470,47 @@ function vLoading(el){
   requestAnimationFrame(tick);
 }
 function vResult(el){
-  const r = score(), c = CICLOS[r.dom], dias = r.kit * 30;
+  MUSICA.swell();
+  const r = score(), c = CICLOS[r.dom], dias = r.kit * 30, pr = CONFIG.PRECOS[r.kit] || CONFIG.PRECOS[3];
   const tentou = A.tentou?.nomes || [];
-  const sonhos = ["acorda leve, veste a roupa que quer e passa o dia inteiro sem aquela barriga estufada", "vê o intestino funcionando sozinho, todo dia, sem esforço", "chega no fim da tarde e percebe que nem lembrou do doce", "tem energia para trabalhar, cuidar de quem ama e ainda sobra para você"];
+  const n0 = nome ? esc(nome) : "";
+  const sonhos = [
+    "Você acorda e a primeira coisa que percebe é que a barriga não amanheceu estufada. Abre o armário e escolhe a roupa que quer, não a que esconde.",
+    "Você acorda e o seu intestino simplesmente funciona. Sem remédio, sem esforço, sem aquele peso o dia inteiro.",
+    "São 4 da tarde. A vontade de doce chega, e passa. Você nem percebe. E à noite não tem culpa nenhuma para carregar.",
+    "Você chega ao fim do dia com energia sobrando. Brinca, conversa, sai, vive. E ainda tem tempo para você."
+  ];
   const sonho = sonhos[A.sonho?.i ?? 0];
-  const fotoSonho = [FOTO.sorriso, FOTO.drink, FOTO.amigas, FOTO.capa][A.sonho?.i ?? 0];
   const medo = A.compromisso?.i === 3;
+  // pensamentos de acordo com as respostas
+  const pens = [];
+  pens.push(["Por que comigo nada funciona?", "Funciona. Você só estava tentando apagar um incêndio de três lados com um balde só."]);
+  if (r.front.I !== "leve") pens.push(["Vou ter que viver com essa barriga para sempre.", "Não vai. Inchaço tem causa. E toda causa tem um caminho."]);
+  if (r.front.S !== "leve") pens.push(["Comi de novo. Eu não tenho controle nenhum.", "Você tem. O que falta é o seu corpo parar de pedir socorro às 4 da tarde."]);
+  if ((A.espelho?.v || "").match(/M[23]/)) pens.push(["Vou ficar de fora da foto.", "Você merece aparecer nas fotos da sua própria vida."]);
+  if (r.front.E !== "leve") pens.push(["Ando tão cansada que nem me reconheço.", "Você continua aí. Só está sem energia para aparecer."]);
+  pens.push(["Segunda-feira eu começo de novo.", "Você não precisa recomeçar toda semana. Precisa de algo que consiga manter."]);
   const url = (() => { const u = new URL(CONFIG.OFERTA); new URLSearchParams(location.search).forEach((v, k) => u.searchParams.set(k, v)); u.searchParams.set("quiz", "domy"); u.searchParams.set("kit", r.kit); return u.toString(); })();
+  const brl = v => "R$ " + v.toFixed(2).replace(".", ",");
   el.innerHTML = `<div class="stag">
     <span class="badge">✓ Sua avaliação está pronta</span>
-    <h1>${r.leve ? `${nome ? esc(nome) + ", você" : "Você"} está <em>no caminho certo.</em>` : `${nome ? esc(nome) + ", a" : "A"} culpa <em>nunca foi sua.</em>`}</h1>
-    <p class="lead">${r.leve ? "Seu corpo está respondendo bem. O próximo passo é manter esse equilíbrio, para que pequenos sinais não virem um ciclo." : `Seu corpo não está te sabotando. Ele está preso no <b>ciclo ${c.nome}</b>, e é por isso que o esforço não aparece no espelho.`}</p>
+    <h1>${r.leve ? `${n0 ? n0 + ", você" : "Você"} está <em>no caminho certo.</em>` : `${n0 ? n0 + ", a" : "A"} culpa <em>nunca foi sua.</em>`}</h1>
+    <p class="lead">${r.leve ? "Seu corpo está respondendo bem. O próximo passo é proteger esse equilíbrio, para que pequenos sinais não virem um ciclo." : `Seu corpo não está te sabotando. Ele está preso no <b>ciclo ${c.nome}</b>. É por isso que o esforço não aparece no espelho, e por isso você se sente tão cansada de tentar.`}</p>
 
     <div class="card"><h3>O que a sua avaliação mostrou</h3>
       ${["I","S","E"].map(k => `<div class="meter"><div class="top"><span>${FRENTE[k]}</span><span class="${NIVEL[r.front[k]][1]}">${NIVEL[r.front[k]][0]}</span></div><div class="bar"><i data-w="${r.pct[k]}"></i></div><small>${EXPL[k][r.front[k]]}</small></div>`).join("")}
     </div>
 
+    ${r.leve ? "" : `<div class="card"><h3>Talvez você já tenha pensado…</h3>
+      <div class="pens">${pens.slice(0, 4).map(p => `<div class="pen"><i>“${p[0]}”</i><span>${p[1]}</span></div>`).join("")}</div></div>`}
+
     ${tentou.length ? `<div class="card"><h3>Por que ${tentou.length > 1 ? "o que você tentou não durou" : "não deu certo antes"}</h3>
       <p style="font-size:15px">Você já passou por <b>${tentou.join(", ")}</b>. Tudo isso exige força de vontade e ataca uma frente de cada vez. Só que o seu ciclo tem três: <b>intestino, fome e energia</b>. Quando uma delas continua travada, as outras puxam você de volta.</p>
       <p style="font-size:15px;margin:0">Não faltou esforço. <b>Faltou a ferramenta certa.</b></p></div>` : ""}
 
-    <div class="card"><h3>O que destrava esse ciclo</h3>
-      <p style="font-size:15px">A Domy é um drink funcional sabor pink lemonade que age nas três frentes ao mesmo tempo, em uma dose por dia:</p>
+    <div class="card"><span style="font-size:12.5px;font-weight:700;color:var(--pink-d);letter-spacing:.6px">A SOLUÇÃO PARA O SEU CASO</span><h3 style="margin-top:4px">O que destrava esse ciclo</h3>
+      <div class="hero" style="aspect-ratio:1.4;margin:6px 0 14px"><img src="${FOTO.flat}" alt="Domy, drink funcional sabor pink lemonade" onerror="this.parentNode.style.display='none'"></div>
+      <p style="font-size:15px">Conheça a <b>Domy</b>: um drink funcional sabor pink lemonade que age nas três frentes ao mesmo tempo, em uma dose por dia. Sem dieta radical, sem sofrimento, sem depender de força de vontade.</p>
       <div class="ing">
         <div><b>Fibras</b><span>7 g por dose</span><small>Auxiliam o funcionamento do intestino e a saciedade</small></div>
         <div><b>Cromo</b><span>250 mcg por dose</span><small>Auxilia no metabolismo dos macronutrientes</small></div>
@@ -451,34 +519,112 @@ function vResult(el){
       </div>
       <p style="font-size:13.5px;color:var(--plum-2);margin:12px 0 0">2 scoops em 200 ml de água gelada. Pronto em 30 segundos. Zero açúcar.</p></div>
 
+    <div class="card"><h3>Você tem dois caminhos a partir de hoje</h3>
+      <div class="paths">
+        <div class="path a"><h4>Se nada mudar</h4><ul><li>Acordar inchada e escolher a roupa pela barriga</li><li>Brigar com o doce todas as tardes</li><li>Prometer que segunda começa de novo</li><li>Dormir achando que o problema é você</li></ul></div>
+        <div class="path b"><h4>Com a Domy, um dia de cada vez</h4><ul><li>30 segundos de manhã, com um drink que você gosta</li><li>Intestino funcionando e barriga mais leve</li><li>A tarde passando sem atacar o doce</li><li>Dormir orgulhosa de você</li></ul></div>
+      </div></div>
+
     <div class="card plan"><span class="tag">INDICADO PARA VOCÊ</span>
       <div class="plan-row"><img src="${FOTO.kit3}" alt="Kit Domy" onerror="this.src='${FOTO.flat}'"><div><span style="font-size:12.5px;font-weight:700;color:var(--pink-d)">SEU PROTOCOLO</span><b>Domy ${dias} dias</b><span style="font-size:14px;color:var(--plum-2)">${r.kit} potes · 1 drink por dia</span></div></div>
-      <p style="font-size:14.5px">${r.kit >= 3 ? `Pelo que você contou${r.sc.T >= 2 ? ", e pelo tempo que você convive com isso" : ""}, o seu corpo precisa de constância para sair do ciclo de vez. Os primeiros sinais aparecem nas primeiras semanas, mas é com ${dias} dias que o cuidado vira hábito e a diferença se mantém.` : `Como o seu corpo já está em um bom momento, ${dias} dias são suficientes para criar o hábito e manter o equilíbrio.`}</p>
+      <p style="font-size:14.5px">${r.kit >= 3 ? `Pelo que você contou${r.sc.T >= 2 ? ", e pelo tempo que você convive com isso" : ""}, o seu corpo precisa de constância para sair do ciclo de vez. Os primeiros sinais aparecem nas primeiras semanas, mas é com ${dias} dias que o cuidado vira hábito e a leveza fica.` : `Como o seu corpo já está em um bom momento, ${dias} dias são suficientes para criar o hábito e manter o equilíbrio.`}</p>
+      <div class="price"><s>${brl(pr.de)}</s><b>${brl(pr.por)}</b><span style="font-size:14px;color:var(--plum-2)">ou ${pr.parc}</span></div>
+      <span class="perday">Menos de ${brl(Math.ceil(pr.por / dias * 10) / 10)} por dia. Menos que um cafezinho.</span>
       <ul class="ul"><li>Compra única, sem assinatura</li><li>Frete grátis nos kits de 2 e 3 potes</li><li>Pix ou até 12x no cartão</li></ul>
-      <a class="cta green" href="${url}" data-cta>Quero começar meu protocolo →</a></div>
+      <a class="cta green" href="${url}" data-cta>Quero começar hoje →</a></div>
 
-    <div class="future"><img src="${fotoSonho}" alt="" onerror="this.parentNode.style.display='none'"><div><span style="font-size:13px;opacity:.9">Agora imagine daqui a 30 dias…</span><b>Você ${sonho}.</b></div></div>
+    <div class="vision"><h3>Agora feche os olhos por um segundo e imagine daqui a ${dias} dias…</h3>
+      <img src="${[FOTO.sorriso, FOTO.drink, FOTO.amigas, FOTO.capa][A.sonho?.i ?? 0]}" alt="" onerror="this.style.display='none'">
+      <p>${sonho}</p>
+      <p>Alguém comenta que você está diferente. Mais leve, mais disposta, mais você. E você sorri, porque sabe que dessa vez não foi sofrimento. Foi só um cuidado, todos os dias.</p>
+      <p style="margin:0;font-size:12px;opacity:.7">Os resultados variam de pessoa para pessoa.</p></div>
 
     <div class="card"><h3>O que você vai sentir</h3>
       <div class="tl"><div><b>3 a 7 dias</b><span>O drink entra na rotina. Mais energia e disposição no dia a dia.</span></div>
       <div><b>14 a 30 dias</b><span>Menos inchaço, intestino mais regular e menos vontade de doce.</span></div>
-      <div class="hl"><b>30 a ${dias} dias</b><span>O cuidado vira hábito, e a leveza fica.</span></div></div>
-      <p style="font-size:12px;color:var(--muted);margin:10px 0 0">Os resultados variam de pessoa para pessoa.</p></div>
+      <div class="hl"><b>30 a ${dias} dias</b><span>O cuidado vira hábito, e a leveza fica.</span></div></div></div>
 
     <div class="card"><h3>Quem já passou por isso</h3>
       ${DEPO.map(d => `<div class="rv"><div class="stars">★★★★★</div><p>“${esc(d.t)}”</p><small>@${esc(d.n)}</small></div>`).join("")}
       <div class="trust"><div><b>🔒</b>Compra segura</div><div><b>📦</b>Envio para todo o Brasil</div><div><b>💗</b>Sem assinatura</div></div></div>
 
-    <div class="card" style="background:linear-gradient(150deg,#fff,var(--blush))">
-      <p class="big-quote" style="font-size:19px">${medo ? "Você disse que tem medo de desistir de novo. Desta vez é diferente:" : "Você já fez a parte mais difícil:"} <em>${medo ? "não depende de força de vontade, só de 30 segundos por dia." : "parar de se culpar."}</em></p>
-      <p style="font-size:15px;margin:0">${nome ? esc(nome) + ", o" : "O"} seu corpo nunca esteve contra você. Ele só precisava do cuidado certo. Comece hoje e daqui a algumas semanas você vai se perguntar por que esperou tanto.</p></div>
+    <div class="carta" style="font-size:15.5px">
+      <p class="ass v">Uma última coisa${n0 ? ", " + n0 : ""}.</p>
+      <p class="v">Você passou tanto tempo cuidando de tudo e de todos que se acostumou a ficar por último. Se acostumou com a barriga estufada, com a culpa depois do doce, com o cansaço que não passa.</p>
+      <p class="v">Mas se acostumar não é a mesma coisa que estar bem.</p>
+      ${medo ? `<p class="v">Você me disse que tem medo de desistir de novo. Eu entendo. Por isso esse caminho não depende de força de vontade: depende de 30 segundos por dia.</p>` : ""}
+      <p class="v">Os próximos ${dias} dias vão passar de qualquer jeito. Você pode chegar ao fim deles do mesmo jeito que está hoje, ou mais leve, com energia e em paz com o espelho.</p>
+      <p class="v" style="margin:0"><b>Essa escolha é sua. E ela começa hoje.</b></p>
+    </div>
 
     <div class="sticky"><a class="cta green" href="${url}" data-cta>Quero minha Domy ${dias} dias →</a></div>
     <p class="disc">Avaliação de hábitos e rotina feita a partir das suas respostas. Não é diagnóstico e não substitui consulta com nutricionista ou médico. A Domy é um suplemento alimentar e não substitui uma alimentação equilibrada. Gestantes e lactantes devem consultar o médico antes de usar.</p>
   </div>`;
   setTimeout(() => el.querySelectorAll(".bar i").forEach(b => b.style.width = b.dataset.w + "%"), 400);
-  el.querySelectorAll("[data-cta]").forEach(a => a.addEventListener("click", () => px("QuizCliqueOferta", { kit: r.kit })));
+  el.querySelectorAll("[data-cta]").forEach(a => a.addEventListener("click", () => { px("QuizCliqueOferta", { kit: r.kit }); MUSICA.fade(); }));
 }
+
+/* ---------- trilha sonora (gerada no navegador, sem direitos autorais) ---------- */
+const MUSICA = (() => {
+  let ctx, master, rev, on = false, muted = false, timer, t0, step = 0;
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const PROG = [[57,60,64],[53,57,60],[48,52,55],[55,59,62]];  // Lá menor, Fá, Dó, Sol
+  const BEAT = 0.75;                                             // segundos por nota
+  function impulso(seg){ const len = ctx.sampleRate * seg, b = ctx.createBuffer(2, len, ctx.sampleRate); for (let c = 0; c < 2; c++){ const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); } return b; }
+  function pad(notas, t, dur){
+    notas.forEach(m => [0, 7].forEach(det => {
+      const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+      o.type = "triangle"; o.frequency.value = hz(m - 12); o.detune.value = det;
+      f.type = "lowpass"; f.frequency.value = 900;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.032, t + 1.6); g.gain.setValueAtTime(.032, t + dur - 1.2); g.gain.linearRampToValueAtTime(0, t + dur + .8);
+      o.connect(f); f.connect(g); g.connect(master); g.connect(rev); o.start(t); o.stop(t + dur + 1);
+    }));
+  }
+  function piano(m, t, vel){
+    [1, 2, 3].forEach((h, k) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = hz(m) * h;
+      const a = vel * [.16, .05, .02][k];
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + 3.2 - k);
+      o.connect(g); g.connect(master); g.connect(rev); o.start(t); o.stop(t + 3.3);
+    });
+  }
+  function agenda(){
+    const agora = ctx.currentTime;
+    while (t0 + step * BEAT < agora + 1.2) {
+      const t = t0 + step * BEAT, compasso = Math.floor(step / 8), acorde = PROG[compasso % 4], pos = step % 8;
+      if (pos === 0) { pad(acorde, t, 8 * BEAT); piano(acorde[0] - 12, t, .9); }
+      const arp = [0, 1, 2, 1, 2, 0, 1, 2];
+      if (pos !== 0 && Math.random() > .18) piano(acorde[arp[pos]] + 12, t + (Math.random() - .5) * .04, .45 + Math.random() * .25);
+      if (pos === 6 && compasso % 2 === 1) piano(acorde[2] + 24, t + BEAT / 2, .25);
+      step++;
+    }
+  }
+  function vol(v, seg){ if (!master) return; const t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(v, t + seg); }
+  const btn = () => document.getElementById("snd");
+  function ui(){ const b = btn(); if (!b) return; b.classList.toggle("on", on); b.textContent = muted ? "🔇" : "🔊"; }
+  return {
+    start(){
+      if (on) return;
+      try {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        master = ctx.createGain(); master.gain.value = 0;
+        rev = ctx.createConvolver(); rev.buffer = impulso(3.2);
+        const rg = ctx.createGain(); rg.gain.value = .55; rev.connect(rg); rg.connect(master);
+        master.connect(ctx.destination);
+        t0 = ctx.currentTime + .1; step = 0; agenda(); timer = setInterval(agenda, 250);
+        on = true; muted = sessionStorage.getItem("domyMudo") === "1"; vol(muted ? 0 : .55, 4); ui();
+      } catch(e){}
+    },
+    toggle(){ if (!on) return this.start(); muted = !muted; sessionStorage.setItem("domyMudo", muted ? "1" : "0"); vol(muted ? 0 : .55, .8); ui(); },
+    swell(){ if (on && !muted) { vol(.8, 3); setTimeout(() => !muted && vol(.55, 6), 9000); } },
+    fade(){ if (on) vol(0, 1.2); },
+    resume(){ if (on && !muted) { try { ctx.resume(); } catch(e){} vol(.55, 1.5); } }
+  };
+})();
+document.getElementById("snd").onclick = () => MUSICA.toggle();
+document.addEventListener("visibilitychange", () => { document.hidden ? MUSICA.fade() : MUSICA.resume(); });
+window.addEventListener("pageshow", e => { if (e.persisted) MUSICA.resume(); });
 
 /* ---------- pixel opcional ---------- */
 if (CONFIG.META_PIXEL_ID) {
