@@ -308,10 +308,12 @@ footer .disc{grid-column:1/-1;font-size:12.5px;opacity:.75;border-top:1px solid 
   .card h3{font-size:19px}
   .card p{font-size:14px}
   .ico{width:48px;height:48px;margin-bottom:10px}
-  .etapas,.deps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:6px 20px 16px;gap:14px}
-  .etapas::-webkit-scrollbar,.deps::-webkit-scrollbar{display:none}
-  .et,.dep{flex:0 0 82%;scroll-snap-align:center}
-  .et img{aspect-ratio:742/380}
+  .etapas{grid-template-columns:1fr;gap:14px}
+  .deps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:6px 20px 16px;gap:14px}
+  .deps::-webkit-scrollbar{display:none}
+  .dep{flex:0 0 82%;scroll-snap-align:center}
+  .et img{aspect-ratio:742/330}
+  .et .bd{padding:16px 18px 20px}
   .et h3{font-size:21px}
   .dores,.prints,.uso{overscroll-behavior-x:contain}
   .rev{transform:translateY(16px);transition-duration:.5s}
@@ -432,7 +434,7 @@ footer .disc{grid-column:1/-1;font-size:12.5px;opacity:.75;border-top:1px solid 
     <div class="et rev"><div class="ph"><img src="__U__/2026/04/Frame-1948758574_11zon.webp" alt="Mulher beliscando salgadinho no sofá" loading="lazy"><span class="num">Pilar 2 · Fome</span></div><div class="bd"><h3>Acalma a fome</h3><p>Aminoácidos ligados à saciedade e ao bem-estar, com cromo para ajudar a controlar a vontade de doce.</p><div class="atv"><span>Triptofano</span><span>L-tirosina</span><span>Fenilalanina</span><span>Teanina</span><span>Picolinato de cromo</span></div></div></div>
     <div class="et rev"><div class="ph"><img src="__U__/2026/04/Frame-1948758582_11zon.webp" alt="Mulher com a mão na barriga" loading="lazy"><span class="num">Pilar 3 · Desinchaço</span></div><div class="bd"><h3>Desincha a barriga</h3><p>Fibras que formam um gel no estômago, trazem saciedade e fazem o intestino funcionar.</p><div class="atv"><span>Mix de 8 fibras</span><span>Magnésio</span><span>Glicina</span></div></div></div>
   </div>
-  <p class="arraste center">Arraste para o lado →</p>
+  
   <p class="resumo rev">São <b>13 ativos</b> ao todo, juntos em uma dose com sabor de pink lemonade.</p>
 </div></section>
 
