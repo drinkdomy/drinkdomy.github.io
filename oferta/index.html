@@ -7,55 +7,70 @@
 <meta name="description" content="Domy: drink funcional sabor pink lemonade de ação tripla. Menos fome, menos inchaço e mais energia. Zero açúcar, pronto em 30 segundos.">
 <meta name="theme-color" content="#F2457F">
 <link rel="icon" href="../app/icon-192.png">
+<link rel="preconnect" href="https://drinkdomy.com.br">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="https://drinkdomy.com.br/wp-content/uploads/2026/11/domy-oferta-gal4.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --pink:#F2457F; --pink-d:#D42566; --pink-dd:#A0154A; --pink-l:#FF7FA8;
+  --pink:#F2457F; --pink-d:#D42566; --pink-dd:#A0154A;
   --blush:#FFF0F5; --blush-2:#FFE1EC; --cream:#FFF9F6;
   --lime:#E2F7A1; --lime-d:#C9EC62; --plum:#3A0F28; --plum-2:#6B3A55; --muted:#8E6A7E;
-  --green:#14A660; --line:#F6D3E1; --safe-b:env(safe-area-inset-bottom,0px);
+  --line:#F6D3E1; --safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--plum);background:var(--cream);font-size:16px;line-height:1.5;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
+b,strong{font-weight:800}
 .w{max-width:1140px;margin:0 auto;padding:0 20px}
 .w-s{max-width:760px;margin:0 auto;padding:0 20px}
-section{padding:72px 0;position:relative}
+section{padding:80px 0;position:relative}
 .center{text-align:center}
-h1,h2,h3{font-weight:800;letter-spacing:-.8px;line-height:1.02}
-h2{font-size:clamp(32px,5vw,50px);color:var(--pink-d);margin-bottom:14px}
-h2 .lime{color:var(--plum);background:var(--lime);padding:0 10px;border-radius:12px;display:inline-block;transform:rotate(-1.5deg)}
+h1,h2,h3{font-weight:800;letter-spacing:-.8px;line-height:1.03}
+h2{font-size:clamp(32px,4.8vw,50px);color:var(--pink-d);margin-bottom:14px}
+h2 .hl{color:var(--plum);background:var(--lime);padding:0 10px;border-radius:12px;display:inline-block;transform:rotate(-1.5deg)}
 .sub{font-size:18px;color:var(--plum-2);max-width:640px;margin:0 auto}
 .tag{display:inline-block;border:2px solid var(--pink);color:var(--pink-d);font-weight:800;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:6px 18px;border-radius:99px;margin-bottom:18px;background:#fff}
+.ponte{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:44px;font-weight:700;font-size:17px}
+.ponte svg{animation:desce 1.6s ease-in-out infinite}
+@keyframes desce{50%{transform:translateY(6px)}}
 
-/* botão 3D */
+/* botões */
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:20px 38px;border-radius:16px;font-weight:800;font-size:19px;letter-spacing:.3px;text-transform:uppercase;color:#fff;
   background:linear-gradient(180deg,#FF5C93 0%,var(--pink-d) 100%);box-shadow:0 6px 0 var(--pink-dd),0 16px 30px rgba(212,37,102,.35);border:0;cursor:pointer;font-family:inherit;transition:transform .1s,box-shadow .1s}
+.btn:hover{filter:brightness(1.04)}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--pink-dd),0 8px 18px rgba(212,37,102,.3)}
-.btn svg{flex:none}
 .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);animation:brilho 3.2s ease-in-out infinite}
 @keyframes brilho{0%,55%{left:-60%}100%{left:130%}}
 .btn.lime{color:var(--plum);background:linear-gradient(180deg,#F1FFC4 0%,var(--lime-d) 100%);box-shadow:0 6px 0 #9CC23A,0 16px 30px rgba(58,15,40,.2)}
 .btn.full{display:flex;width:100%;padding:18px 14px;font-size:17px}
-.btn-note{display:block;margin-top:14px;font-size:14px;color:var(--muted);font-weight:600}
+.btn.sm{padding:11px 20px;font-size:14px;border-radius:12px;box-shadow:0 4px 0 var(--pink-dd)}
+.btn.sm:after{display:none}
+.confia{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;font-weight:600}
+.confia span{display:flex;align-items:center;gap:6px}
 
-/* faixa letreiro */
+/* letreiros */
 .tick{overflow:hidden;white-space:nowrap;background:var(--pink);color:#fff;font-weight:800;font-size:15px;letter-spacing:.6px;text-transform:uppercase;padding:13px 0}
 .tick.lime{background:var(--lime);color:var(--pink-d)}
 .tick.plum{background:var(--plum);color:#fff;font-size:12.5px;padding:9px 0}
-.tick .tr{display:inline-flex;animation:corre 30s linear infinite}
+.tick .tr{display:inline-flex;animation:corre 32s linear infinite}
 .tick span{display:inline-flex;align-items:center;gap:18px;padding-right:18px}
-.tick i{font-style:normal;opacity:.75}
+.tick i{font-style:normal;opacity:.7}
 @keyframes corre{to{transform:translateX(-50%)}}
 
 /* topo */
 .top{background:#fff;border-bottom:1px solid var(--line)}
 .top .w{display:flex;justify-content:center;align-items:center;padding-top:12px;padding-bottom:12px}
 .top img{height:34px;width:auto}
+.shdr{position:fixed;top:0;left:0;right:0;z-index:45;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .3s}
+.shdr.on{transform:none}
+.shdr .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:9px;padding-bottom:9px}
+.shdr img{height:28px;width:auto}
+.shdr .mid{font-size:14px;font-weight:600;color:var(--plum-2)}
+.shdr .mid b{color:var(--pink-d)}
 .quizbar{display:none;background:var(--lime);color:var(--plum);font-size:15px;text-align:center;padding:11px 16px;font-weight:600}
 .quizbar.on{display:block}
 .quizbar a{font-weight:800;text-decoration:underline;text-underline-offset:3px;color:var(--pink-dd);margin-left:6px;white-space:nowrap}
@@ -68,20 +83,45 @@ h2 .lime{color:var(--plum);background:var(--lime);padding:0 10px;border-radius:1
 .hero h1{font-size:clamp(40px,5.6vw,66px);letter-spacing:-1.6px;margin-bottom:18px}
 .hero h1 em{font-style:normal;color:var(--lime)}
 .hero p{font-size:19px;max-width:500px;opacity:.95;margin-bottom:28px}
-.hero p b{font-weight:800}
 .hero .proof{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:15px;font-weight:600}
 .stars{color:#FFD43B;letter-spacing:2px;font-size:17px}
+.hero .confia{opacity:.95}
 .hero .pic{position:relative;align-self:end;height:100%;display:flex;align-items:flex-end;justify-content:center}
 .hero .pic img{width:100%;max-width:520px;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:36px 36px 0 0;box-shadow:0 -10px 60px rgba(58,15,40,.25)}
-.hero .badge{position:absolute;right:6%;top:18%;width:118px;height:118px;border-radius:50%;background:var(--lime);color:var(--plum);display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.05;font-size:15px;transform:rotate(10deg);box-shadow:0 10px 24px rgba(58,15,40,.25)}
+.hero .badge{position:absolute;right:6%;top:18%;width:118px;height:118px;border-radius:50%;background:var(--lime);color:var(--plum);display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.05;font-size:15px;transform:rotate(10deg);box-shadow:0 10px 24px rgba(58,15,40,.25);animation:flutua 5s ease-in-out infinite}
 .hero .badge b{display:block;font-size:30px;color:var(--pink-d)}
-.hero .badge2{position:absolute;left:4%;bottom:12%;background:#fff;color:var(--plum);border-radius:18px;padding:12px 16px;font-weight:700;font-size:14px;box-shadow:0 14px 30px rgba(58,15,40,.2);display:flex;align-items:center;gap:10px}
-.hero .badge2 b{color:var(--pink-d);font-size:22px}
+.hero .badge2{position:absolute;left:4%;bottom:12%;background:#fff;color:var(--plum);border-radius:18px;padding:12px 16px;font-weight:700;font-size:14px;box-shadow:0 14px 30px rgba(58,15,40,.2);display:flex;align-items:center;gap:10px;line-height:1.25}
+.hero .badge2 b{color:var(--pink-d);font-size:24px}
+@keyframes flutua{50%{transform:rotate(10deg) translateY(-8px)}}
 
-/* pilares ao redor do produto */
+/* blocos coloridos */
+.blk{border-radius:44px;margin:0 8px}
+.blk.pink{background:var(--pink);color:#fff}
+.blk.pink h2{color:#fff}
+.blk.pink .sub{color:rgba(255,255,255,.92)}
+.blk.lime{background:var(--lime)}
+
+/* dor */
+.dores{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:38px}
+.dores img{width:100%;border-radius:22px;aspect-ratio:441/567;object-fit:cover;background:rgba(255,255,255,.2);box-shadow:0 14px 30px rgba(58,15,40,.18)}
+.virada{margin-top:40px;font-size:clamp(26px,3.6vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.6px}
+.virada em{font-style:normal;background:var(--lime);color:var(--plum);padding:0 10px;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* causa */
+.causa{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;counter-reset:c}
+.cz{background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:28px 24px;text-align:left;position:relative}
+.cz .n{width:44px;height:44px;border-radius:14px;background:var(--pink);color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center;margin-bottom:14px}
+.cz h3{font-size:22px;color:var(--plum);margin-bottom:6px;letter-spacing:-.4px}
+.cz p{font-size:15.5px;color:var(--plum-2)}
+.cz .ef{display:block;margin-top:12px;font-size:14px;font-weight:700;color:var(--pink-d)}
+.solu{margin:36px auto 0;max-width:720px;background:var(--plum);color:#fff;border-radius:22px;padding:22px 26px;font-size:19px;line-height:1.4}
+.solu b{color:var(--lime)}
+
+/* solução */
 .mec .grid{display:grid;grid-template-columns:1fr 330px 1fr;gap:20px;align-items:center;margin-top:40px}
 .mec .col{display:grid;gap:20px}
-.card{background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:26px 22px;text-align:center}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:26px 22px;text-align:center;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(212,37,102,.12)}
 .ico{width:58px;height:58px;border-radius:16px;margin:0 auto 14px;display:grid;place-items:center;background:var(--blush-2);color:var(--pink-d)}
 .ico.f{background:var(--pink);color:#fff}
 .card h3{font-size:23px;color:var(--pink-d);margin-bottom:8px;letter-spacing:-.4px}
@@ -91,42 +131,43 @@ h2 .lime{color:var(--plum);background:var(--lime);padding:0 10px;border-radius:1
 .mec .prod .chips{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);display:flex;gap:6px;white-space:nowrap}
 .mec .prod .chips span{background:var(--plum);color:#fff;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:99px}
 
-/* blocos coloridos arredondados */
-.blk{border-radius:44px;margin:0 8px}
-.blk.pink{background:var(--pink);color:#fff}
-.blk.pink h2{color:#fff}
-.blk.pink .sub{color:rgba(255,255,255,.92)}
-.blk.lime{background:var(--lime)}
-.blk.lime h2{color:var(--pink-d)}
-.blk.plum{background:var(--plum);color:#fff}
-.blk.plum h2{color:#fff}
+/* pilares */
+.etapas{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.et{background:#fff;border-radius:28px;overflow:hidden;color:var(--plum);box-shadow:0 14px 34px rgba(58,15,40,.12);text-align:left}
+.et .ph{position:relative}
+.et img{width:100%;aspect-ratio:742/430;object-fit:cover;object-position:top}
+.et .num{position:absolute;left:16px;top:16px;background:#fff;color:var(--pink-d);font-weight:800;font-size:13px;letter-spacing:.8px;padding:6px 12px;border-radius:99px;text-transform:uppercase}
+.et .bd{padding:20px 22px 24px}
+.et h3{font-size:24px;margin-bottom:8px}
+.et p{font-size:15px;color:var(--plum-2)}
+.et .cnt{display:inline-block;margin-top:14px;background:var(--blush-2);color:var(--pink-d);font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px}
+.et ul{list-style:none;margin-top:12px;display:grid;gap:6px}
+.et li{display:flex;gap:8px;font-size:14.5px;font-weight:600}
+.et li:before{content:"✓";color:var(--pink);font-weight:800}
 
-/* você se reconhece */
-.dores{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:38px}
-.dores img{width:100%;border-radius:22px;aspect-ratio:441/567;object-fit:cover;background:var(--blush-2);box-shadow:0 14px 30px rgba(58,15,40,.18)}
-.virada{margin-top:40px;font-size:clamp(26px,3.6vw,38px);font-weight:800;line-height:1.1;letter-spacing:-.6px}
-.virada em{font-style:normal;background:var(--lime);color:var(--plum);padding:0 10px;border-radius:10px}
-
-/* para quem */
-.pq{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
-.pq .it{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 10px 26px rgba(58,15,40,.08)}
-.pq img{width:100%;aspect-ratio:4/4.4;object-fit:cover;background:var(--blush-2)}
-.pq .cap{padding:18px 16px 22px;text-align:center;background:var(--blush)}
-.pq .ck{width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;margin:-34px auto 10px;border:3px solid var(--blush);position:relative}
-.pq b{font-size:17px;color:var(--pink-d);line-height:1.2;display:block}
+/* ingredientes */
+.ingr{overflow:hidden;margin-top:34px;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.ingr .tr{display:flex;gap:16px;width:max-content;animation:corre 70s linear infinite}
+.ingr:hover .tr{animation-play-state:paused}
+.ingr img{width:240px;height:auto;border-radius:22px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.nums div{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:18px 10px;text-align:center}
+.nums b{display:block;font-size:38px;color:var(--pink-d);line-height:1;letter-spacing:-1px}
+.nums span{display:block;font-size:14px;color:var(--plum-2);margin-top:6px;font-weight:600}
 
 /* prova */
 .rate{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:14px}
 .rate .stars{font-size:30px;letter-spacing:4px}
 .fotos{overflow:hidden;margin-top:34px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.fotos .tr{display:flex;gap:16px;width:max-content;animation:corre 50s linear infinite}
+.fotos .tr{display:flex;gap:16px;width:max-content;animation:corre 55s linear infinite}
 .fotos:hover .tr{animation-play-state:paused}
 .fotos img{width:250px;height:330px;object-fit:cover;border-radius:28px;background:var(--blush-2)}
 .deps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
-.dep{background:#fff;border-radius:24px;padding:24px;box-shadow:0 10px 26px rgba(58,15,40,.07);display:flex;flex-direction:column}
+.dep{background:#fff;border-radius:24px;padding:24px;box-shadow:0 10px 26px rgba(58,15,40,.07);display:flex;flex-direction:column;text-align:left}
 .dep .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .dep .hd b{font-size:15.5px}
 .dep .hd .stars{font-size:15px;color:#FFB800}
+.dep .lb{display:inline-block;align-self:flex-start;background:var(--blush-2);color:var(--pink-d);font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:8px;margin-bottom:8px}
 .dep p{font-size:15.5px;color:var(--plum-2);flex:1}
 .dep .rec{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:10px}
 .dep .rec span{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:12.5px;font-weight:700}
@@ -135,51 +176,49 @@ h2 .lime{color:var(--plum);background:var(--lime);padding:0 10px;border-radius:1
 .prints{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
 .prints img{width:100%;border-radius:18px;border:1px solid var(--line);background:#fff}
 
-/* 3 pilares */
-.etapas{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;position:relative}
-.et{background:#fff;border-radius:28px;overflow:hidden;color:var(--plum);box-shadow:0 14px 34px rgba(58,15,40,.12);display:flex;flex-direction:column}
-.et img{width:100%;aspect-ratio:742/600;object-fit:cover;object-position:top}
-.et .bd{padding:20px 22px 24px}
-.et small{display:block;font-weight:800;color:var(--pink);letter-spacing:1px;font-size:12.5px;text-transform:uppercase}
-.et h3{font-size:24px;margin:4px 0 8px}
-.et p{font-size:15px;color:var(--plum-2)}
-.et .pill{display:inline-block;margin-top:12px;background:var(--blush-2);color:var(--pink-d);font-weight:700;font-size:13px;padding:5px 12px;border-radius:99px}
+/* para quem */
+.pq{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
+.pq .it{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 10px 26px rgba(58,15,40,.08)}
+.pq img{width:100%;aspect-ratio:4/4.4;object-fit:cover;background:var(--blush-2)}
+.pq .cap{padding:20px 16px 22px;text-align:center;background:var(--blush)}
+.pq .ck{width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;margin:-36px auto 10px;border:3px solid var(--blush);position:relative}
+.pq b{font-size:17px;color:var(--pink-d);line-height:1.2;display:block}
+.pq small{display:block;font-size:14px;color:var(--plum-2);margin-top:6px;line-height:1.35}
 
-/* ingredientes */
-.ingr{overflow:hidden;margin-top:36px}
-.ingr .tr{display:flex;gap:16px;width:max-content;animation:corre 60s linear infinite}
-.ingr:hover .tr{animation-play-state:paused}
-.ingr img{width:250px;height:auto;border-radius:22px}
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
-.nums div{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:18px 10px;text-align:center}
-.nums b{display:block;font-size:38px;color:var(--pink-d);line-height:1;letter-spacing:-1px}
-.nums span{display:block;font-size:14px;color:var(--plum-2);margin-top:6px;font-weight:600}
-
-/* modo de uso */
+/* ritual */
 .uso{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
 .uso img{width:100%;border-radius:26px;box-shadow:0 12px 28px rgba(58,15,40,.12)}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:46px;position:relative}
+.tl:before{content:"";position:absolute;left:16%;right:16%;top:22px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--blush-2),var(--pink))}
+.tl div{position:relative;text-align:center;padding:0 14px}
+.tl i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin:0 auto 14px;background:#fff;border:4px solid var(--pink);font-style:normal;font-weight:800;color:var(--pink-d);font-size:18px}
+.tl div:last-child i{background:var(--pink);color:#fff}
+.tl b{display:block;font-size:20px;color:var(--pink-d)}
+.tl span{font-size:15.5px;color:var(--plum-2)}
+.aviso{font-size:12.5px;color:var(--muted);margin-top:16px}
 
 /* kits */
-.kits{padding-top:56px}
 .kits h2{color:var(--pink-dd)}
-.klist{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;align-items:start}
+.klist{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;align-items:start}
 .kit{position:relative;background:var(--cream);border-radius:30px;padding:16px 16px 22px;text-align:center;box-shadow:0 14px 34px rgba(58,15,40,.12)}
 .kit.dest{background:var(--pink-d);color:#fff;transform:translateY(-14px);box-shadow:0 24px 50px rgba(160,21,74,.4)}
-.kit .fita{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:var(--plum);color:#fff;font-weight:800;font-size:13px;letter-spacing:.8px;padding:8px 18px;border-radius:99px;white-space:nowrap;text-transform:uppercase;box-shadow:0 6px 14px rgba(58,15,40,.25)}
+.kit .fita{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:var(--plum);color:#fff;font-weight:800;font-size:13px;letter-spacing:.8px;padding:8px 18px;border-radius:99px;white-space:nowrap;text-transform:uppercase;box-shadow:0 6px 14px rgba(58,15,40,.25);z-index:2}
 .kit .fita.l{background:var(--lime);color:var(--plum)}
 .kit .im{border-radius:22px;overflow:hidden;background:#fff}
 .kit .im img{width:100%;aspect-ratio:1/1;object-fit:cover}
 .kit .nm{margin:-16px auto 0;position:relative;background:#fff;color:var(--pink-d);font-weight:800;font-size:15px;letter-spacing:.4px;text-transform:uppercase;padding:9px 12px;border-radius:12px;border-top:3px solid var(--pink);width:88%}
-.kit .dias{font-size:14px;margin-top:12px;opacity:.8;font-weight:600}
+.kit .dias{font-size:14px;margin-top:12px;opacity:.85;font-weight:600}
 .kit .de{margin-top:10px;font-size:15.5px}
 .kit .de s{opacity:.75}
 .kit .parc{font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1.05;color:var(--pink-d)}
 .kit.dest .parc{color:#fff}
 .kit .parc small{font-size:20px;letter-spacing:0}
-.kit .vista{font-size:15.5px;margin-bottom:10px}
-.kit .vista b{font-weight:800}
-.kit .eco{display:inline-block;background:var(--lime);color:var(--plum);font-weight:800;font-size:13.5px;padding:5px 12px;border-radius:9px;margin-bottom:6px}
-.kit .pote{font-size:13.5px;opacity:.85;margin-bottom:16px;font-weight:600}
+.kit .vista{font-size:15.5px;margin-bottom:12px}
+.kit .info{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.kit .info span{font-weight:800;font-size:13px;padding:5px 10px;border-radius:9px;background:var(--blush-2);color:var(--pink-d)}
+.kit .info span.eco{background:var(--lime);color:var(--plum)}
+.kit.dest .info span{background:rgba(255,255,255,.16);color:#fff}
+.kit.dest .info span.eco{background:var(--lime);color:var(--plum)}
 .kit .frete{margin-top:12px;font-weight:800;font-size:14px;letter-spacing:.5px;text-transform:uppercase;color:var(--pink-d)}
 .kit.dest .frete{color:var(--lime)}
 .kit .frete.n{color:var(--muted);text-transform:none;font-weight:600;letter-spacing:0}
@@ -188,8 +227,8 @@ h2 .lime{color:var(--plum);background:var(--lime);padding:0 10px;border-radius:1
 .seg span{display:flex;align-items:center;gap:8px}
 .seg svg{color:var(--pink-d)}
 
-/* nutricional */
-.nutri{display:grid;grid-template-columns:330px 1fr;gap:40px;align-items:center}
+/* fórmula */
+.nutri{display:grid;grid-template-columns:330px 1fr;gap:44px;align-items:center}
 .nutri img{width:100%;border-radius:24px;box-shadow:0 14px 34px rgba(58,15,40,.12)}
 .nutri ul{list-style:none;display:grid;gap:12px;margin-top:18px}
 .nutri li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px}
@@ -204,42 +243,57 @@ h2 .lime{color:var(--plum);background:var(--lime);padding:0 10px;border-radius:1
 .faq details p{margin-top:12px;color:var(--plum-2);font-size:16px}
 
 /* final */
-.final{text-align:center;overflow:hidden}
-.final .w-s{position:relative}
-.final h2{font-size:clamp(34px,5.4vw,56px)}
-.final p{font-size:19px;opacity:.92;margin:6px auto 30px;max-width:560px}
+.final .w{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.final h2{font-size:clamp(34px,5vw,54px)}
+.final p{font-size:19px;opacity:.94;margin:6px 0 28px;max-width:520px}
+.final img{width:100%;max-width:460px;aspect-ratio:1/1;object-fit:cover;border-radius:32px;margin-left:auto;box-shadow:0 24px 50px rgba(58,15,40,.3)}
+.final .confia{color:#fff;opacity:.92}
 
-footer{background:var(--pink-dd);color:#fff;padding:46px 0 120px;margin-top:72px}
+footer{background:var(--pink-dd);color:#fff;padding:46px 0 120px;margin-top:80px}
 footer .w{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}
 footer img{height:40px;width:auto;filter:brightness(0) invert(1)}
 footer h4{font-size:20px;color:var(--lime);margin-bottom:10px}
-footer p,footer a{font-size:14px;opacity:.9;display:block;margin-bottom:6px}
+footer p{font-size:14px;opacity:.9;margin-bottom:6px}
 footer .disc{grid-column:1/-1;font-size:12.5px;opacity:.75;border-top:1px solid rgba(255,255,255,.2);padding-top:20px;line-height:1.6}
 
-/* fixo mobile */
-.fix{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + var(--safe-b));background:linear-gradient(transparent,rgba(255,249,246,.96) 30%);transform:translateY(120%);transition:transform .35s;display:none}
+/* barra fixa celular */
+.fix{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + var(--safe-b));background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(58,15,40,.12);transform:translateY(120%);transition:transform .35s;display:none}
 .fix.on{transform:none}
-.fix .btn{max-width:520px;margin:0 auto}
+.fix .in{display:flex;align-items:center;gap:12px;max-width:520px;margin:0 auto}
+.fix .pr{flex:1;line-height:1.2;font-size:13px;color:var(--plum-2)}
+.fix .pr b{display:block;font-size:18px;color:var(--pink-d)}
+.fix .btn{padding:14px 20px;font-size:15px;border-radius:14px;box-shadow:0 4px 0 var(--pink-dd)}
 
 /* revelar */
 .rev{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rev.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none}.btn:after{display:none}.tick .tr,.fotos .tr,.ingr .tr{animation:none}}
+@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none}.btn:after,.hero .badge,.ponte svg{animation:none}.tick .tr,.fotos .tr,.ingr .tr{animation:none}}
 
 /* ======== celular ======== */
 @media (max-width:860px){
-  section{padding:54px 0}
+  section{padding:58px 0}
   .blk{border-radius:30px;margin:0 6px}
+  .shdr{display:none}
   .hero .w{grid-template-columns:1fr;gap:0;min-height:0;text-align:center}
-  .hero .txt{padding:34px 0 26px}
+  .hero .txt{padding:32px 0 26px}
   .hero p{margin:0 auto 24px;font-size:17px}
-  .hero .proof{justify-content:center}
+  .hero .proof,.hero .confia{justify-content:center}
   .hero .pic img{max-width:400px;aspect-ratio:1/1;border-radius:30px 30px 0 0}
   .hero .badge{width:96px;height:96px;font-size:13px;right:2%;top:6%}
   .hero .badge b{font-size:24px}
   .hero .badge2{left:2%;bottom:8%;font-size:12.5px;padding:10px 12px}
   .btn{padding:18px 26px;font-size:17px}
   .hero .btn{width:100%;max-width:400px}
+  .sub{font-size:16.5px}
+  .dores{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:30px -20px 0;padding:6px 20px 16px;scrollbar-width:none}
+  .dores::-webkit-scrollbar{display:none}
+  .dores img{flex:0 0 66%;scroll-snap-align:center}
+  .causa{grid-template-columns:1fr;gap:12px}
+  .cz{padding:20px;display:grid;grid-template-columns:44px 1fr;gap:0 14px}
+  .cz .n{margin:0;grid-row:span 3}
+  .cz h3{font-size:19px}
+  .cz p{font-size:14.5px}
+  .solu{font-size:17px;padding:18px 20px}
   .mec .grid{grid-template-columns:1fr 1fr;gap:12px}
   .mec .prod{grid-column:1/-1;order:-1;max-width:340px;margin:0 auto 26px}
   .mec .col{display:contents}
@@ -247,27 +301,26 @@ footer .disc{grid-column:1/-1;font-size:12.5px;opacity:.75;border-top:1px solid 
   .card h3{font-size:19px}
   .card p{font-size:14px}
   .ico{width:48px;height:48px;margin-bottom:10px}
-  .dores{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:30px -20px 0;padding:6px 20px 16px;scrollbar-width:none}
-  .dores::-webkit-scrollbar{display:none}
-  .dores img{flex:0 0 66%;scroll-snap-align:center}
-  .pq{grid-template-columns:1fr 1fr;gap:12px}
-  .pq b{font-size:15px}
-  .pq .cap{padding:16px 10px 18px}
-  .fotos img{width:190px;height:250px;border-radius:22px}
-  .deps,.prints{grid-template-columns:1fr}
-  .prints{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -20px 0;padding:0 20px 10px;scrollbar-width:none}
-  .prints img{flex:0 0 84%;scroll-snap-align:center}
   .etapas{grid-template-columns:1fr;gap:16px}
-  .et{display:grid;grid-template-columns:42% 1fr}
-  .et img{height:100%;aspect-ratio:auto}
-  .et .bd{padding:16px}
-  .et h3{font-size:20px}
-  .et p{font-size:14px}
-  .ingr img{width:190px}
+  .et img{aspect-ratio:742/380}
+  .et h3{font-size:21px}
+  .ingr img{width:180px}
   .nums{grid-template-columns:1fr 1fr;gap:10px}
   .nums b{font-size:32px}
+  .fotos img{width:190px;height:250px;border-radius:22px}
+  .deps{grid-template-columns:1fr}
+  .prints{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -20px 0;padding:0 20px 10px;scrollbar-width:none}
+  .prints img{flex:0 0 84%;scroll-snap-align:center}
+  .pq{grid-template-columns:1fr 1fr;gap:12px}
+  .pq b{font-size:15px}
+  .pq small{font-size:13px}
+  .pq .cap{padding:18px 10px 18px}
   .uso{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:30px -20px 0;padding:0 20px 10px;scrollbar-width:none}
   .uso img{flex:0 0 72%;scroll-snap-align:center}
+  .tl{grid-template-columns:1fr;gap:18px;text-align:left;margin-top:34px}
+  .tl:before{left:22px;right:auto;top:10px;bottom:10px;width:4px;height:auto;background:linear-gradient(180deg,var(--blush-2),var(--pink))}
+  .tl div{display:grid;grid-template-columns:48px 1fr;gap:0 14px;text-align:left;padding:0}
+  .tl i{margin:0;grid-row:span 2}
   .klist{grid-template-columns:1fr;gap:34px;max-width:420px;margin-left:auto;margin-right:auto}
   .kit.dest{transform:none}
   .kit[data-ord="3"]{order:1}.kit[data-ord="2"]{order:2}.kit[data-ord="1"]{order:3}
@@ -276,6 +329,10 @@ footer .disc{grid-column:1/-1;font-size:12.5px;opacity:.75;border-top:1px solid 
   .nutri img{max-width:320px;margin:0 auto}
   .faq details{padding:18px}
   .faq summary{font-size:16px}
+  .final .w{grid-template-columns:1fr;text-align:center;gap:26px}
+  .final p{margin:6px auto 26px}
+  .final img{margin:0 auto;max-width:320px;order:-1}
+  .final .confia{justify-content:center}
   footer .w{grid-template-columns:1fr;text-align:center}
   footer img{margin:0 auto}
   .fix{display:block}
@@ -284,110 +341,89 @@ footer .disc{grid-column:1/-1;font-size:12.5px;opacity:.75;border-top:1px solid 
 </head>
 <body>
 
-<div class="tick plum"><div class="tr"><span>Frete grátis nos kits de 2 e 3 potes <i>✱</i> Compra única, sem assinatura <i>✱</i> Pix ou até 12x no cartão <i>✱</i></span><span>Frete grátis nos kits de 2 e 3 potes <i>✱</i> Compra única, sem assinatura <i>✱</i> Pix ou até 12x no cartão <i>✱</i></span><span>Frete grátis nos kits de 2 e 3 potes <i>✱</i> Compra única, sem assinatura <i>✱</i> Pix ou até 12x no cartão <i>✱</i></span><span>Frete grátis nos kits de 2 e 3 potes <i>✱</i> Compra única, sem assinatura <i>✱</i> Pix ou até 12x no cartão <i>✱</i></span></div></div>
-<div class="top"><div class="w"><img src="__U__/2026/04/Group-1.svg" alt="Domy"></div></div>
+<div class="tick plum" aria-hidden="true"><div class="tr" data-rep="4"><span>Frete grátis nos kits de 2 e 3 potes <i>✱</i> Compra única, sem assinatura <i>✱</i> Pix ou até 12x no cartão <i>✱</i></span></div></div>
+<div class="top"><div class="w"><img src="__U__/2026/04/Group-1.svg" alt="Domy" width="120" height="34"></div></div>
+<div class="shdr" id="shdr"><div class="w"><img src="__U__/2026/04/Group-1.svg" alt="Domy" width="100" height="28"><span class="mid">Kits a partir de <b>12x de R$ 20,37</b> · frete grátis nos kits de 2 e 3</span><a class="btn sm" href="#kits">Ver kits</a></div></div>
 <div class="quizbar" id="quizbar"></div>
 
-<!-- HERO -->
+<!-- 1. PROMESSA -->
 <section class="hero">
   <div class="w">
     <div class="txt">
       <span class="eyebrow">O 1º drink funcional de ação tripla</span>
       <h1>O drink que <em>controla a fome</em> e desincha a barriga</h1>
-      <p>Sabor pink lemonade, <b>zero açúcar</b> e pronto em 30 segundos. A Domy age em 3 frentes ao mesmo tempo: <b>fome, inchaço e energia</b>. Sem dieta radical.</p>
-      <a class="btn lime" href="#kits">Quero minha Domy <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="11"/><path d="M10 7l5 5-5 5" stroke="#F2457F" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <div class="proof"><span class="stars">★★★★★</span><span>+ de 29.000 mulheres já usam</span></div>
+      <p>Sabor pink lemonade, <b>zero açúcar</b> e pronto em 30 segundos. Um único drink por dia que cuida da sua <b>fome, do inchaço e da sua energia</b>. Sem dieta radical.</p>
+      <a class="btn lime" href="#kits">Quero minha Domy <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 7l5 5-5 5" stroke="#C9EC62" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="proof"><span class="stars" aria-label="5 estrelas">★★★★★</span><span>+ de 29.000 mulheres já usam</span></div>
     </div>
     <div class="pic">
-      <img src="__U__/2026/11/domy-oferta-gal4.webp" alt="Mulher sorrindo com o pote de Domy">
+      <img src="__U__/2026/11/domy-oferta-gal4.webp" alt="Mulher sorrindo com o pote de Domy" fetchpriority="high" width="520" height="650">
       <div class="badge"><div><b>7 g</b>de fibras<br>por dose</div></div>
-      <div class="badge2"><b>31</b> kcal por dose<br>e zero açúcar</div>
+      <div class="badge2"><b>31</b><span>kcal por dose<br>e zero açúcar</span></div>
     </div>
   </div>
 </section>
-<div class="tick lime"><div class="tr"><span>Menos fome <i>✱</i> Menos inchaço <i>✱</i> Mais energia <i>✱</i> Zero açúcar <i>✱</i> Sabor pink lemonade <i>✱</i></span><span>Menos fome <i>✱</i> Menos inchaço <i>✱</i> Mais energia <i>✱</i> Zero açúcar <i>✱</i> Sabor pink lemonade <i>✱</i></span><span>Menos fome <i>✱</i> Menos inchaço <i>✱</i> Mais energia <i>✱</i> Zero açúcar <i>✱</i> Sabor pink lemonade <i>✱</i></span><span>Menos fome <i>✱</i> Menos inchaço <i>✱</i> Mais energia <i>✱</i> Zero açúcar <i>✱</i> Sabor pink lemonade <i>✱</i></span></div></div>
+<div class="tick lime" aria-hidden="true"><div class="tr" data-rep="4"><span>Menos fome <i>✱</i> Menos inchaço <i>✱</i> Mais energia <i>✱</i> Zero açúcar <i>✱</i> Sabor pink lemonade <i>✱</i></span></div></div>
 
-<!-- MECANISMO -->
-<section class="mec"><div class="w">
-  <div class="center"><span class="tag rev">Conheça a Domy</span>
-  <h2 class="rev">A Domy age exatamente<br>onde a dieta <span class="lime">sozinha falha</span></h2>
-  <p class="sub rev">Fome, intestino e energia. Quando uma dessas frentes trava, o resultado trava junto. A Domy cuida das três em um único drink por dia.</p></div>
-  <div class="grid">
-    <div class="col">
-      <div class="card rev"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M5 11a7 7 0 0 0 14 0M12 4v3M8 5l1 2M16 5l-1 2"/></svg></div><h3>Menos fome</h3><p>Aminoácidos e cromo que ajudam a segurar a vontade de doce e o beliscar fora de hora.</p></div>
-      <div class="card rev"><div class="ico f"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Mais energia</h3><p>Guaraná, ácido clorogênico e taurina para dar disposição, sem pico e queda.</p></div>
-    </div>
-    <div class="prod rev"><img src="__U__/2026/11/domy-oferta-gal5.webp" alt="Pote de Domy com morangos e limão"><div class="chips"><span>Zero açúcar</span><span>Sem glúten</span><span>Sem lactose</span></div></div>
-    <div class="col">
-      <div class="card rev"><div class="ico f"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div><h3>Xô, inchaço</h3><p>Mix de 8 fibras, magnésio e glicina para a barriga desinchar e a roupa voltar a fechar.</p></div>
-      <div class="card rev"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg></div><h3>Intestino em dia</h3><p>7 g de fibras por dose formam um gel que traz saciedade e regula o intestino.</p></div>
-    </div>
-  </div>
-  <div class="center" style="margin-top:50px"><a class="btn" href="#kits">Quero desinchar <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M10 7l5 5-5 5" stroke="#D42566" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-</div></section>
-
-<!-- DOR -->
-<section class="blk pink"><div class="w center">
-  <span class="tag rev" style="border-color:#fff;color:var(--pink-d)">Você se reconhece?</span>
+<!-- 2. IDENTIFICAÇÃO -->
+<section class="blk pink" style="margin-top:8px"><div class="w center">
+  <span class="tag rev" style="border-color:#fff">Você se reconhece?</span>
   <h2 class="rev">Você tenta, se esforça…<br>e o corpo não responde?</h2>
-  <p class="sub rev">Dieta, academia, cortar o doce na marra. Se alguma dessas cenas é a sua rotina, a Domy foi feita pra você.</p>
+  <p class="sub rev">Dieta, academia, cortar o doce na marra. E mesmo assim a barriga continua lá. Se alguma dessas cenas faz parte da sua rotina, continue lendo.</p>
   <div class="dores rev">
-    <img src="__U__/2026/04/Frame-1948758377.webp" alt="A barriga continua lá" loading="lazy">
-    <img src="__U__/2026/04/Frame-1948758388.webp" alt="Fome emocional" loading="lazy">
+    <img src="__U__/2026/04/Frame-1948758377.webp" alt="A barriga continua lá, mesmo comendo bem" loading="lazy">
+    <img src="__U__/2026/04/Frame-1948758388.webp" alt="A fome emocional bate na hora errada" loading="lazy">
     <img src="__U__/2026/04/Frame-1948758391.webp" alt="A roupa não fecha" loading="lazy">
-    <img src="__U__/2026/04/Frame-1948758389.webp" alt="Já perdeu peso e voltou" loading="lazy">
+    <img src="__U__/2026/04/Frame-1948758389.webp" alt="Já perdeu peso antes e viu tudo voltar" loading="lazy">
     <img src="__U__/2026/04/Frame-1948758390.webp" alt="Come pouco e não perde" loading="lazy">
   </div>
-  <p class="virada rev">A culpa não é sua. <em>Seu corpo só precisa do apoio certo.</em></p>
+  <p class="virada rev">A culpa não é sua. <em>E existe um motivo para nada ter funcionado até agora.</em></p>
+  <a class="ponte" href="#causa" style="color:#fff">Entenda o porquê<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 </div></section>
 
-<!-- PARA QUEM -->
-<section><div class="w center">
-  <h2 class="rev">Para quem é indicada:</h2>
-  <div class="pq">
-    <div class="it rev"><img src="__U__/2026/04/7-%E2%86%92-Figure-1-2.webp" alt="" loading="lazy"><div class="cap"><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><b>Pra quem luta todo dia contra a vontade de doce</b></div></div>
-    <div class="it rev"><img src="__U__/2026/04/7-%E2%86%92-Figure-3.webp" alt="" loading="lazy"><div class="cap"><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><b>Pra quem incha mesmo comendo pouco</b></div></div>
-    <div class="it rev"><img src="__U__/2026/04/7-%E2%86%92-Figure-20.webp" alt="" loading="lazy"><div class="cap"><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><b>Pra quem já tentou de tudo e não vê resultado</b></div></div>
-    <div class="it rev"><img src="__U__/2026/04/7-%E2%86%92-Figure-18.webp" alt="" loading="lazy"><div class="cap"><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><b>Pra quem não aguenta mais dieta restritiva</b></div></div>
+<!-- 3. CAUSA -->
+<section id="causa"><div class="w center">
+  <span class="tag rev">O motivo</span>
+  <h2 class="rev">Seu corpo trava em<br><span class="hl">três frentes</span> ao mesmo tempo</h2>
+  <p class="sub rev">Comer menos só funciona quando o intestino, a fome e a energia estão em dia. Se uma delas trava, todo o esforço trava junto.</p>
+  <div class="causa">
+    <div class="cz rev"><span class="n">1</span><h3>Intestino travado</h3><p>A barriga estufa e a roupa aperta. Você incha mesmo comendo pouco.</p><span class="ef">Resultado: inchaço que não vai embora</span></div>
+    <div class="cz rev"><span class="n">2</span><h3>Fome fora de hora</h3><p>A vontade de doce chega à tarde mais forte que você. Depois vem a culpa.</p><span class="ef">Resultado: a dieta não dura uma semana</span></div>
+    <div class="cz rev"><span class="n">3</span><h3>Energia que despenca</h3><p>O cansaço pede açúcar para aguentar o dia, e o ciclo recomeça.</p><span class="ef">Resultado: sem disposição para nada</span></div>
   </div>
+  <p class="solu rev">Dieta, fibra isolada ou cápsula cuidam de <b>uma frente por vez</b>. A Domy foi criada para cuidar das <b>três de uma vez</b>.</p>
 </div></section>
 
-<!-- PROVA SOCIAL -->
-<section style="padding-top:20px"><div class="w center">
-  <div class="rate rev"><span class="tag" style="margin:0">+ de 29.000 clientes</span><span class="stars">★★★★★</span></div>
-  <h2 class="rev">Não é milagre.<br>É ação tripla.</h2>
-  <p class="sub rev">Mulheres reais que fizeram da Domy o seu ritual de todo dia.</p>
-</div>
-  <div class="fotos rev"><div class="tr" id="fotos"></div></div>
-<div class="w">
-  <div class="deps">
-    <div class="dep rev"><div class="hd"><b>@carol.lima_</b><span class="stars">★★★★★</span></div><p>“Sinceramente, nunca mais tive problema com barriga inchada! Eu tô realmente muito bem. E o sabor então… incrível!”</p><div class="rec"><span><img src="__U__/2026/11/domy-oferta-kit1.webp" alt="">Recomendo este produto</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg></i></div></div>
-    <div class="dep rev"><div class="hd"><b>@beatriz.silva</b><span class="stars">★★★★★</span></div><p>“O meu maior problema sempre foram os doces, e hoje, sendo sincera, não sinto tanta vontade assim quando tomo Domy!”</p><div class="rec"><span><img src="__U__/2026/11/domy-oferta-kit1.webp" alt="">Recomendo este produto</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg></i></div></div>
-    <div class="dep rev"><div class="hd"><b>@amandao_</b><span class="stars">★★★★★</span></div><p>“Amei ter conhecido esse drink! É muito gostoso e parece um drink de pink lemonade de verdade!”</p><div class="rec"><span><img src="__U__/2026/11/domy-oferta-kit1.webp" alt="">Recomendo este produto</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg></i></div></div>
+<!-- 4. SOLUÇÃO -->
+<section class="mec" style="padding-top:10px"><div class="w">
+  <div class="center"><span class="tag rev">A solução</span>
+  <h2 class="rev">Conheça a Domy:<br>ação tripla em <span class="hl">um único drink</span></h2>
+  <p class="sub rev">Uma dose por dia, sabor pink lemonade de verdade. Você mistura em 30 segundos e ela age onde a dieta sozinha não chega.</p></div>
+  <div class="grid">
+    <div class="col">
+      <div class="card rev"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18M5 11a7 7 0 0 0 14 0M12 4v3M8 5l1 2M16 5l-1 2"/></svg></div><h3>Menos fome</h3><p>Saciedade de verdade e menos vontade de beliscar entre as refeições.</p></div>
+      <div class="card rev"><div class="ico f"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Mais energia</h3><p>Disposição para o dia todo, sem precisar do açúcar para aguentar.</p></div>
+    </div>
+    <div class="prod rev"><img src="__U__/2026/11/domy-oferta-gal5.webp" alt="Pote de Domy com morangos e limão" loading="lazy"><div class="chips"><span>Zero açúcar</span><span>Sem glúten</span><span>Sem lactose</span></div></div>
+    <div class="col">
+      <div class="card rev"><div class="ico f"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div><h3>Xô, inchaço</h3><p>A barriga para de estufar e a roupa volta a fechar.</p></div>
+      <div class="card rev"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg></div><h3>Gostoso de tomar</h3><p>Sabor pink lemonade, zero açúcar e 31 kcal. Dá vontade de tomar todo dia.</p></div>
+    </div>
   </div>
-  <div class="prints rev">
-    <img src="__U__/2026/11/domy-oferta-depo1.webp" alt="Avaliação de cliente" loading="lazy">
-    <img src="__U__/2026/11/domy-oferta-depo2.webp" alt="Avaliação de cliente" loading="lazy">
-    <img src="__U__/2026/11/domy-oferta-depo3.webp" alt="Avaliação de cliente" loading="lazy">
-  </div>
+  <div class="center" style="margin-top:52px"><a class="btn" href="#kits">Quero experimentar a Domy <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M10 7l5 5-5 5" stroke="#D42566" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </div></section>
 
-<!-- 3 PILARES -->
-<section class="blk lime"><div class="w center">
-  <h2 class="rev">Enquanto outros focam só em uma coisa,<br>a Domy trabalha em 3 pilares</h2>
+<!-- 5. COMO FUNCIONA -->
+<section class="blk lime" style="padding-bottom:60px"><div class="w center">
+  <span class="tag rev">Como funciona</span>
+  <h2 class="rev">Um pilar para cada frente<br>que travava o seu corpo</h2>
   <div class="etapas">
-    <div class="et rev"><img src="__U__/2026/04/Frame-1948758572_11zon.webp" alt="" loading="lazy"><div class="bd"><small>Pilar 1</small><h3>Energia e metabolismo</h3><p>Cafeína natural do guaraná, ácido clorogênico, dihidrocapsiato, laranja moro e taurina.</p><span class="pill">Disposição sem crash</span></div></div>
-    <div class="et rev"><img src="__U__/2026/04/Frame-1948758574_11zon.webp" alt="" loading="lazy"><div class="bd"><small>Pilar 2</small><h3>Fome e vontade de doce</h3><p>Triptofano, L-tirosina, fenilalanina, teanina e picolinato de cromo.</p><span class="pill">Controle do apetite</span></div></div>
-    <div class="et rev"><img src="__U__/2026/04/Frame-1948758582_11zon.webp" alt="" loading="lazy"><div class="bd"><small>Pilar 3</small><h3>Intestino e desinchaço</h3><p>Mix de 8 fibras (psyllium, inulina, FOS, pectina e mais), magnésio e glicina.</p><span class="pill">Barriga mais leve</span></div></div>
+    <div class="et rev"><div class="ph"><img src="__U__/2026/04/Frame-1948758572_11zon.webp" alt="Mulher cansada depois do treino" loading="lazy"><span class="num">Pilar 1 · Energia</span></div><div class="bd"><h3>Destrava a energia</h3><p>Ativos de origem natural que dão disposição e apoiam o metabolismo ao longo do dia, sem aquela queda no meio da tarde.</p><span class="cnt">5 ativos</span></div></div>
+    <div class="et rev"><div class="ph"><img src="__U__/2026/04/Frame-1948758574_11zon.webp" alt="Mulher beliscando salgadinho no sofá" loading="lazy"><span class="num">Pilar 2 · Fome</span></div><div class="bd"><h3>Acalma a fome</h3><p>Aminoácidos ligados à saciedade e ao bem-estar, com cromo para ajudar a controlar a vontade de doce.</p><span class="cnt">5 ativos</span></div></div>
+    <div class="et rev"><div class="ph"><img src="__U__/2026/04/Frame-1948758582_11zon.webp" alt="Mulher com a mão na barriga" loading="lazy"><span class="num">Pilar 3 · Desinchaço</span></div><div class="bd"><h3>Desincha a barriga</h3><p>Fibras que formam um gel no estômago, trazem saciedade e fazem o intestino funcionar.</p><span class="cnt">3 ativos</span></div></div>
   </div>
-  <div style="margin-top:40px"><a class="btn" href="#kits">Quero os 3 pilares <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M10 7l5 5-5 5" stroke="#D42566" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-</div></section>
-
-<!-- INGREDIENTES -->
-<section><div class="w center">
-  <span class="tag rev">Composição</span>
-  <h2 class="rev">Ingredientes que<br>fazem a diferença</h2>
-  <p class="sub rev">13 ativos em uma única dose. Sabor de pink lemonade de verdade.</p>
+  <h3 class="rev" style="font-size:28px;color:var(--pink-d);margin-top:60px">Os 13 ativos de cada pilar</h3>
+  <p class="sub rev" style="margin-top:6px">Tudo isso em uma dose com sabor de pink lemonade.</p>
 </div>
   <div class="ingr rev"><div class="tr" id="ingr"></div></div>
 <div class="w">
@@ -399,35 +435,76 @@ footer .disc{grid-column:1/-1;font-size:12.5px;opacity:.75;border-top:1px solid 
   </div>
 </div></section>
 
-<!-- MODO DE USO -->
+<!-- 6. PROVA -->
+<section style="padding-top:80px"><div class="w center">
+  <div class="rate rev"><span class="tag" style="margin:0">+ de 29.000 clientes</span><span class="stars" aria-label="5 estrelas">★★★★★</span></div>
+  <h2 class="rev">Não é milagre.<br>É ação tripla.</h2>
+  <p class="sub rev">Quem toma todo dia conta o que mudou.</p>
+</div>
+  <div class="fotos rev"><div class="tr" id="fotos"></div></div>
+<div class="w">
+  <div class="deps">
+    <div class="dep rev"><span class="lb">Inchaço</span><div class="hd"><b>@carol.lima_</b><span class="stars">★★★★★</span></div><p>“Sinceramente, nunca mais tive problema com barriga inchada! Eu tô realmente muito bem. E o sabor então… incrível!”</p><div class="rec"><span><img src="__U__/2026/11/domy-oferta-kit1.webp" alt="">Recomendo este produto</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg></i></div></div>
+    <div class="dep rev"><span class="lb">Vontade de doce</span><div class="hd"><b>@beatriz.silva</b><span class="stars">★★★★★</span></div><p>“O meu maior problema sempre foram os doces, e hoje, sendo sincera, não sinto tanta vontade assim quando tomo Domy!”</p><div class="rec"><span><img src="__U__/2026/11/domy-oferta-kit1.webp" alt="">Recomendo este produto</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg></i></div></div>
+    <div class="dep rev"><span class="lb">Sabor</span><div class="hd"><b>@amandao_</b><span class="stars">★★★★★</span></div><p>“Amei ter conhecido esse drink! É muito gostoso e parece um drink de pink lemonade de verdade!”</p><div class="rec"><span><img src="__U__/2026/11/domy-oferta-kit1.webp" alt="">Recomendo este produto</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg></i></div></div>
+  </div>
+  <div class="prints rev">
+    <img src="__U__/2026/11/domy-oferta-depo1.webp" alt="Avaliação de cliente: regulou o intestino e tira a vontade de doce" loading="lazy">
+    <img src="__U__/2026/11/domy-oferta-depo2.webp" alt="Avaliação de cliente: mais saciada e com menos vontade de doce" loading="lazy">
+    <img src="__U__/2026/11/domy-oferta-depo3.webp" alt="Avaliação de cliente: percebeu a diferença em poucos dias" loading="lazy">
+  </div>
+</div></section>
+
+<!-- 7. PARA QUEM -->
 <section style="padding-top:10px"><div class="w center">
-  <h2 class="rev">Seu ritual em <span class="lime">30 segundos</span></h2>
+  <span class="tag rev">Feita para a vida real</span>
+  <h2 class="rev">A Domy cabe na<br><span class="hl">sua rotina</span></h2>
+  <div class="pq">
+    <div class="it rev"><img src="__U__/2026/04/7-%E2%86%92-Figure-1-2.webp" alt="Mulher trabalhando no notebook com um copo de Domy" loading="lazy"><div class="cap"><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><b>Rotina corrida</b><small>Pronta em 30 segundos, segura a fome entre uma tarefa e outra.</small></div></div>
+    <div class="it rev"><img src="__U__/2026/04/7-%E2%86%92-Figure-18.webp" alt="Copo de Domy com rodela de limão" loading="lazy"><div class="cap"><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><b>Vontade de doce</b><small>Um drink gostoso e zero açúcar no lugar do docinho da tarde.</small></div></div>
+    <div class="it rev"><img src="__U__/2026/04/7-%E2%86%92-Figure-20.webp" alt="Prato de café da manhã com Domy" loading="lazy"><div class="cap"><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><b>Sem dieta radical</b><small>Você continua comendo de verdade, só que com mais saciedade.</small></div></div>
+    <div class="it rev"><img src="__U__/2026/04/7-%E2%86%92-Figure-3.webp" alt="Domy na beira da piscina" loading="lazy"><div class="cap"><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><b>Leveza no corpo</b><small>Para voltar a usar a roupa que você gosta sem a barriga estufada.</small></div></div>
+  </div>
+</div></section>
+
+<!-- 8. RITUAL -->
+<section class="blk lime"><div class="w center">
+  <span class="tag rev">Simples assim</span>
+  <h2 class="rev">Seu ritual em 30 segundos</h2>
   <p class="sub rev">2 scoops em 200 ml de água gelada, misture e pronto. Uma vez ao dia, de manhã ou antes da fome apertar.</p>
   <div class="uso">
-    <img class="rev" src="__U__/2026/04/Group-1948758231_11zon.webp" alt="Preparo" loading="lazy">
-    <img class="rev" src="__U__/2026/04/Group-1948758122_11zon-2.webp" alt="Quando tomar" loading="lazy">
-    <img class="rev" src="__U__/2026/04/Group-1948758123_11zon-1.webp" alt="Misture com" loading="lazy">
+    <img class="rev" src="__U__/2026/04/Group-1948758231_11zon.webp" alt="Preparo: 2 scoops em 200 ml de água gelada" loading="lazy">
+    <img class="rev" src="__U__/2026/04/Group-1948758122_11zon-2.webp" alt="Quando tomar: uma vez ao dia" loading="lazy">
+    <img class="rev" src="__U__/2026/04/Group-1948758123_11zon-1.webp" alt="Misture com água, suco, vitamina, iogurte ou café gelado" loading="lazy">
   </div>
+  <h3 class="rev" style="font-size:28px;color:var(--pink-d);margin-top:56px">O que você vai sentir</h3>
+  <div class="tl">
+    <div class="rev"><i>1</i><b>3 a 7 dias</b><span>Mais energia e a fome começando a dar trégua.</span></div>
+    <div class="rev"><i>2</i><b>15 a 30 dias</b><span>Menos inchaço, intestino regulado e a roupa mais folgada.</span></div>
+    <div class="rev"><i>3</i><b>60 a 90 dias</b><span>O cuidado vira hábito e a leveza fica.</span></div>
+  </div>
+  <p class="aviso">Os resultados variam de pessoa para pessoa e dependem do uso diário.</p>
+  <div style="margin-top:34px" class="rev"><a class="btn" href="#kits">Escolher meu kit <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M10 7l5 5-5 5" stroke="#D42566" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </div></section>
 
-<!-- KITS -->
-<div class="tick"><div class="tr"><span>Frete grátis nos kits de 2 e 3 potes <i>✱</i> Domy <i>✱</i> Economize até R$ 300 <i>✱</i> Domy <i>✱</i></span><span>Frete grátis nos kits de 2 e 3 potes <i>✱</i> Domy <i>✱</i> Economize até R$ 300 <i>✱</i> Domy <i>✱</i></span><span>Frete grátis nos kits de 2 e 3 potes <i>✱</i> Domy <i>✱</i> Economize até R$ 300 <i>✱</i> Domy <i>✱</i></span><span>Frete grátis nos kits de 2 e 3 potes <i>✱</i> Domy <i>✱</i> Economize até R$ 300 <i>✱</i> Domy <i>✱</i></span></div></div>
-<section class="kits blk lime" id="kits" style="border-radius:0 0 44px 44px;margin-top:0"><div class="w center">
+<!-- 9. OFERTA -->
+<section class="kits" id="kits"><div class="w center">
+  <span class="tag">Oferta especial</span>
   <h2 id="kitsTitulo">Comece hoje a sua<br>transformação</h2>
-  <p class="sub">Quanto mais tempo de rotina, mais o resultado aparece e menor o preço por pote.</p>
+  <p class="sub">Os resultados mais visíveis aparecem com constância. Por isso os kits maiores saem mais em conta por dia.</p>
   <div class="klist" id="klist"></div>
   <div class="seg">
-    <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Compra 100% segura</span>
-    <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Pix ou até 12x</span>
-    <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h14v12H1zM15 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Entrega para todo o Brasil</span>
-    <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sem assinatura</span>
+    <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Compra 100% segura</span>
+    <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Pix ou até 12x</span>
+    <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h14v12H1zM15 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Rastreio pelo WhatsApp</span>
+    <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sem assinatura</span>
   </div>
 </div></section>
 
-<!-- NUTRICIONAL -->
-<section><div class="w">
+<!-- 10. FÓRMULA -->
+<section style="padding-top:20px"><div class="w">
   <div class="nutri">
-    <img class="rev" src="__U__/2026/04/Captura-de-Tela-2026-04-02-as-22.26.50.jpg" alt="Tabela nutricional Domy" loading="lazy">
+    <img class="rev" src="__U__/2026/04/Captura-de-Tela-2026-04-02-as-22.26.50.jpg" alt="Tabela nutricional da Domy" loading="lazy">
     <div class="rev">
       <span class="tag">Fórmula limpa</span>
       <h2>Só o que o seu corpo precisa</h2>
@@ -436,29 +513,34 @@ footer .disc{grid-column:1/-1;font-size:12.5px;opacity:.75;border-top:1px solid 
         <li><i>✓</i><span><b>Sem glúten e sem lactose</b></span></li>
         <li><i>✓</i><span><b>7 g de fibras</b> por dose, 28% do valor diário</span></li>
         <li><i>✓</i><span><b>Cromo e vitamina B6</b> com 714% e 100% do valor diário</span></li>
-        <li><i>✓</i><span><b>Compra única</b>, sem assinatura e sem cobrança recorrente</span></li>
+        <li><i>✓</i><span><b>30 doses por pote</b>, uma por dia</span></li>
       </ul>
     </div>
   </div>
 </div></section>
 
-<!-- FAQ -->
+<!-- 11. DÚVIDAS -->
 <section class="faq" style="padding-top:20px"><div class="w-s">
-  <h2 class="center">Perguntas frequentes</h2>
-  <details><summary>Em quanto tempo começo a ver resultados?</summary><p>A Domy começa a agir desde a primeira dose. A maioria das clientes sente mais energia nos primeiros dias, e os resultados mais visíveis aparecem, em média, entre 15 e 30 dias de uso diário. Os resultados variam de pessoa para pessoa.</p></details>
+  <div class="center"><span class="tag">Dúvidas</span><h2>Perguntas frequentes</h2></div>
+  <details open><summary>Em quanto tempo começo a ver resultados?</summary><p>A Domy começa a agir desde a primeira dose. A maioria das clientes sente mais energia nos primeiros dias, e os resultados mais visíveis aparecem, em média, entre 15 e 30 dias de uso diário. Os resultados variam de pessoa para pessoa.</p></details>
+  <details><summary>Qual kit devo escolher?</summary><p>Se é a sua primeira vez e você quer ver o resultado de verdade, os kits de 2 ou 3 potes cobrem 60 a 90 dias de rotina, têm frete grátis e o menor preço por dia.</p></details>
   <details><summary>Como devo tomar a Domy?</summary><p>2 scoops (10 g) em 200 ml de água gelada, 1 vez ao dia. Misture por 30 segundos. O ideal é de manhã ou antes do horário em que a fome costuma apertar.</p></details>
   <details><summary>Posso misturar com outras coisas?</summary><p>Pode! Fica uma delícia com suco, vitamina, iogurte ou café gelado.</p></details>
   <details><summary>A Domy substitui refeições?</summary><p>Não. A Domy é um suplemento alimentar em pó e complementa uma alimentação equilibrada.</p></details>
   <details><summary>Vou ser cobrada todo mês?</summary><p>Não. É uma compra única, sem assinatura e sem cobrança recorrente.</p></details>
-  <details><summary>Como recebo meu pedido e onde acompanho?</summary><p>Entregamos para todo o Brasil. Você recebe o código de rastreio e acompanha a entrega pelo WhatsApp.</p></details>
+  <details><summary>Como recebo meu pedido?</summary><p>Entregamos para todo o Brasil. Você recebe o código de rastreio e acompanha a entrega pelo WhatsApp.</p></details>
   <details><summary>Posso tomar se estiver grávida ou amamentando?</summary><p>Gestantes, lactantes e menores de 18 anos devem consultar um médico antes de consumir.</p></details>
 </div></section>
 
-<!-- FINAL -->
-<section class="final blk pink"><div class="w-s">
-  <h2>Você já tentou de tudo.<br>Agora tente do jeito certo.</h2>
-  <p>Menos fome, menos inchaço e mais energia em um drink gostoso de tomar todo dia.</p>
-  <a class="btn lime" href="#kits">Escolher meu kit <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="11"/><path d="M10 7l5 5-5 5" stroke="#F2457F" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<!-- 12. FECHAMENTO -->
+<section class="blk pink"><div class="w final">
+  <div>
+    <h2>Você já tentou de tudo.<br>Agora tente do jeito certo.</h2>
+    <p>Menos fome, menos inchaço e mais energia em um drink gostoso de tomar todo dia. O primeiro passo leva 30 segundos.</p>
+    <a class="btn lime" href="#kits">Escolher meu kit <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 7l5 5-5 5" stroke="#C9EC62" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="confia"><span>✓ Compra única</span><span>✓ Pix ou 12x</span><span>✓ Frete grátis nos kits 2 e 3</span></div>
+  </div>
+  <img src="__U__/2026/11/domy-oferta-gal2.webp" alt="Amigas brindando com Domy" loading="lazy">
 </div></section>
 
 <footer><div class="w">
@@ -468,7 +550,7 @@ footer .disc{grid-column:1/-1;font-size:12.5px;opacity:.75;border-top:1px solid 
   <div class="disc">A Domy é um suplemento alimentar em pó. Não substitui uma alimentação equilibrada e hábitos saudáveis. Gestantes, lactantes e menores de 18 anos devem consultar um médico antes de consumir. Os resultados variam de pessoa para pessoa. © 2026 Domy.</div>
 </div></footer>
 
-<div class="fix" id="fix"><a class="btn full" href="#kits">Quero minha Domy</a></div>
+<div class="fix" id="fix"><div class="in"><div class="pr">Kits a partir de<b>12x de R$ 20,37</b></div><a class="btn" href="#kits">Ver kits</a></div></div>
 
 <script>
 /* ===================== CONFIGURAÇÃO ===================== */
@@ -483,14 +565,15 @@ const META_PIXEL_ID = "";    // opcional
 /* ======================================================== */
 
 document.querySelectorAll("img[src^='__U__']").forEach(i => i.src = i.getAttribute("src").replace("__U__/", U));
+document.querySelectorAll("[data-rep]").forEach(t => { const h = t.innerHTML; t.innerHTML = h.repeat(+t.dataset.rep); });
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const brl = v => v.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+const brl = v => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const q = new URLSearchParams(location.search);
 
-// galerias que correm sozinhas
-const FOTOS = ["gal1","gal2","gal3","gal6","gal4","gal5"].map(f => `2026/11/domy-oferta-${f}.webp`)
-  .concat(["2026/04/7-%E2%86%92-Figure-2.webp","2026/04/7-%E2%86%92-Figure-19.webp","2026/04/Rectangle-28726_11zon.webp"]);
-document.getElementById("fotos").innerHTML = [...FOTOS, ...FOTOS].map(f => `<img src="${U + f}" alt="" loading="lazy">`).join("");
+// carrosséis que correm sozinhos
+const FOTOS = ["gal1","gal6","gal3","gal5"].map(f => `2026/11/domy-oferta-${f}.webp`)
+  .concat(["2026/04/7-%E2%86%92-Figure-2.webp","2026/04/Rectangle-28726_11zon.webp","2026/04/7-%E2%86%92-Figure-19.webp"]);
+document.getElementById("fotos").innerHTML = [...FOTOS, ...FOTOS].map((f, i) => `<img src="${U + f}" alt="${i < FOTOS.length ? "Cliente com Domy" : ""}" loading="lazy">`).join("");
 const INGR = [193,194,195,196,197,198,199,200,201,202,203,204,205].map(n => `2026/04/Group-1948758${n}_11zon.webp`);
 document.getElementById("ingr").innerHTML = [...INGR, ...INGR].map(f => `<img src="${U + f}" alt="" loading="lazy">`).join("");
 
@@ -508,7 +591,7 @@ if (veioDoQuiz) {
     if (nome) document.getElementById("kitsTitulo").innerHTML = `${esc(nome)}, comece hoje a<br>sua transformação`;
   }
 }
-const destaque = veioDoQuiz ? sugerido : DESTAQUE_PADRAO;
+const destaque = veioDoQuiz && KITS.some(k => k.id === sugerido) ? sugerido : DESTAQUE_PADRAO;
 
 // checkout com UTMs repassadas
 function linkCheckout(url){ const u = new URL(url); q.forEach((v, k) => { if (k !== "kit" && k !== "quiz") u.searchParams.set(k, v); }); return u.toString(); }
@@ -516,28 +599,28 @@ function linkCheckout(url){ const u = new URL(url); q.forEach((v, k) => { if (k 
 document.getElementById("klist").innerHTML = KITS.map(k => {
   const dest = k.id === destaque;
   const fita = veioDoQuiz && dest ? "Sugerido para você" : k.fita;
+  const dia = brl(k.por / k.dias);
   return `<div class="kit ${dest ? "dest" : ""}" data-ord="${k.id}">
     ${fita ? `<span class="fita ${dest ? "l" : ""}">${fita}</span>` : ""}
     <div class="im"><img src="${U + k.img}" alt="Kit Domy ${k.nome}" loading="lazy"></div>
     <div class="nm">Domy ${k.nome}</div>
-    <div class="dias">${k.dias} dias de rotina</div>
+    <div class="dias">${k.dias} dias de rotina · R$ ${dia} por dia</div>
     <div class="de">De <s>R$ ${brl(k.de)}</s> por apenas</div>
     <div class="parc"><small>12x de </small>R$ ${k.parcela}</div>
     <div class="vista">ou <b>R$ ${brl(k.por)}</b> à vista</div>
-    <span class="eco">Economize R$ ${brl(k.de - k.por)}</span>
-    <div class="pote">R$ ${k.porPote} por pote</div>
-    <a class="btn full" href="${linkCheckout(k.checkout)}" data-kit="${k.id}">Comprar agora <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="11"/><path d="M10 7l5 5-5 5" stroke="${dest ? "#C9EC62" : "#D42566"}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="info"><span class="eco">Economize R$ ${brl(k.de - k.por)}</span><span>R$ ${k.porPote} por pote</span></div>
+    <a class="btn full" href="${linkCheckout(k.checkout)}" data-kit="${k.id}">Comprar agora <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 7l5 5-5 5" stroke="${dest ? "#C9EC62" : "#D42566"}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="frete ${k.frete ? "" : "n"}">${k.frete ? "Frete grátis" : "Frete calculado no checkout"}</div>
   </div>`;
 }).join("");
 
-// botão fixo no celular: aparece depois do topo, some na área dos kits
-const fix = document.getElementById("fix"), kits = document.getElementById("kits");
-function atualizaFix(){ const r = kits.getBoundingClientRect(); fix.classList.toggle("on", scrollY > 700 && !(r.top < innerHeight && r.bottom > 0)); }
-addEventListener("scroll", atualizaFix, { passive:true }); atualizaFix();
+// barras fixas: aparecem depois do topo e somem na área dos kits
+const fix = document.getElementById("fix"), shdr = document.getElementById("shdr"), kits = document.getElementById("kits");
+function barras(){ const r = kits.getBoundingClientRect(); const on = scrollY > 700 && !(r.top < innerHeight * .8 && r.bottom > 120); fix.classList.toggle("on", on); shdr.classList.toggle("on", on); }
+addEventListener("scroll", barras, { passive:true }); barras();
 
 // revelar ao rolar
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1 });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1, rootMargin: "0px 0px -40px 0px" });
 document.querySelectorAll(".rev").forEach(el => io.observe(el));
 
 // pixel opcional
