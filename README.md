@@ -133,7 +133,7 @@ Bloco `CONFIG` no início do `<script>`:
 | `KITS` | Preços e links de checkout de 1, 2 e 3 potes (botão **Recomprar**) |
 | `CUPOM_RECOMPRA` | Cupom exibido no aviso de recompra (opcional) |
 | `WHATSAPP` / `INSTAGRAM` | Suporte e rede social |
-| `AVISO_RECOMPRA_DIAS` | Quantos dias antes de acabar o Domy o app mostra o aviso de recompra (padrão 7) |
+| `AVISO_RECOMPRA_DIAS` | Quantos dias antes de acabar a Domy o app mostra o aviso de recompra (padrão 7) |
 
 **O que o app faz:** abre direto → cadastro em 4 passos (nome; o que comprou: potes, Protocolo e data de início; foco; horário e medidas) → aba **Hoje** (dose, água, hábitos, inchaço e fome, dica e receita do dia, aviso de recompra) → **Receitas** (26) → **21 Dias** (bloqueado até comprar) → **Evolução** (peso, cintura, últimos 7 dias) → **Mais** (lembrete no calendário, instalar na tela inicial, suporte, recompra).
 
