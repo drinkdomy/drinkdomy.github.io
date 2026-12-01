@@ -38,7 +38,7 @@ img{display:block;max-width:100%}
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C9A3B8,var(--pink),#FFC46B);background-size:200% 100%;border-radius:9px;transition:width .7s cubic-bezier(.2,.7,.2,1);position:relative;overflow:hidden}
 .prog i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:corre 1.8s linear infinite}
 @keyframes corre{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-.prog .kn{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);font-size:20px;transition:left .7s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 2px 3px rgba(59,21,48,.2))}
+.prog .kn{position:absolute;top:50%;left:0;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--pink);transform:translate(-50%,-50%);transition:left .7s cubic-bezier(.2,.7,.2,1);box-shadow:0 2px 6px rgba(211,58,113,.35)}
 .prog.hide{opacity:0}
 .stage{position:relative;flex:1;display:flex;flex-direction:column}
 .screen{padding-top:22px;animation:inR .42s cubic-bezier(.3,.8,.3,1) both}
@@ -83,16 +83,42 @@ p{margin-bottom:12px}
 @keyframes aperta{50%{transform:scale(1.08) rotate(-3deg)}}
 .env .fecha b{display:block;font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.2}
 .env .fecha span{font-size:13.5px;color:var(--plum-2)}
-.papel{display:none;background:#FFFDF8 repeating-linear-gradient(transparent 0 33px,#F3E3EA 33px 34px);border-radius:6px 6px 18px 18px;padding:26px 22px 22px;box-shadow:0 20px 44px rgba(59,21,48,.16);font-family:Caveat,"Segoe Script",cursive;font-size:24px;line-height:34px;color:#3B2A5E;position:relative;transform-origin:top center}
+.papel{display:none;background:#FFFDF8 repeating-linear-gradient(transparent 0 29px,#F3E3EA 29px 30px);border-radius:6px 6px 18px 18px;padding:26px 22px 22px;box-shadow:0 20px 44px rgba(59,21,48,.16);font-family:Caveat,"Segoe Script",cursive;font-size:21px;line-height:30px;color:#3B2A5E;position:relative;transform-origin:top center}
+.papel{text-align:left}
 .papel.on{display:block;animation:abre .9s cubic-bezier(.2,.7,.2,1) both}
 @keyframes abre{0%{opacity:0;transform:translateY(30px) rotateX(18deg) scale(.96)}100%{opacity:1;transform:none}}
-.papel p{margin:0 0 34px;opacity:0;transition:opacity 1s ease}
+.papel p{margin:0 0 30px;opacity:0;transition:opacity 1s ease}
 .papel p.v{opacity:1}
 .papel .data{font-size:20px;color:#8A6F9A;text-align:right;margin-bottom:10px}
 .papel .ass{font-weight:700;color:var(--pink-d)}
+.papel .obs{font-family:Poppins,sans-serif;font-size:11px;line-height:1.4;color:var(--muted);margin-top:-12px}
+.env-wrap{text-align:center;margin:6px 0 16px}.env-wrap .env{margin-top:10px}
+.env .fecha{padding:18px 16px 16px}.env .fecha b{font-size:19px}
 .papel:before{content:"";position:absolute;top:-12px;left:50%;width:70px;height:24px;margin-left:-35px;background:rgba(255,200,215,.7);transform:rotate(-3deg);border-radius:3px}
 .cta.green{background:linear-gradient(135deg,#19B36B,var(--green-d));box-shadow:0 10px 24px rgba(19,163,94,.35)}
 .cta[disabled]{opacity:.45;pointer-events:none}
+.micro span{display:inline-flex;align-items:center;gap:5px}
+.intro{text-align:center;padding-top:18px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--pink-d)}
+h1.big{font-size:38px;line-height:1.06;letter-spacing:-.8px;margin:14px auto 14px;max-width:420px}
+h1.big em{display:block;color:var(--pink)}
+.intro-sub{font-size:17px;color:var(--plum-2);max-width:400px;margin:0 auto 22px;line-height:1.5}
+.intro-cta{display:flex;justify-content:center}
+.cta.pill{flex-direction:column;gap:2px;width:auto;min-width:290px;padding:17px 40px;border-radius:999px;background:linear-gradient(135deg,#FF7A9C,var(--pink-d))}
+.cta.pill span{font-size:18px;font-weight:800}
+.cta.pill small{font-size:12.5px;font-weight:600;opacity:.92}
+.chips{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:16px 0 22px}
+.chips span{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:99px;white-space:nowrap;background:rgba(255,255,255,.8);border:1px solid #fff;font-size:12.5px;font-weight:600;color:var(--plum-2);box-shadow:0 3px 10px rgba(59,21,48,.05)}
+.intro-photo{position:relative;max-width:330px;margin:0 auto;border-radius:26px;overflow:hidden;aspect-ratio:1.15;box-shadow:0 18px 40px rgba(211,58,113,.2);animation:boia 5s ease-in-out infinite}
+.intro-photo img{width:100%;height:100%;object-fit:cover;object-position:center 0%;transform:scale(1.02);transform-origin:top}
+.intro-photo .tag-dor{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:14px;padding:9px 12px;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:14px;line-height:1.3;color:var(--plum);text-align:left}
+.intro .conf{text-align:left;max-width:420px;margin:22px auto 0}
+.conf{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:rgba(255,255,255,.85);border:1px solid #fff;border-radius:20px;padding:14px 16px;margin-top:18px;box-shadow:0 6px 20px rgba(59,21,48,.06)}
+.conf-n{text-align:center;padding-right:14px;border-right:1px solid var(--line)}
+.conf-n b{display:block;font-family:Fraunces,Georgia,serif;font-size:21px;color:var(--pink-d);line-height:1.1}
+.conf-n span{font-size:11.5px;color:var(--plum-2);line-height:1.25;display:block;max-width:92px}
+.conf-r p{font-size:13.5px;margin:2px 0 3px;line-height:1.4}
+.conf-r small{font-size:11.5px;color:var(--muted);font-weight:600}
 .micro{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:12px}
 .social{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;font-size:13.5px;color:var(--plum-2)}
 .avatars{display:flex}.avatars img{width:32px;height:32px;border-radius:50%;border:2px solid #fff;object-fit:cover;margin-left:-8px;background:var(--blush-2)}.avatars img:first-child{margin-left:0}
@@ -120,7 +146,7 @@ p{margin-bottom:12px}
 .story{background:#fff;border-radius:24px;padding:20px;box-shadow:0 10px 30px rgba(238,78,134,.12);margin-bottom:16px}
 .cycle{display:grid;gap:0;margin:14px 0 6px}
 .cy{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--blush);font-size:14.5px;font-weight:600}
-.cy span{font-size:22px}
+.cy .nb{flex:none;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--pink-d);font-size:13px;font-weight:800;display:grid;place-items:center}
 .cy-arrow{text-align:center;color:var(--pink-2);font-size:16px;line-height:1.2;padding:2px 0}
 .cy.loop{background:#FFF4D6}
 .big-quote{font-size:21px;font-weight:800;line-height:1.25;letter-spacing:-.3px;margin:6px 0 10px}
@@ -174,7 +200,7 @@ p{margin-bottom:12px}
 .rv p{font-size:14.5px;margin:3px 0}.rv small{color:var(--muted);font-weight:600}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px;text-align:center;font-size:11.5px;color:var(--plum-2)}
 .trust div{background:#fff;border-radius:12px;padding:8px 4px;border:1px solid var(--line)}
-.trust b{display:block;font-size:17px}
+.trust b{display:grid;place-items:center;height:24px;color:var(--pink-d)}
 .disc{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.5;margin-top:18px}
 .snd{position:absolute;right:-4px;top:10px;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(59,21,48,.1);display:grid;place-items:center;font-size:17px;opacity:0;pointer-events:none;transition:opacity .4s}
 .snd.on{opacity:1;pointer-events:auto}
@@ -206,8 +232,8 @@ p{margin-bottom:12px}
 <body>
 <div class="ceu f0" id="ceu"><div class="l l0 on"></div><div class="l l1"></div><div class="l l2"></div><div class="sol"></div><canvas id="bolhas"></canvas></div>
 <div class="app">
-  <div class="hdr"><button class="back hide" id="back" aria-label="Voltar">‹</button><div class="logo">dômy</div><button class="snd" id="snd" aria-label="Ligar ou desligar a música">🔊</button></div>
-  <div class="prog hide" id="prog"><i></i><span class="kn" id="kn">🎈</span></div>
+  <div class="hdr"><button class="back hide" id="back" aria-label="Voltar">‹</button><div class="logo">dômy</div></div>
+  <div class="prog hide" id="prog"><i></i><span class="kn" id="kn"></span></div>
   <div class="stage" id="stage"></div>
 </div>
 
@@ -244,6 +270,12 @@ const DEPO = [
 ];
 /* ======================================================== */
 
+const IC = {
+  lock:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  clock:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  gift:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
+  mail:'<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#D33A71" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="#FFE3EE"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>'
+};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const A = {};               // respostas
@@ -353,7 +385,7 @@ function render(dir = 1){
     ({ intro: vIntro, nome: vNome, carta: vCarta, choice: vChoice, multi: vMulti, story: vStory, loading: vLoading, result: vResult })[q.type](el, q);
     const pos = Q.slice(0, idx + 1).filter(x => ["nome","choice","multi"].includes(x.type)).length;
     $("#prog").classList.toggle("hide", ["intro","carta","loading","result"].includes(q.type));
-    const pc = Math.round(pos / PERG * 100); $("#prog i").style.width = pc + "%"; $("#kn").style.left = pc + "%"; $("#kn").textContent = pc < 45 ? "🎈" : pc < 80 ? "🌱" : "🌸";
+    const pc = Math.round(pos / PERG * 100); $("#prog i").style.width = pc + "%"; $("#kn").style.left = pc + "%";
     $("#back").classList.toggle("hide", !hist.length || ["loading","result"].includes(q.type));
     window.scrollTo(0, 0);
     busy = false;
@@ -365,22 +397,20 @@ $("#back").onclick = () => { if (!hist.length || busy) return; busy = true; idx 
 
 /* ---------- telas ---------- */
 function vIntro(el){
-  el.innerHTML = `<div class="stag">
-    <div class="hero" style="aspect-ratio:1.35"><img src="${FOTO.dor}" alt="Mulher tentando fechar a calça" style="object-position:center 0%;transform:scale(1.02);transform-origin:top" onerror="this.parentNode.style.display='none'"></div>
-    <span class="kicker">⏱ Avaliação rápida · leva 1 minuto</span>
-    <h1>Quantas vezes você já <em>trocou de roupa por causa da barriga?</em></h1>
-    <p class="lead">Quantas segundas-feiras você prometeu que agora ia? Quantas tardes perdeu para a vontade de doce? Quantas noites foi dormir achando que o problema era você?</p>
-    <p class="lead"><b style="color:var(--plum)">Respira. Não é você.</b> Em um minuto você vai entender o que está acontecendo com o seu corpo, e por que tudo o que tentou até agora parecia não funcionar.</p>
-    <ul class="how">
-      <li><b class="n">1</b><span>Você responde algumas perguntas rápidas, como numa conversa, sobre a sua rotina, o seu intestino, a sua fome e a sua energia.</span></li>
-      <li><b class="n">2</b><span>A avaliação cruza as respostas e mostra o que está travando o seu corpo.</span></li>
-      <li><b class="n">3</b><span>No final, você descobre o caminho certo para o seu caso.</span></li>
-    </ul>
-    <div><button class="cta pulse" id="go">Quero entender o que acontece comigo →</button>
-    <div class="micro"><span>🔒 Sem cadastro</span><span>⏱ Leva só 1 minuto</span><span>🎧 Melhor com som</span></div></div>
-    <p class="disc">Avaliação de hábitos e rotina. Não é diagnóstico médico e não substitui consulta com nutricionista ou médico.</p>
+  el.innerHTML = `<div class="stag intro">
+    <span class="eyebrow">Para quem já tentou de tudo</span>
+    <h1 class="big">Você não precisa de mais força de vontade. <em>Só do caminho certo.</em></h1>
+    <p class="intro-sub">Responda algumas perguntas rápidas e descubra o que está travando o seu corpo e qual é o próximo passo.</p>
+    <div class="intro-cta"><button class="cta pill pulse" id="go"><span>Fazer minha avaliação</span><small>leva menos de 1 minuto</small></button></div>
+    <div class="chips"><span>${IC.clock} 1 minuto</span><span>${IC.gift} gratuita</span><span>${IC.lock} sem cadastro</span></div>
+    <div class="intro-photo"><img src="${FOTO.dor}" alt="Mulher tentando fechar a calça" onerror="this.parentNode.style.display='none'"><div class="tag-dor">“A roupa que não fecha. O espelho que não mostra quem eu sou.”</div></div>
+    <div class="conf">
+      <div class="conf-n"><b>+ de 29.000</b><span>mulheres já usam a dômy</span></div>
+      <div class="conf-r"><div class="stars">★★★★★</div><p>“Sinceramente, nunca mais tive problema com barriga inchada! Eu tô realmente muito bem.”</p><small>@carol.lima_ · cliente</small></div>
+    </div>
+    <p class="disc">Avaliação de hábitos e rotina. Não é diagnóstico médico e não substitui consulta com nutricionista ou médico.<br>DOMY NUTRITION LTDA · CNPJ 61.802.936/0001-20 · São Paulo, SP</p>
   </div>`;
-  el.querySelector("#go").onclick = () => { MUSICA.start(); px("QuizInicio"); next(); };
+  el.querySelector("#go").onclick = () => { px("QuizInicio"); next(); };
 }
 function vNome(el){
   el.innerHTML = `<div class="stag">
@@ -393,7 +423,7 @@ function vNome(el){
   const i = el.querySelector("#nm"), b = el.querySelector("#ok");
   i.oninput = () => { b.disabled = !i.value.trim(); };
   i.onkeydown = e => { if (e.key === "Enter" && i.value.trim()) b.click(); };
-  b.onclick = () => { nome = cap(i.value.trim().split(" ")[0]); i.blur(); reagir(el, `Prazer, ${esc(nome)} 💗 Responda com sinceridade. Aqui ninguém vai te julgar.`); };
+  b.onclick = () => { nome = cap(i.value.trim().split(" ")[0]); i.blur(); reagir(el, `Prazer, ${esc(nome)}. Responda com sinceridade. Aqui ninguém vai te julgar.`); };
   el.querySelector("#sk").onclick = () => { nome = ""; next(); };
 }
 function vCarta(el){
@@ -416,7 +446,7 @@ function vCarta(el){
 function vChoice(el, q){
   const prev = A[q.id];
   el.innerHTML = `<div class="stag"><h2>${q.t()}</h2>${q.s ? `<p class="q-sub">${q.s}</p>` : `<div style="height:12px"></div>`}
-    <div class="opts">${q.o.map((o, i) => `<button class="opt ${prev && prev.i === i ? "sel" : ""}" data-i="${i}"><span class="em">${o[0]}</span><span class="tx">${o[1]}</span><span class="ck"></span></button>`).join("")}</div></div>`;
+    <div class="opts">${q.o.map((o, i) => `<button class="opt ${prev && prev.i === i ? "sel" : ""}" data-i="${i}"><span class="tx">${o[1]}</span><span class="ck"></span></button>`).join("")}</div></div>`;
   el.querySelectorAll(".opt").forEach(b => b.onclick = () => {
     if (el.dataset.lock) return; el.dataset.lock = 1;
     const i = +b.dataset.i, o = q.o[i];
@@ -430,7 +460,7 @@ function vChoice(el, q){
 function vMulti(el, q){
   const sel = new Set(A[q.id]?.list || []);
   el.innerHTML = `<div class="stag"><h2>${q.t()}</h2><p class="q-sub">${q.s}</p>
-    <div class="opts">${q.o.map((o, i) => `<button class="opt multi ${sel.has(i) ? "sel" : ""}" data-i="${i}"><span class="em">${o[0]}</span><span class="tx">${o[1]}</span><span class="ck"></span></button>`).join("")}</div>
+    <div class="opts">${q.o.map((o, i) => `<button class="opt multi ${sel.has(i) ? "sel" : ""}" data-i="${i}"><span class="tx">${o[1]}</span><span class="ck"></span></button>`).join("")}</div>
     <div style="margin-top:16px"><button class="cta" id="ok" ${sel.size ? "" : "disabled"}>Continuar →</button></div></div>`;
   const ok = el.querySelector("#ok"), nada = q.o.length - 1;
   el.querySelectorAll(".opt").forEach(b => b.onclick = () => {
@@ -482,7 +512,7 @@ function vStory(el){
       <p class="big-quote">${r.leve ? "Seu corpo está em um bom momento. <em>E dá para ficar ainda melhor.</em>" : `O que você vive <em>não é falta de disciplina.</em> É um ciclo.`}</p>
       ${r.leve ? `<p>Pelas suas respostas, nenhuma das três frentes (intestino, fome e energia) está pesando muito hoje. Mesmo assim, é aqui que pequenos desequilíbrios começam, sem a gente perceber.</p>`
       : `<p>Pelas suas respostas, ${lista ? `tudo o que você sente (${lista})` : "os sinais que você sente"} faz parte do <b>ciclo ${c.nome}</b>:</p>
-      <div class="cycle">${c.passos.map((p, i) => `${i ? '<div class="cy-arrow">↓</div>' : ""}<div class="cy ${i === c.passos.length - 1 ? "loop" : ""}"><span>${p[0]}</span>${p[1]}</div>`).join("")}<div class="cy-arrow">↺ e tudo começa de novo</div></div>
+      <div class="cycle">${c.passos.map((p, i) => `${i ? '<div class="cy-arrow">↓</div>' : ""}<div class="cy ${i === c.passos.length - 1 ? "loop" : ""}"><span class="nb">${i + 1}</span>${p[1]}</div>`).join("")}<div class="cy-arrow">↺ e tudo começa de novo</div></div>
       <p style="margin-top:12px">Enquanto esse ciclo estiver ligado, <b>nenhuma dieta vai parecer suficiente</b>. Por isso você sente que tenta, tenta, e não sai do lugar.</p>`}
       ${r.leve ? "" : `<p>E o pior desse ciclo nem é o que ele faz com o seu corpo. É o que ele faz com você por dentro: a cada recomeço que não dá certo, você confia um pouco menos em si mesma.</p>`}
       <p style="margin:0;font-weight:700;color:var(--pink-d)">A boa notícia: ciclo se quebra. E é isso que a gente vai ver agora.</p>
@@ -514,24 +544,20 @@ function vLoading(el){
   requestAnimationFrame(tick);
 }
 function cartaFuturo(r, dias, n0, tentou, medo){
-  const hoje = new Date(), fut = new Date(hoje.getTime() + dias * 86400000);
-  const data = fut.toLocaleDateString("pt-BR", { day:"numeric", month:"long" });
-  const tempoTxt = ["", "Depois de um ou dois anos convivendo com isso, ", "Depois de tantos anos convivendo com isso, ", "Depois de uma vida inteira convivendo com isso, "][Math.min(3, r.sc.T)] || "";
-  const ps = [];
-  ps.push(`<span class="data">${data}</span>`);
-  ps.push(`Oi${n0 ? ", " + n0 : ""}. Sou eu. Você, daqui a ${dias} dias.`);
-  ps.push(`Lembra do dia em que você respondeu aquelas perguntas no celular, meio sem acreditar? ${tempoTxt}você estava cansada de tentar. Eu lembro bem.`);
-  ps.push("Quero te contar como estão as coisas por aqui.");
-  if (r.front.I !== "leve") ps.push("Faz tempo que eu não acordo com a barriga estufada. Ontem vesti aquela calça que estava esquecida no fundo do armário e fiquei uns segundos parada na frente do espelho. Sorrindo.");
-  if (r.front.S !== "leve") ps.push("As 4 da tarde não são mais uma briga. A vontade de doce às vezes aparece, mas passa. E sabe o que foi embora junto? A culpa.");
-  if (r.front.E !== "leve") ps.push("Eu tenho energia de novo. Chego no fim do dia inteira, com vontade de viver as coisas, e não só de deitar.");
-  if ((A.espelho?.v || "").match(/M[23]/)) ps.push("Ah, e eu voltei a aparecer nas fotos. Nem acredito que escrevo isso.");
-  if (r.leve) ps.push("Aquele equilíbrio que você já tinha virou rotina. Eu me sinto leve, disposta e, principalmente, em paz comigo.");
-  ps.push(`Não foi mais uma dieta${tentou.length ? ", nem mais uma tentativa no sacrifício" : ""}. Foi um drink gostoso de manhã, 30 segundos, todos os dias. Nos dias corridos também.`);
-  if (medo) ps.push("Você tinha medo de desistir de novo. Não desistiu. Porque, dessa vez, não dependia de força de vontade.");
-  ps.push("Obrigada por ter escolhido começar naquele dia, em vez de esperar mais uma segunda-feira. Obrigada por não ter desistido de mim.");
-  ps.push(`<span class="ass">Com carinho, e muito mais leve,<br>${n0 || "você"} do futuro 💗</span>`);
-  return ps.map(t => `<p>${t}</p>`).join("") + `<div style="font-family:Poppins,sans-serif;font-size:11px;line-height:1.4;color:var(--muted);margin-top:-14px">Carta imaginada a partir das suas respostas. Os resultados variam de pessoa para pessoa.</div>`;
+  const fut = new Date(Date.now() + dias * 86400000).toLocaleDateString("pt-BR", { day:"numeric", month:"long" });
+  const linhas = {
+    I: "Faz tempo que eu não acordo com a barriga estufada. Ontem vesti aquela calça esquecida no armário e sorri para o espelho.",
+    S: "As 4 da tarde não são mais uma briga. A vontade de doce passa, e a culpa foi embora junto.",
+    E: "Tenho energia de novo. Chego ao fim do dia inteira, com vontade de viver as coisas."
+  };
+  const ps = [`<span class="data">${fut}</span>`, `Oi${n0 ? ", " + n0 : ""}. Sou eu, você daqui a ${dias} dias.`,
+    "Lembra do dia em que você respondeu aquelas perguntas, cansada de tentar? Eu lembro."];
+  ps.push(r.leve ? "Aquele equilíbrio virou rotina. Eu me sinto leve, disposta e em paz comigo." : linhas[r.dom]);
+  if (!r.leve && r.front[r.seg] !== "leve") ps.push(linhas[r.seg]);
+  ps.push(medo ? "Você tinha medo de desistir de novo. Não desistiu, porque dessa vez não dependia de força de vontade." : "Não foi sacrifício. Foi um cuidado de 30 segundos, todos os dias.");
+  ps.push("Obrigada por não ter desistido de mim.");
+  ps.push(`<span class="ass">Com carinho,<br>${n0 || "você"} do futuro</span>`);
+  return ps.map(t => `<p>${t}</p>`).join("") + `<div class="obs">Carta imaginada a partir das suas respostas. Os resultados variam de pessoa para pessoa.</div>`;
 }
 function vResult(el){
   MUSICA.swell(); ceu(2);
@@ -564,6 +590,12 @@ function vResult(el){
     <div class="card"><h3>O que a sua avaliação mostrou</h3>
       ${["I","S","E"].map(k => `<div class="meter"><div class="top"><span>${FRENTE[k]}</span><span class="${NIVEL[r.front[k]][1]}">${NIVEL[r.front[k]][0]}</span></div><div class="bar"><i data-w="${r.pct[k]}"></i></div><small>${EXPL[k][r.front[k]]}</small></div>`).join("")}
     </div>
+
+    <div class="env-wrap rev"><span class="kicker">Uma carta para você</span>
+      <div class="env" id="env">
+        <div class="fecha" id="abrir"><span class="ic">${IC.mail}</span><b>De: ${n0 || "você"}, daqui a ${dias} dias</b><span>Toque para abrir</span></div>
+        <div class="papel" id="papel">${cartaFuturo(r, dias, n0, tentou, medo)}</div>
+      </div></div>
 
     ${r.leve ? "" : `<div class="card"><h3>Talvez você já tenha pensado…</h3>
       <div class="pens">${pens.slice(0, 4).map(p => `<div class="pen"><i>“${p[0]}”</i><span>${p[1]}</span></div>`).join("")}</div></div>`}
@@ -598,12 +630,6 @@ function vResult(el){
       <ul class="ul"><li>Compra única, sem assinatura</li><li>Frete grátis nos kits de 2 e 3 potes</li><li>Pix ou até 12x no cartão</li></ul>
       <a class="cta green pulse" href="${url}" data-cta>Quero conhecer os kits da Domy →</a></div>
 
-    <div class="vision"><h3>Agora feche os olhos por um segundo e imagine daqui a ${dias} dias…</h3>
-      <img src="${[FOTO.sorriso, FOTO.drink, FOTO.amigas, FOTO.capa][A.sonho?.i ?? 0]}" alt="" onerror="this.style.display='none'">
-      <p>${sonho}</p>
-      <p>Alguém comenta que você está diferente. Mais leve, mais disposta, mais você. E você sorri, porque sabe que dessa vez não foi sofrimento. Foi só um cuidado, todos os dias.</p>
-      <p style="margin:0;font-size:12px;opacity:.7">Os resultados variam de pessoa para pessoa.</p></div>
-
     <div class="card"><h3>O que você vai sentir</h3>
       <div class="tl"><div><b>3 a 7 dias</b><span>O drink entra na rotina. Mais energia e disposição no dia a dia.</span></div>
       <div><b>14 a 30 dias</b><span>Menos inchaço, intestino mais regular e menos vontade de doce.</span></div>
@@ -611,13 +637,8 @@ function vResult(el){
 
     <div class="card"><h3>Quem já passou por isso</h3>
       ${DEPO.map(d => `<div class="rv"><div class="stars">★★★★★</div><p>“${esc(d.t)}”</p><small>@${esc(d.n)}</small></div>`).join("")}
-      <div class="trust"><div><b>🔒</b>Compra segura</div><div><b>📦</b>Envio para todo o Brasil</div><div><b>💗</b>Sem assinatura</div></div></div>
+      <div class="trust"><div><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></b>Compra segura</div><div><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h14v12H1zM15 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></b>Envio para todo o Brasil</div><div><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg></b>Sem assinatura</div></div></div>
 
-    <div class="rev" style="text-align:center;margin:10px 0 4px"><span class="kicker">💌 Chegou uma carta para você</span></div>
-    <div class="env rev" id="env">
-      <div class="fecha" id="abrir"><span class="ic">💌</span><b>De: ${n0 || "você"}, daqui a ${dias} dias</b><span>Toque para abrir</span></div>
-      <div class="papel" id="papel">${cartaFuturo(r, dias, n0, tentou, medo)}</div>
-    </div>
     <div class="card rev" style="text-align:center"><p class="big-quote" style="font-size:20px;margin-bottom:6px">Os próximos ${dias} dias vão passar de qualquer jeito.</p><p style="font-size:15px;margin:0">A pergunta é: como você quer estar quando eles terminarem? <b>Essa escolha é sua, e ela começa hoje.</b></p></div>
 
     <div class="sticky"><a class="cta green pulse" href="${url}" data-cta>Quero começar minha mudança →</a></div>
@@ -630,10 +651,12 @@ function vResult(el){
   const abrir = () => {
     const f = el.querySelector("#abrir"), pp = el.querySelector("#papel"); if (!f || pp.classList.contains("on")) return;
     f.style.display = "none"; pp.classList.add("on"); px("QuizCartaAberta");
-    pp.querySelectorAll("p").forEach((p, i) => setTimeout(() => p.classList.add("v"), 500 + i * 1500));
+    pp.querySelectorAll("p").forEach((p, i) => setTimeout(() => p.classList.add("v"), 300 + i * 900));
     MUSICA.swell();
   };
   el.querySelector("#abrir").onclick = abrir;
+  const ioC = new IntersectionObserver(es => { if (es[0].isIntersecting) { setTimeout(abrir, 1400); ioC.disconnect(); } }, { threshold: .6 });
+  ioC.observe(el.querySelector("#env"));
   el.querySelectorAll("[data-cta]").forEach(a => a.addEventListener("click", () => { px("QuizCliqueOferta", { kit: r.kit }); MUSICA.fade(); }));
 }
 
@@ -662,89 +685,8 @@ const BOLHAS = (() => {
   return { fase(n){ fase = n; } };
 })();
 
-/* ---------- trilha sonora (gerada no navegador, sem direitos autorais) ----------
-   Três atos, como num filme:
-   0 · dor        → piano lento em tom menor, cordas baixinhas (abertura e perguntas)
-   1 · virada     → harmonia sobe, batida de coração, cordas abrindo (quando o ciclo é revelado)
-   2 · esperança  → tom maior, melodia que sobe, cordas cheias (resultado)                     */
-const MUSICA = (() => {
-  let ctx, master, rev, on = false, muted = false, timer, tn, step = 0, fase = 0, prox = 0;
-  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
-  const FASES = [
-    { beat:.9,  prog:[[57,60,64],[53,57,60,64],[48,52,55],[52,55,59]], mel:[[[0,76],[4,74]],[[0,72],[4,69]],[[0,67],[4,72]],[[0,71]]], arp:.5,  pulso:0, cordas:.016, brilho:650 },
-    { beat:.8,  prog:[[53,57,60],[55,59,62],[57,60,64],[48,52,55]],    mel:[[[0,72],[4,74]],[[0,74],[4,76]],[[0,76],[4,79]],[[0,79],[6,76]]], arp:.75, pulso:1, cordas:.024, brilho:1050 },
-    { beat:.72, prog:[[48,52,55],[55,59,62],[57,60,64],[53,57,60]],    mel:[[[0,76],[4,79]],[[0,79],[4,74]],[[0,72],[4,76]],[[0,77],[4,81]]], arp:.9,  pulso:2, cordas:.03,  brilho:1600, oitava:true }
-  ];
-  function impulso(seg){ const len = ctx.sampleRate * seg, b = ctx.createBuffer(2, len, ctx.sampleRate); for (let c = 0; c < 2; c++){ const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4); } return b; }
-  function cordas(notas, t, dur, F){
-    const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 5.2; lg.gain.value = 6; lfo.connect(lg); lfo.start(t); lfo.stop(t + dur + 2);
-    const alvo = F.oitava ? notas.concat(notas.map(m => m + 12)) : notas;
-    alvo.forEach(m => [-9, 0, 9].forEach(det => {
-      const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
-      o.type = "sawtooth"; o.frequency.value = hz(m - 12); o.detune.value = det; lg.connect(o.detune);
-      f.type = "lowpass"; f.Q.value = .4; f.frequency.setValueAtTime(F.brilho * .55, t); f.frequency.linearRampToValueAtTime(F.brilho, t + dur * .6);
-      const a = F.cordas / alvo.length * 2.2;
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + 2.2); g.gain.setValueAtTime(a, t + dur - .6); g.gain.linearRampToValueAtTime(0, t + dur + 1.6);
-      o.connect(f); f.connect(g); g.connect(master); g.connect(rev); o.start(t); o.stop(t + dur + 1.8);
-    }));
-  }
-  function piano(m, t, vel, len = 3.4){
-    [[1,.17],[2,.055],[3,.025],[4,.01]].forEach(([h, a], k) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "sine"; o.frequency.value = hz(m) * h * (k ? 1.0008 : 1);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel * a, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + len - k * .6);
-      o.connect(g); g.connect(master); g.connect(rev); o.start(t); o.stop(t + len);
-    });
-  }
-  function coracao(t, forte){
-    [0, .28].forEach((d, k) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "sine"; o.frequency.setValueAtTime(62, t + d); o.frequency.exponentialRampToValueAtTime(38, t + d + .25);
-      g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime((k ? .1 : .16) * forte, t + d + .015); g.gain.exponentialRampToValueAtTime(.0001, t + d + .35);
-      o.connect(g); g.connect(master); o.start(t + d); o.stop(t + d + .4);
-    });
-  }
-  function agenda(){
-    while (tn < ctx.currentTime + 1.3) {
-      const pos = step % 8;
-      if (pos === 0 && prox !== fase) fase = prox;
-      const F = FASES[fase], compasso = Math.floor(step / 8), ac = F.prog[compasso % 4], t = tn;
-      if (pos === 0) { cordas(ac, t, 8 * F.beat, F); piano(ac[0] - 24, t, .8, 5); }
-      if (F.pulso === 1 && (pos === 0 || pos === 4)) coracao(t, pos ? .6 : 1);
-      if (F.pulso === 2 && pos === 0) coracao(t, .7);
-      const arp = [0, 1, 2, 1, 2, 0, 1, 2];
-      if (pos !== 0 && Math.random() < F.arp) piano(ac[arp[pos]] + (F.oitava && pos % 2 ? 12 : 0), t + (Math.random() - .5) * .03, .35 + Math.random() * .2, 2.6);
-      F.mel[compasso % 4].forEach(([p, m]) => { if (p === pos) piano(m, t + .02, .85, 4.2); });
-      tn += F.beat; step++;
-    }
-  }
-  function vol(v, seg){ if (!master) return; const t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(v, t + seg); }
-  function ui(){ const b = document.getElementById("snd"); if (!b) return; b.classList.toggle("on", on); b.textContent = muted ? "🔇" : "🔊"; }
-  const BASE = .6;
-  return {
-    start(){
-      if (on) return;
-      try {
-        ctx = new (window.AudioContext || window.webkitAudioContext)();
-        master = ctx.createGain(); master.gain.value = 0;
-        const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
-        rev = ctx.createConvolver(); rev.buffer = impulso(3.6);
-        const rg = ctx.createGain(); rg.gain.value = .6; rev.connect(rg); rg.connect(master);
-        master.connect(comp); comp.connect(ctx.destination);
-        tn = ctx.currentTime + .15; step = 0; agenda(); timer = setInterval(agenda, 200);
-        on = true; muted = sessionStorage.getItem("domyMudo") === "1"; vol(muted ? 0 : BASE, 5); ui();
-      } catch(e){}
-    },
-    fase(n){ prox = n; if (on && !muted && n === 1) vol(BASE + .1, 6); },
-    toggle(){ if (!on) return this.start(); muted = !muted; sessionStorage.setItem("domyMudo", muted ? "1" : "0"); vol(muted ? 0 : BASE, .8); ui(); },
-    swell(){ prox = 2; if (on && !muted) { vol(.9, 4); setTimeout(() => !muted && vol(BASE + .1, 8), 12000); } },
-    fade(){ if (on) vol(0, 1.2); },
-    resume(){ if (on && !muted) { try { ctx.resume(); } catch(e){} vol(BASE, 1.5); } }
-  };
-})();
-document.getElementById("snd").onclick = () => MUSICA.toggle();
-document.addEventListener("visibilitychange", () => { document.hidden ? MUSICA.fade() : MUSICA.resume(); });
-window.addEventListener("pageshow", e => { if (e.persisted) MUSICA.resume(); });
+/* sem trilha sonora */
+const MUSICA = { start(){}, fase(){}, swell(){}, fade(){}, resume(){}, toggle(){} };
 
 /* ---------- pixel opcional ---------- */
 if (CONFIG.META_PIXEL_ID) {
