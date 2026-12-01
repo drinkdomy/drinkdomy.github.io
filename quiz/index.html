@@ -10,12 +10,23 @@
 <link rel="icon" href="../app/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--pink:#EE4E86;--pink-d:#D33A71;--pink-2:#FF8FB3;--blush:#FFF1F6;--blush-2:#FFE3EE;--plum:#3B1530;--plum-2:#6E4060;--muted:#9A7A8E;--lemon:#FFE45C;--lime:#E9F7B5;--green:#13A35E;--green-d:#0E8A4E;--line:#F3D7E3;--r:18px;--safe-b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:#FFF6F9;color:var(--plum);font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
-body{min-height:100vh;background:radial-gradient(120% 60% at 50% 0%,#FFE3EE 0%,#FFF6F9 55%) fixed}
+body{min-height:100vh;background:#F6EEF2}
+.ceu{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.ceu .l{position:absolute;inset:0;opacity:0;transition:opacity 2.2s ease}
+.ceu .l.on{opacity:1}
+.ceu .l0{background:radial-gradient(120% 70% at 50% 0%,#E9DDE5 0%,#F4EDF1 55%,#F7F2F5 100%)}
+.ceu .l1{background:radial-gradient(120% 70% at 50% 100%,#FFD3DF 0%,#FFE9EF 45%,#FBF1F5 100%)}
+.ceu .l2{background:radial-gradient(120% 75% at 50% 100%,#FFE7A8 0%,#FFD9E6 38%,#FFF4F8 75%)}
+.ceu .sol{position:absolute;left:50%;bottom:-340px;width:420px;height:420px;margin-left:-210px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,150,.95) 0%,rgba(255,190,200,.55) 45%,transparent 70%);opacity:0;transition:bottom 4s cubic-bezier(.2,.7,.2,1),opacity 3s}
+.ceu.f2 .sol{bottom:-170px;opacity:1;animation:brilhoSol 6s ease-in-out infinite alternate}
+.ceu.f1 .sol{bottom:-290px;opacity:.55}
+@keyframes brilhoSol{100%{transform:scale(1.1)}}
+#bolhas{position:absolute;inset:0;width:100%;height:100%}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
 img{display:block;max-width:100%}
 .app{max-width:500px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 18px calc(24px + var(--safe-b))}
@@ -23,8 +34,11 @@ img{display:block;max-width:100%}
 .logo{font-weight:800;font-size:24px;letter-spacing:-.8px;color:var(--pink)}
 .back{position:absolute;left:-6px;top:10px;width:36px;height:36px;border-radius:50%;font-size:22px;color:var(--plum-2);display:grid;place-items:center;transition:opacity .2s}
 .back.hide{opacity:0;pointer-events:none}
-.prog{height:6px;border-radius:9px;background:var(--blush-2);overflow:hidden;flex:none;transition:opacity .3s}
-.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--pink-2));border-radius:9px;transition:width .5s cubic-bezier(.4,.8,.3,1)}
+.prog{height:8px;border-radius:9px;background:rgba(255,255,255,.75);box-shadow:inset 0 1px 2px rgba(59,21,48,.08);flex:none;transition:opacity .3s;position:relative;margin:0 14px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C9A3B8,var(--pink),#FFC46B);background-size:200% 100%;border-radius:9px;transition:width .7s cubic-bezier(.2,.7,.2,1);position:relative;overflow:hidden}
+.prog i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:corre 1.8s linear infinite}
+@keyframes corre{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.prog .kn{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);font-size:20px;transition:left .7s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 2px 3px rgba(59,21,48,.2))}
 .prog.hide{opacity:0}
 .stage{position:relative;flex:1;display:flex;flex-direction:column}
 .screen{padding-top:22px;animation:inR .42s cubic-bezier(.3,.8,.3,1) both}
@@ -37,9 +51,10 @@ img{display:block;max-width:100%}
 .stag>*{animation:up .5s cubic-bezier(.3,.8,.3,1) both}
 .stag>*:nth-child(2){animation-delay:.06s}.stag>*:nth-child(3){animation-delay:.12s}.stag>*:nth-child(4){animation-delay:.18s}.stag>*:nth-child(5){animation-delay:.24s}.stag>*:nth-child(6){animation-delay:.3s}.stag>*:nth-child(7){animation-delay:.36s}
 .kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--pink-d);background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:99px}
-h1{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.6px;margin:14px 0 12px}
+h1{font-family:Fraunces,Georgia,serif;font-size:31px;line-height:1.12;font-weight:700;letter-spacing:-.4px;margin:14px 0 12px}
 h1 em,h2 em{font-style:normal;color:var(--pink)}
-h2{font-size:23px;line-height:1.2;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+h2{font-family:Fraunces,Georgia,serif;font-size:25px;line-height:1.18;font-weight:700;letter-spacing:-.2px;margin-bottom:6px}
+h1 em,h2 em,.big-quote em{font-style:italic}
 .q-sub{color:var(--plum-2);font-size:14.5px;margin-bottom:18px}
 p{margin-bottom:12px}
 .lead{font-size:17px;color:var(--plum-2)}
@@ -48,8 +63,34 @@ p{margin-bottom:12px}
 .how{background:#fff;border-radius:20px;padding:16px;margin:16px 0;box-shadow:0 6px 20px rgba(238,78,134,.08)}
 .how li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:7px 0;font-size:15px}
 .how li b.n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blush-2);color:var(--pink-d);display:grid;place-items:center;font-size:13px}
-.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:18px;border-radius:16px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(135deg,#F25C90,var(--pink-d));box-shadow:0 10px 24px rgba(211,58,113,.35);transition:transform .12s,box-shadow .2s;text-decoration:none}
+.cta{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:18px;border-radius:999px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(135deg,#F25C90,var(--pink-d));box-shadow:0 10px 24px rgba(211,58,113,.35);transition:transform .12s,box-shadow .2s;text-decoration:none}
 .cta:active{transform:scale(.98)}
+.cta:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:brilho 3.2s ease-in-out infinite}
+@keyframes brilho{0%,60%{left:-60%}100%{left:130%}}
+.cta.pulse{animation:pulso 2.4s ease-in-out infinite}
+@keyframes pulso{0%,100%{box-shadow:0 10px 24px rgba(211,58,113,.35),0 0 0 0 rgba(238,78,134,.35)}50%{box-shadow:0 10px 24px rgba(211,58,113,.35),0 0 0 10px rgba(238,78,134,0)}}
+.cta.green.pulse{animation:pulsoV 2.4s ease-in-out infinite}
+@keyframes pulsoV{0%,100%{box-shadow:0 10px 24px rgba(19,163,94,.35),0 0 0 0 rgba(19,163,94,.35)}50%{box-shadow:0 10px 24px rgba(19,163,94,.35),0 0 0 10px rgba(19,163,94,0)}}
+.card,.how,.story{background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.9)}
+.rev{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+.stag>.rev{animation:none}
+/* carta do futuro */
+.env{position:relative;margin:6px auto 18px;max-width:380px}
+.env .fecha{background:linear-gradient(160deg,#fff,#FFE9F0);border-radius:22px;padding:22px 18px 20px;text-align:center;box-shadow:0 18px 40px rgba(211,58,113,.18);border:1px solid #fff;cursor:pointer;animation:boia 3s ease-in-out infinite}
+.env .fecha .ic{font-size:54px;line-height:1;display:block;margin-bottom:6px;animation:aperta 2.4s ease-in-out infinite}
+@keyframes boia{50%{transform:translateY(-6px)}}
+@keyframes aperta{50%{transform:scale(1.08) rotate(-3deg)}}
+.env .fecha b{display:block;font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.2}
+.env .fecha span{font-size:13.5px;color:var(--plum-2)}
+.papel{display:none;background:#FFFDF8 repeating-linear-gradient(transparent 0 33px,#F3E3EA 33px 34px);border-radius:6px 6px 18px 18px;padding:26px 22px 22px;box-shadow:0 20px 44px rgba(59,21,48,.16);font-family:Caveat,"Segoe Script",cursive;font-size:24px;line-height:34px;color:#3B2A5E;position:relative;transform-origin:top center}
+.papel.on{display:block;animation:abre .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes abre{0%{opacity:0;transform:translateY(30px) rotateX(18deg) scale(.96)}100%{opacity:1;transform:none}}
+.papel p{margin:0 0 34px;opacity:0;transition:opacity 1s ease}
+.papel p.v{opacity:1}
+.papel .data{font-size:20px;color:#8A6F9A;text-align:right;margin-bottom:10px}
+.papel .ass{font-weight:700;color:var(--pink-d)}
+.papel:before{content:"";position:absolute;top:-12px;left:50%;width:70px;height:24px;margin-left:-35px;background:rgba(255,200,215,.7);transform:rotate(-3deg);border-radius:3px}
 .cta.green{background:linear-gradient(135deg,#19B36B,var(--green-d));box-shadow:0 10px 24px rgba(19,163,94,.35)}
 .cta[disabled]{opacity:.45;pointer-events:none}
 .micro{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:12px}
@@ -163,9 +204,10 @@ p{margin-bottom:12px}
 </style>
 </head>
 <body>
+<div class="ceu f0" id="ceu"><div class="l l0 on"></div><div class="l l1"></div><div class="l l2"></div><div class="sol"></div><canvas id="bolhas"></canvas></div>
 <div class="app">
   <div class="hdr"><button class="back hide" id="back" aria-label="Voltar">‹</button><div class="logo">dômy</div><button class="snd" id="snd" aria-label="Ligar ou desligar a música">🔊</button></div>
-  <div class="prog hide" id="prog"><i></i></div>
+  <div class="prog hide" id="prog"><i></i><span class="kn" id="kn">🎈</span></div>
   <div class="stage" id="stage"></div>
 </div>
 
@@ -193,7 +235,7 @@ const FOTO = {
   drink:  U + "2026/04/7-%E2%86%92-Figure-18.webp",
   pote:   U + "2026/11/domy-quiz-pote.webp",
   ret:    U + "2026/04/Frame-1948758580_11zon-scaled.webp",
-  dor:    U + "2026/04/flowtina-na-rotina-6_11zon-1.webp"
+  dor:    U + "2026/04/Frame-1948758391.webp"
 };
 const DEPO = [
   { n:"carol.lima_",   t:"Sinceramente, nunca mais tive problema com barriga inchada! Eu tô realmente muito bem. E o sabor então… incrível!" },
@@ -301,6 +343,7 @@ const EXPL = {
 
 /* ---------- navegação ---------- */
 let idx = 0, hist = [], busy = false;
+function ceu(n){ const c = document.getElementById("ceu"); c.className = "ceu f" + n; c.querySelectorAll(".l").forEach((l, i) => l.classList.toggle("on", i === n)); BOLHAS.fase(n); }
 function render(dir = 1){
   const q = Q[idx], st = $("#stage");
   const old = st.firstElementChild;
@@ -310,7 +353,7 @@ function render(dir = 1){
     ({ intro: vIntro, nome: vNome, carta: vCarta, choice: vChoice, multi: vMulti, story: vStory, loading: vLoading, result: vResult })[q.type](el, q);
     const pos = Q.slice(0, idx + 1).filter(x => ["nome","choice","multi"].includes(x.type)).length;
     $("#prog").classList.toggle("hide", ["intro","carta","loading","result"].includes(q.type));
-    $("#prog i").style.width = Math.round(pos / PERG * 100) + "%";
+    const pc = Math.round(pos / PERG * 100); $("#prog i").style.width = pc + "%"; $("#kn").style.left = pc + "%"; $("#kn").textContent = pc < 45 ? "🎈" : pc < 80 ? "🌱" : "🌸";
     $("#back").classList.toggle("hide", !hist.length || ["loading","result"].includes(q.type));
     window.scrollTo(0, 0);
     busy = false;
@@ -323,7 +366,7 @@ $("#back").onclick = () => { if (!hist.length || busy) return; busy = true; idx 
 /* ---------- telas ---------- */
 function vIntro(el){
   el.innerHTML = `<div class="stag">
-    <div class="hero"><img src="${FOTO.dor}" alt="Mulher com a mão na barriga, desconfortável" style="object-position:center 30%" onerror="this.parentNode.style.display='none'"></div>
+    <div class="hero" style="aspect-ratio:1.05"><img src="${FOTO.dor}" alt="Mulher tentando fechar a calça" style="object-position:center 8%;transform:scale(1.04)" onerror="this.parentNode.style.display='none'"></div>
     <span class="kicker">⏱ Avaliação rápida · leva 1 minuto</span>
     <h1>Quantas vezes você já <em>trocou de roupa por causa da barriga?</em></h1>
     <p class="lead">Quantas segundas-feiras você prometeu que agora ia? Quantas tardes perdeu para a vontade de doce? Quantas noites foi dormir achando que o problema era você?</p>
@@ -333,7 +376,7 @@ function vIntro(el){
       <li><b class="n">2</b><span>A avaliação cruza as respostas e mostra o que está travando o seu corpo.</span></li>
       <li><b class="n">3</b><span>No final, você descobre o caminho certo para o seu caso.</span></li>
     </ul>
-    <div><button class="cta" id="go">Quero entender o que acontece comigo →</button>
+    <div><button class="cta pulse" id="go">Quero entender o que acontece comigo →</button>
     <div class="micro"><span>🔒 Sem cadastro</span><span>⏱ Leva só 1 minuto</span><span>🎧 Melhor com som</span></div></div>
     <p class="disc">Avaliação de hábitos e rotina. Não é diagnóstico médico e não substitui consulta com nutricionista ou médico.</p>
   </div>`;
@@ -365,8 +408,8 @@ function vCarta(el){
   el.innerHTML = `<div class="carta">${ps.map((t, i) => `<p class="${i === 0 ? "ass" : ""}">${t}</p>`).join("")}</div>
     <button class="cta" id="ok" style="opacity:0;transition:opacity .6s">Vamos lá →</button>`;
   const P = el.querySelectorAll(".carta p"), ok = el.querySelector("#ok");
-  P.forEach((p, i) => setTimeout(() => p.classList.add("v"), 300 + i * 1350));
-  setTimeout(() => { ok.style.opacity = 1; }, 300 + P.length * 1350);
+  P.forEach((p, i) => setTimeout(() => p.classList.add("v"), 250 + i * 1050));
+  setTimeout(() => { ok.style.opacity = 1; }, 250 + P.length * 1050);
   el.querySelector(".carta").onclick = () => { P.forEach(p => p.classList.add("v")); ok.style.opacity = 1; };
   ok.onclick = next;
 }
@@ -422,10 +465,11 @@ function reagir(el, txt){
     const tap = document.createElement("span"); tap.className = "tapnext"; tap.textContent = "Toque para continuar"; box.appendChild(tap);
     box.scrollIntoView({ behavior:"smooth", block:"nearest" });
     el.addEventListener("click", e => { if (!e.target.closest(".opt")) avancar(); });
-    setTimeout(avancar, Math.min(3200, 1300 + txt.length * 22));
-  }, 650);
+    setTimeout(avancar, Math.min(2600, 1100 + txt.length * 17));
+  }, 500);
 }
 function vStory(el){
+  MUSICA.fase(1); ceu(1);
   const r = score(), c = CICLOS[r.dom];
   const sint = [];
   if (r.front.I !== "leve") sint.push("a barriga estufada");
@@ -455,7 +499,7 @@ function vLoading(el){
     <div class="lsteps">${passos.map(p => `<div><i></i>${p}</div>`).join("")}</div>
     <div class="testi" id="tt"></div></div>`;
   const arc = el.querySelector("#arc"), pc = el.querySelector("#pc"), ls = el.querySelectorAll(".lsteps div"), tt = el.querySelector("#tt");
-  let t0 = performance.now(), dur = 6200, di = 0;
+  let t0 = performance.now(), dur = 5200, di = 0;
   const FR = ["Inchaço, vontade de doce e cansaço da tarde costumam aparecer juntos. Por isso tantas tentativas isoladas não funcionam.",
               "Quando o intestino trava, o corpo segura líquido e a barriga estufa, mesmo comendo pouco.",
               "A vontade de doce no fim da tarde quase sempre vem junto com a queda de energia. Não é falta de força de vontade."];
@@ -469,8 +513,28 @@ function vLoading(el){
   };
   requestAnimationFrame(tick);
 }
+function cartaFuturo(r, dias, n0, tentou, medo){
+  const hoje = new Date(), fut = new Date(hoje.getTime() + dias * 86400000);
+  const data = fut.toLocaleDateString("pt-BR", { day:"numeric", month:"long" });
+  const tempoTxt = ["", "Depois de um ou dois anos convivendo com isso, ", "Depois de tantos anos convivendo com isso, ", "Depois de uma vida inteira convivendo com isso, "][Math.min(3, r.sc.T)] || "";
+  const ps = [];
+  ps.push(`<span class="data">${data}</span>`);
+  ps.push(`Oi${n0 ? ", " + n0 : ""}. Sou eu. Você, daqui a ${dias} dias.`);
+  ps.push(`Lembra do dia em que você respondeu aquelas perguntas no celular, meio sem acreditar? ${tempoTxt}você estava cansada de tentar. Eu lembro bem.`);
+  ps.push("Quero te contar como estão as coisas por aqui.");
+  if (r.front.I !== "leve") ps.push("Faz tempo que eu não acordo com a barriga estufada. Ontem vesti aquela calça que estava esquecida no fundo do armário e fiquei uns segundos parada na frente do espelho. Sorrindo.");
+  if (r.front.S !== "leve") ps.push("As 4 da tarde não são mais uma briga. A vontade de doce às vezes aparece, mas passa. E sabe o que foi embora junto? A culpa.");
+  if (r.front.E !== "leve") ps.push("Eu tenho energia de novo. Chego no fim do dia inteira, com vontade de viver as coisas, e não só de deitar.");
+  if ((A.espelho?.v || "").match(/M[23]/)) ps.push("Ah, e eu voltei a aparecer nas fotos. Nem acredito que escrevo isso.");
+  if (r.leve) ps.push("Aquele equilíbrio que você já tinha virou rotina. Eu me sinto leve, disposta e, principalmente, em paz comigo.");
+  ps.push(`Não foi mais uma dieta${tentou.length ? ", nem mais uma tentativa no sacrifício" : ""}. Foi um drink gostoso de manhã, 30 segundos, todos os dias. Nos dias corridos também.`);
+  if (medo) ps.push("Você tinha medo de desistir de novo. Não desistiu. Porque, dessa vez, não dependia de força de vontade.");
+  ps.push("Obrigada por ter escolhido começar naquele dia, em vez de esperar mais uma segunda-feira. Obrigada por não ter desistido de mim.");
+  ps.push(`<span class="ass">Com carinho, e muito mais leve,<br>${n0 || "você"} do futuro 💗</span>`);
+  return ps.map(t => `<p>${t}</p>`).join("") + `<div style="font-family:Poppins,sans-serif;font-size:11px;line-height:1.4;color:var(--muted);margin-top:-14px">Carta imaginada a partir das suas respostas. Os resultados variam de pessoa para pessoa.</div>`;
+}
 function vResult(el){
-  MUSICA.swell();
+  MUSICA.swell(); ceu(2);
   const r = score(), c = CICLOS[r.dom], dias = r.kit * 30, pr = CONFIG.PRECOS[r.kit] || CONFIG.PRECOS[3];
   const tentou = A.tentou?.nomes || [];
   const n0 = nome ? esc(nome) : "";
@@ -525,13 +589,14 @@ function vResult(el){
         <div class="path b"><h4>Com a Domy, um dia de cada vez</h4><ul><li>30 segundos de manhã, com um drink que você gosta</li><li>Intestino funcionando e barriga mais leve</li><li>A tarde passando sem atacar o doce</li><li>Dormir orgulhosa de você</li></ul></div>
       </div></div>
 
-    <div class="card plan"><span class="tag">INDICADO PARA VOCÊ</span>
-      <div class="plan-row"><img src="${FOTO.kit3}" alt="Kit Domy" onerror="this.src='${FOTO.flat}'"><div><span style="font-size:12.5px;font-weight:700;color:var(--pink-d)">SEU PROTOCOLO</span><b>Domy ${dias} dias</b><span style="font-size:14px;color:var(--plum-2)">${r.kit} potes · 1 drink por dia</span></div></div>
-      <p style="font-size:14.5px">${r.kit >= 3 ? `Pelo que você contou${r.sc.T >= 2 ? ", e pelo tempo que você convive com isso" : ""}, o seu corpo precisa de constância para sair do ciclo de vez. Os primeiros sinais aparecem nas primeiras semanas, mas é com ${dias} dias que o cuidado vira hábito e a leveza fica.` : `Como o seu corpo já está em um bom momento, ${dias} dias são suficientes para criar o hábito e manter o equilíbrio.`}</p>
+    <div class="card plan"><span class="tag">SUGESTÃO PARA O SEU CASO</span>
+      <div class="plan-row"><img src="${FOTO.kit3}" alt="Kit Domy" onerror="this.src='${FOTO.flat}'"><div><span style="font-size:12.5px;font-weight:700;color:var(--pink-d)">NOSSA SUGESTÃO</span><b>Começar com ${dias} dias</b><span style="font-size:14px;color:var(--plum-2)">${r.kit} potes · 1 drink por dia</span></div></div>
+      <p style="font-size:14.5px">${r.kit >= 3 ? `Pelo que você contou${r.sc.T >= 2 ? ", e pelo tempo que você convive com isso" : ""}, sugerimos começar com ${dias} dias: o seu corpo precisa de constância para sair do ciclo de vez. Os primeiros sinais aparecem nas primeiras semanas, mas é com ${dias} dias que o cuidado vira hábito e a leveza fica.` : `Como o seu corpo já está em um bom momento, sugerimos começar com ${dias} dias para criar o hábito e manter o equilíbrio.`}</p>
       <div class="price"><s>${brl(pr.de)}</s><b>${brl(pr.por)}</b><span style="font-size:14px;color:var(--plum-2)">ou ${pr.parc}</span></div>
       <span class="perday">Menos de ${brl(Math.ceil(pr.por / dias * 10) / 10)} por dia. Menos que um cafezinho.</span>
+      <p style="font-size:13px;color:var(--plum-2);margin:-2px 0 10px">Na próxima página você escolhe o kit que preferir: 1, 2 ou 3 potes.</p>
       <ul class="ul"><li>Compra única, sem assinatura</li><li>Frete grátis nos kits de 2 e 3 potes</li><li>Pix ou até 12x no cartão</li></ul>
-      <a class="cta green" href="${url}" data-cta>Quero começar hoje →</a></div>
+      <a class="cta green pulse" href="${url}" data-cta>Quero conhecer os kits da Domy →</a></div>
 
     <div class="vision"><h3>Agora feche os olhos por um segundo e imagine daqui a ${dias} dias…</h3>
       <img src="${[FOTO.sorriso, FOTO.drink, FOTO.amigas, FOTO.capa][A.sonho?.i ?? 0]}" alt="" onerror="this.style.display='none'">
@@ -548,78 +613,133 @@ function vResult(el){
       ${DEPO.map(d => `<div class="rv"><div class="stars">★★★★★</div><p>“${esc(d.t)}”</p><small>@${esc(d.n)}</small></div>`).join("")}
       <div class="trust"><div><b>🔒</b>Compra segura</div><div><b>📦</b>Envio para todo o Brasil</div><div><b>💗</b>Sem assinatura</div></div></div>
 
-    <div class="carta" style="font-size:15.5px">
-      <p class="ass v">Uma última coisa${n0 ? ", " + n0 : ""}.</p>
-      <p class="v">Você passou tanto tempo cuidando de tudo e de todos que se acostumou a ficar por último. Se acostumou com a barriga estufada, com a culpa depois do doce, com o cansaço que não passa.</p>
-      <p class="v">Mas se acostumar não é a mesma coisa que estar bem.</p>
-      ${medo ? `<p class="v">Você me disse que tem medo de desistir de novo. Eu entendo. Por isso esse caminho não depende de força de vontade: depende de 30 segundos por dia.</p>` : ""}
-      <p class="v">Os próximos ${dias} dias vão passar de qualquer jeito. Você pode chegar ao fim deles do mesmo jeito que está hoje, ou mais leve, com energia e em paz com o espelho.</p>
-      <p class="v" style="margin:0"><b>Essa escolha é sua. E ela começa hoje.</b></p>
+    <div class="rev" style="text-align:center;margin:10px 0 4px"><span class="kicker">💌 Chegou uma carta para você</span></div>
+    <div class="env rev" id="env">
+      <div class="fecha" id="abrir"><span class="ic">💌</span><b>De: ${n0 || "você"}, daqui a ${dias} dias</b><span>Toque para abrir</span></div>
+      <div class="papel" id="papel">${cartaFuturo(r, dias, n0, tentou, medo)}</div>
     </div>
+    <div class="card rev" style="text-align:center"><p class="big-quote" style="font-size:20px;margin-bottom:6px">Os próximos ${dias} dias vão passar de qualquer jeito.</p><p style="font-size:15px;margin:0">A pergunta é: como você quer estar quando eles terminarem? <b>Essa escolha é sua, e ela começa hoje.</b></p></div>
 
-    <div class="sticky"><a class="cta green" href="${url}" data-cta>Quero minha Domy ${dias} dias →</a></div>
+    <div class="sticky"><a class="cta green pulse" href="${url}" data-cta>Quero começar minha mudança →</a></div>
     <p class="disc">Avaliação de hábitos e rotina feita a partir das suas respostas. Não é diagnóstico e não substitui consulta com nutricionista ou médico. A Domy é um suplemento alimentar e não substitui uma alimentação equilibrada. Gestantes e lactantes devem consultar o médico antes de usar.</p>
   </div>`;
   setTimeout(() => el.querySelectorAll(".bar i").forEach(b => b.style.width = b.dataset.w + "%"), 400);
+  el.querySelectorAll(".stag > .card, .stag > .vision").forEach(c => c.classList.add("rev"));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  el.querySelectorAll(".rev").forEach(c => io.observe(c));
+  const abrir = () => {
+    const f = el.querySelector("#abrir"), pp = el.querySelector("#papel"); if (!f || pp.classList.contains("on")) return;
+    f.style.display = "none"; pp.classList.add("on"); px("QuizCartaAberta");
+    pp.querySelectorAll("p").forEach((p, i) => setTimeout(() => p.classList.add("v"), 500 + i * 1500));
+    MUSICA.swell();
+  };
+  el.querySelector("#abrir").onclick = abrir;
   el.querySelectorAll("[data-cta]").forEach(a => a.addEventListener("click", () => { px("QuizCliqueOferta", { kit: r.kit }); MUSICA.fade(); }));
 }
 
-/* ---------- trilha sonora (gerada no navegador, sem direitos autorais) ---------- */
+/* ---------- bolhas no fundo, como as de um drink ---------- */
+const BOLHAS = (() => {
+  const cv = document.getElementById("bolhas"), cx = cv.getContext("2d"); let W, H, B = [], fase = 0;
+  const COR = [[180,150,170], [238,110,150], [255,170,120]];
+  const VEL = [.25, .45, .7];
+  function tam(){ const d = Math.min(2, window.devicePixelRatio || 1); W = cv.width = innerWidth * d; H = cv.height = innerHeight * d; cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px"; }
+  function nova(y){ return { x: Math.random() * W, y: y ?? H + 20, r: (2 + Math.random() * 7) * (W / innerWidth), v: .3 + Math.random(), o: .15 + Math.random() * .35, w: Math.random() * 6.28 }; }
+  tam(); addEventListener("resize", tam);
+  for (let i = 0; i < 38; i++) B.push(nova(Math.random() * H));
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function loop(){
+    cx.clearRect(0, 0, W, H); const c = COR[fase];
+    B.forEach((b, i) => {
+      b.y -= b.v * VEL[fase] * (W / innerWidth); b.w += .02; const x = b.x + Math.sin(b.w) * 6;
+      cx.beginPath(); cx.arc(x, b.y, b.r, 0, 6.29);
+      cx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${b.o * .35})`; cx.fill();
+      cx.lineWidth = 1; cx.strokeStyle = `rgba(255,255,255,${b.o})`; cx.stroke();
+      if (b.y < -20) B[i] = nova();
+    });
+    if (!reduz) requestAnimationFrame(loop);
+  }
+  loop();
+  return { fase(n){ fase = n; } };
+})();
+
+/* ---------- trilha sonora (gerada no navegador, sem direitos autorais) ----------
+   Três atos, como num filme:
+   0 · dor        → piano lento em tom menor, cordas baixinhas (abertura e perguntas)
+   1 · virada     → harmonia sobe, batida de coração, cordas abrindo (quando o ciclo é revelado)
+   2 · esperança  → tom maior, melodia que sobe, cordas cheias (resultado)                     */
 const MUSICA = (() => {
-  let ctx, master, rev, on = false, muted = false, timer, t0, step = 0;
+  let ctx, master, rev, on = false, muted = false, timer, tn, step = 0, fase = 0, prox = 0;
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);
-  const PROG = [[57,60,64],[53,57,60],[48,52,55],[55,59,62]];  // Lá menor, Fá, Dó, Sol
-  const BEAT = 0.75;                                             // segundos por nota
-  function impulso(seg){ const len = ctx.sampleRate * seg, b = ctx.createBuffer(2, len, ctx.sampleRate); for (let c = 0; c < 2; c++){ const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); } return b; }
-  function pad(notas, t, dur){
-    notas.forEach(m => [0, 7].forEach(det => {
+  const FASES = [
+    { beat:.9,  prog:[[57,60,64],[53,57,60,64],[48,52,55],[52,55,59]], mel:[[[0,76],[4,74]],[[0,72],[4,69]],[[0,67],[4,72]],[[0,71]]], arp:.5,  pulso:0, cordas:.016, brilho:650 },
+    { beat:.8,  prog:[[53,57,60],[55,59,62],[57,60,64],[48,52,55]],    mel:[[[0,72],[4,74]],[[0,74],[4,76]],[[0,76],[4,79]],[[0,79],[6,76]]], arp:.75, pulso:1, cordas:.024, brilho:1050 },
+    { beat:.72, prog:[[48,52,55],[55,59,62],[57,60,64],[53,57,60]],    mel:[[[0,76],[4,79]],[[0,79],[4,74]],[[0,72],[4,76]],[[0,77],[4,81]]], arp:.9,  pulso:2, cordas:.03,  brilho:1600, oitava:true }
+  ];
+  function impulso(seg){ const len = ctx.sampleRate * seg, b = ctx.createBuffer(2, len, ctx.sampleRate); for (let c = 0; c < 2; c++){ const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4); } return b; }
+  function cordas(notas, t, dur, F){
+    const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 5.2; lg.gain.value = 6; lfo.connect(lg); lfo.start(t); lfo.stop(t + dur + 2);
+    const alvo = F.oitava ? notas.concat(notas.map(m => m + 12)) : notas;
+    alvo.forEach(m => [-9, 0, 9].forEach(det => {
       const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
-      o.type = "triangle"; o.frequency.value = hz(m - 12); o.detune.value = det;
-      f.type = "lowpass"; f.frequency.value = 900;
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.032, t + 1.6); g.gain.setValueAtTime(.032, t + dur - 1.2); g.gain.linearRampToValueAtTime(0, t + dur + .8);
-      o.connect(f); f.connect(g); g.connect(master); g.connect(rev); o.start(t); o.stop(t + dur + 1);
+      o.type = "sawtooth"; o.frequency.value = hz(m - 12); o.detune.value = det; lg.connect(o.detune);
+      f.type = "lowpass"; f.Q.value = .4; f.frequency.setValueAtTime(F.brilho * .55, t); f.frequency.linearRampToValueAtTime(F.brilho, t + dur * .6);
+      const a = F.cordas / alvo.length * 2.2;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + 2.2); g.gain.setValueAtTime(a, t + dur - .6); g.gain.linearRampToValueAtTime(0, t + dur + 1.6);
+      o.connect(f); f.connect(g); g.connect(master); g.connect(rev); o.start(t); o.stop(t + dur + 1.8);
     }));
   }
-  function piano(m, t, vel){
-    [1, 2, 3].forEach((h, k) => {
+  function piano(m, t, vel, len = 3.4){
+    [[1,.17],[2,.055],[3,.025],[4,.01]].forEach(([h, a], k) => {
       const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "sine"; o.frequency.value = hz(m) * h;
-      const a = vel * [.16, .05, .02][k];
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + 3.2 - k);
-      o.connect(g); g.connect(master); g.connect(rev); o.start(t); o.stop(t + 3.3);
+      o.type = "sine"; o.frequency.value = hz(m) * h * (k ? 1.0008 : 1);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel * a, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + len - k * .6);
+      o.connect(g); g.connect(master); g.connect(rev); o.start(t); o.stop(t + len);
+    });
+  }
+  function coracao(t, forte){
+    [0, .28].forEach((d, k) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(62, t + d); o.frequency.exponentialRampToValueAtTime(38, t + d + .25);
+      g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime((k ? .1 : .16) * forte, t + d + .015); g.gain.exponentialRampToValueAtTime(.0001, t + d + .35);
+      o.connect(g); g.connect(master); o.start(t + d); o.stop(t + d + .4);
     });
   }
   function agenda(){
-    const agora = ctx.currentTime;
-    while (t0 + step * BEAT < agora + 1.2) {
-      const t = t0 + step * BEAT, compasso = Math.floor(step / 8), acorde = PROG[compasso % 4], pos = step % 8;
-      if (pos === 0) { pad(acorde, t, 8 * BEAT); piano(acorde[0] - 12, t, .9); }
+    while (tn < ctx.currentTime + 1.3) {
+      const pos = step % 8;
+      if (pos === 0 && prox !== fase) fase = prox;
+      const F = FASES[fase], compasso = Math.floor(step / 8), ac = F.prog[compasso % 4], t = tn;
+      if (pos === 0) { cordas(ac, t, 8 * F.beat, F); piano(ac[0] - 24, t, .8, 5); }
+      if (F.pulso === 1 && (pos === 0 || pos === 4)) coracao(t, pos ? .6 : 1);
+      if (F.pulso === 2 && pos === 0) coracao(t, .7);
       const arp = [0, 1, 2, 1, 2, 0, 1, 2];
-      if (pos !== 0 && Math.random() > .18) piano(acorde[arp[pos]] + 12, t + (Math.random() - .5) * .04, .45 + Math.random() * .25);
-      if (pos === 6 && compasso % 2 === 1) piano(acorde[2] + 24, t + BEAT / 2, .25);
-      step++;
+      if (pos !== 0 && Math.random() < F.arp) piano(ac[arp[pos]] + (F.oitava && pos % 2 ? 12 : 0), t + (Math.random() - .5) * .03, .35 + Math.random() * .2, 2.6);
+      F.mel[compasso % 4].forEach(([p, m]) => { if (p === pos) piano(m, t + .02, .85, 4.2); });
+      tn += F.beat; step++;
     }
   }
   function vol(v, seg){ if (!master) return; const t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(v, t + seg); }
-  const btn = () => document.getElementById("snd");
-  function ui(){ const b = btn(); if (!b) return; b.classList.toggle("on", on); b.textContent = muted ? "🔇" : "🔊"; }
+  function ui(){ const b = document.getElementById("snd"); if (!b) return; b.classList.toggle("on", on); b.textContent = muted ? "🔇" : "🔊"; }
+  const BASE = .6;
   return {
     start(){
       if (on) return;
       try {
         ctx = new (window.AudioContext || window.webkitAudioContext)();
         master = ctx.createGain(); master.gain.value = 0;
-        rev = ctx.createConvolver(); rev.buffer = impulso(3.2);
-        const rg = ctx.createGain(); rg.gain.value = .55; rev.connect(rg); rg.connect(master);
-        master.connect(ctx.destination);
-        t0 = ctx.currentTime + .1; step = 0; agenda(); timer = setInterval(agenda, 250);
-        on = true; muted = sessionStorage.getItem("domyMudo") === "1"; vol(muted ? 0 : .55, 4); ui();
+        const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
+        rev = ctx.createConvolver(); rev.buffer = impulso(3.6);
+        const rg = ctx.createGain(); rg.gain.value = .6; rev.connect(rg); rg.connect(master);
+        master.connect(comp); comp.connect(ctx.destination);
+        tn = ctx.currentTime + .15; step = 0; agenda(); timer = setInterval(agenda, 200);
+        on = true; muted = sessionStorage.getItem("domyMudo") === "1"; vol(muted ? 0 : BASE, 5); ui();
       } catch(e){}
     },
-    toggle(){ if (!on) return this.start(); muted = !muted; sessionStorage.setItem("domyMudo", muted ? "1" : "0"); vol(muted ? 0 : .55, .8); ui(); },
-    swell(){ if (on && !muted) { vol(.8, 3); setTimeout(() => !muted && vol(.55, 6), 9000); } },
+    fase(n){ prox = n; if (on && !muted && n === 1) vol(BASE + .1, 6); },
+    toggle(){ if (!on) return this.start(); muted = !muted; sessionStorage.setItem("domyMudo", muted ? "1" : "0"); vol(muted ? 0 : BASE, .8); ui(); },
+    swell(){ prox = 2; if (on && !muted) { vol(.9, 4); setTimeout(() => !muted && vol(BASE + .1, 8), 12000); } },
     fade(){ if (on) vol(0, 1.2); },
-    resume(){ if (on && !muted) { try { ctx.resume(); } catch(e){} vol(.55, 1.5); } }
+    resume(){ if (on && !muted) { try { ctx.resume(); } catch(e){} vol(BASE, 1.5); } }
   };
 })();
 document.getElementById("snd").onclick = () => MUSICA.toggle();
