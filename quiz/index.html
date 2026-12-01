@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avaliação rápida | Domy</title>
+<meta name="description" content="Responda em 2 minutos e descubra o que está travando o seu corpo: inchaço, fome fora de hora e falta de energia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EE4E86">
+<link rel="icon" href="../app/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#EE4E86;--pink-d:#D33A71;--pink-2:#FF8FB3;--blush:#FFF1F6;--blush-2:#FFE3EE;--plum:#3B1530;--plum-2:#6E4060;--muted:#9A7A8E;--lemon:#FFE45C;--lime:#E9F7B5;--green:#13A35E;--green-d:#0E8A4E;--line:#F3D7E3;--r:18px;--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#FFF6F9;color:var(--plum);font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+body{min-height:100vh;background:radial-gradient(120% 60% at 50% 0%,#FFE3EE 0%,#FFF6F9 55%) fixed}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+.app{max-width:500px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 18px calc(24px + var(--safe-b))}
+.hdr{display:flex;align-items:center;justify-content:center;position:relative;height:56px;flex:none}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.8px;color:var(--pink)}
+.back{position:absolute;left:-6px;top:10px;width:36px;height:36px;border-radius:50%;font-size:22px;color:var(--plum-2);display:grid;place-items:center;transition:opacity .2s}
+.back.hide{opacity:0;pointer-events:none}
+.prog{height:6px;border-radius:9px;background:var(--blush-2);overflow:hidden;flex:none;transition:opacity .3s}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--pink-2));border-radius:9px;transition:width .5s cubic-bezier(.4,.8,.3,1)}
+.prog.hide{opacity:0}
+.stage{position:relative;flex:1;display:flex;flex-direction:column}
+.screen{padding-top:22px;animation:inR .42s cubic-bezier(.3,.8,.3,1) both}
+.screen.out{animation:outL .26s ease-in both}
+.screen.back-in{animation:inL .42s cubic-bezier(.3,.8,.3,1) both}
+@keyframes inR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes outL{to{opacity:0;transform:translateX(-24px)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.stag>*{animation:up .5s cubic-bezier(.3,.8,.3,1) both}
+.stag>*:nth-child(2){animation-delay:.06s}.stag>*:nth-child(3){animation-delay:.12s}.stag>*:nth-child(4){animation-delay:.18s}.stag>*:nth-child(5){animation-delay:.24s}.stag>*:nth-child(6){animation-delay:.3s}.stag>*:nth-child(7){animation-delay:.36s}
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--pink-d);background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+h1{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.6px;margin:14px 0 12px}
+h1 em,h2 em{font-style:normal;color:var(--pink)}
+h2{font-size:23px;line-height:1.2;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+.q-sub{color:var(--plum-2);font-size:14.5px;margin-bottom:18px}
+p{margin-bottom:12px}
+.lead{font-size:17px;color:var(--plum-2)}
+.hero{border-radius:24px;overflow:hidden;margin:4px 0 18px;box-shadow:0 14px 34px rgba(238,78,134,.2);background:var(--blush-2);aspect-ratio:1.25}
+.hero img{width:100%;height:100%;object-fit:cover}
+.how{background:#fff;border-radius:20px;padding:16px;margin:16px 0;box-shadow:0 6px 20px rgba(238,78,134,.08)}
+.how li{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:7px 0;font-size:15px}
+.how li b.n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blush-2);color:var(--pink-d);display:grid;place-items:center;font-size:13px}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:18px;border-radius:16px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(135deg,#F25C90,var(--pink-d));box-shadow:0 10px 24px rgba(211,58,113,.35);transition:transform .12s,box-shadow .2s;text-decoration:none}
+.cta:active{transform:scale(.98)}
+.cta.green{background:linear-gradient(135deg,#19B36B,var(--green-d));box-shadow:0 10px 24px rgba(19,163,94,.35)}
+.cta[disabled]{opacity:.45;pointer-events:none}
+.micro{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:12px}
+.social{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;font-size:13.5px;color:var(--plum-2)}
+.avatars{display:flex}.avatars img{width:32px;height:32px;border-radius:50%;border:2px solid #fff;object-fit:cover;margin-left:-8px;background:var(--blush-2)}.avatars img:first-child{margin-left:0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:2px solid transparent;border-radius:16px;padding:15px 16px;font-size:15.5px;font-weight:600;box-shadow:0 4px 14px rgba(59,21,48,.05);transition:transform .12s,border-color .15s,background .15s}
+.opt:active{transform:scale(.985)}
+.opt .em{font-size:24px;width:30px;text-align:center;flex:none}
+.opt .tx{flex:1}
+.opt .tx small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:1px}
+.opt .ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;transition:.15s}
+.opt.sel{border-color:var(--pink);background:var(--blush)}
+.opt.sel .ck{background:var(--pink);border-color:var(--pink)}
+.opt.sel .ck:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.opt.multi .ck{border-radius:7px}
+.opts.locked .opt:not(.sel){opacity:.45}
+.field{width:100%;padding:17px 18px;border-radius:16px;border:2px solid var(--line);font:inherit;font-size:18px;color:var(--plum);outline:none;background:#fff;margin-bottom:12px;transition:border-color .2s}
+.field:focus{border-color:var(--pink)}
+.skip{display:block;margin:14px auto 0;color:var(--muted);font-size:14px;text-decoration:underline}
+.bubble{display:flex;gap:10px;align-items:flex-end;margin-top:16px;animation:up .35s ease both}
+.bubble .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--pink-2));color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center;flex:none}
+.bubble .msg{background:#fff;border-radius:18px 18px 18px 6px;padding:12px 15px;font-size:15px;line-height:1.45;box-shadow:0 6px 18px rgba(59,21,48,.08);max-width:86%}
+.dots{display:inline-flex;gap:4px;padding:4px 2px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--pink-2);animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.tapnext{display:block;margin:10px 0 0 44px;font-size:12.5px;color:var(--muted);animation:up .3s .6s ease both}
+.story{background:#fff;border-radius:24px;padding:20px;box-shadow:0 10px 30px rgba(238,78,134,.12);margin-bottom:16px}
+.cycle{display:grid;gap:0;margin:14px 0 6px}
+.cy{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--blush);font-size:14.5px;font-weight:600}
+.cy span{font-size:22px}
+.cy-arrow{text-align:center;color:var(--pink-2);font-size:16px;line-height:1.2;padding:2px 0}
+.cy.loop{background:#FFF4D6}
+.big-quote{font-size:21px;font-weight:800;line-height:1.25;letter-spacing:-.3px;margin:6px 0 10px}
+.big-quote em{font-style:normal;color:var(--pink)}
+.load{text-align:center;padding-top:24px}
+.ring{width:140px;height:140px;margin:6px auto 18px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:800;color:var(--pink-d)}
+.lsteps{text-align:left;max-width:320px;margin:0 auto}
+.lsteps div{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:14.5px;color:var(--muted);transition:color .3s}
+.lsteps div i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff;transition:.3s}
+.lsteps div.on{color:var(--plum);font-weight:600}.lsteps div.on i{border-color:var(--pink);border-top-color:transparent;animation:sp .8s linear infinite}
+.lsteps div.ok{color:var(--plum)}.lsteps div.ok i{background:var(--green);border-color:var(--green);animation:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.testi{background:#fff;border-radius:18px;padding:14px 16px;margin-top:22px;text-align:left;box-shadow:0 6px 18px rgba(59,21,48,.07);min-height:110px;transition:opacity .4s}
+.stars{color:#F5B800;letter-spacing:2px;font-size:14px}
+.testi p{font-size:14.5px;margin:4px 0 6px}
+.testi small{color:var(--muted);font-weight:600}
+/* resultado */
+.badge{display:inline-flex;align-items:center;gap:6px;background:#E9F8F0;color:var(--green-d);font-weight:700;font-size:12.5px;padding:6px 12px;border-radius:99px}
+.card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 26px rgba(59,21,48,.07);margin-bottom:14px}
+.card h3{font-size:17px;font-weight:800;margin-bottom:10px}
+.meter{margin:12px 0}
+.meter .top{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.meter .top span:last-child{font-size:12px;padding:2px 9px;border-radius:99px}
+.lv-alto{background:#FFE3EE;color:var(--pink-d)}.lv-mod{background:#FFF3C4;color:#8A6A00}.lv-leve{background:#E9F8F0;color:var(--green-d)}
+.meter .bar{height:10px;background:var(--blush);border-radius:9px;margin:7px 0 5px;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--pink-2),var(--pink));transition:width 1.1s cubic-bezier(.3,.8,.3,1)}
+.meter small{font-size:13px;color:var(--plum-2)}
+.plan{border:2.5px solid var(--pink);position:relative;padding-top:24px}
+.plan .tag{position:absolute;top:-12px;left:18px;background:var(--pink);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.5px;padding:4px 10px;border-radius:8px}
+.plan-row{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.plan-row img{width:84px;height:84px;border-radius:16px;object-fit:cover;flex:none;background:var(--blush)}
+.plan-row b{font-size:19px;display:block;line-height:1.2}
+.ul{list-style:none;display:grid;gap:8px;margin:10px 0 14px}
+.ul li{display:flex;gap:10px;font-size:14.5px}
+.ul li:before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+.ing{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ing div{background:var(--blush);border-radius:14px;padding:11px 12px}
+.ing b{display:block;font-size:14.5px}.ing span{font-size:12px;color:var(--pink-d);font-weight:700}.ing small{display:block;font-size:12px;color:var(--plum-2);line-height:1.35;margin-top:3px}
+.tl{display:grid;gap:8px}
+.tl div{display:flex;gap:12px;background:var(--blush);border-radius:14px;padding:11px 13px}
+.tl div.hl{background:var(--lime)}
+.tl b{flex:none;width:74px;font-size:13.5px;color:var(--pink-d)}
+.tl span{font-size:14px}
+.future{position:relative;border-radius:22px;overflow:hidden;margin-bottom:14px;aspect-ratio:1.15;background:var(--blush-2)}
+.future img{width:100%;height:100%;object-fit:cover}
+.future div{position:absolute;inset:auto 0 0 0;padding:40px 18px 18px;background:linear-gradient(transparent,rgba(59,21,48,.82));color:#fff}
+.future b{font-size:19px;line-height:1.25;display:block}
+.rv{border-top:1px solid var(--line);padding:12px 0}.rv:first-of-type{border:0;padding-top:0}
+.rv p{font-size:14.5px;margin:3px 0}.rv small{color:var(--muted);font-weight:600}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px;text-align:center;font-size:11.5px;color:var(--plum-2)}
+.trust div{background:#fff;border-radius:12px;padding:8px 4px;border:1px solid var(--line)}
+.trust b{display:block;font-size:17px}
+.disc{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.5;margin-top:18px}
+.sticky{position:sticky;bottom:0;padding:12px 0 calc(6px + var(--safe-b));background:linear-gradient(transparent,#FFF6F9 30%);z-index:5}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hdr"><button class="back hide" id="back" aria-label="Voltar">‹</button><div class="logo">dômy</div></div>
+  <div class="prog hide" id="prog"><i></i></div>
+  <div class="stage" id="stage"></div>
+</div>
+
+<script>
+/* ===================== CONFIGURAÇÃO ===================== */
+const CONFIG = {
+  // Página de vendas. O quiz adiciona ?quiz=domy&kit=N e repassa UTMs.
+  OFERTA: "https://drinkdomy.com.br/oferta/",
+  KIT_FORTE: 3,          // kit indicado quando o caso pede mais tempo
+  KIT_LEVE: 2,           // kit indicado quando as três frentes estão leves
+  PROVA_SOCIAL: "+29.000 mulheres já começaram por aqui",
+  META_PIXEL_ID: ""      // opcional: eventos do quiz no Meta
+};
+const U = "https://drinkdomy.com.br/wp-content/uploads/";
+const FOTO = {
+  capa:   U + "2026/11/domy-oferta-gal4.webp",
+  amigas: U + "2026/11/domy-oferta-gal2.webp",
+  sorriso:U + "2026/11/domy-oferta-gal3.webp",
+  kit3:   U + "2026/11/domy-oferta-kit3.webp",
+  flat:   U + "2026/11/domy-quiz-capa.webp",
+  maos:   U + "2026/04/Rectangle-28726_11zon.webp",
+  drink:  U + "2026/04/7-%E2%86%92-Figure-18.webp",
+  pote:   U + "2026/11/domy-quiz-pote.webp",
+  ret:    U + "2026/04/Frame-1948758580_11zon-scaled.webp"
+};
+const DEPO = [
+  { n:"carol.lima_",   t:"Sinceramente, nunca mais tive problema com barriga inchada! Eu tô realmente muito bem. E o sabor então… incrível!" },
+  { n:"beatriz.silva", t:"O meu maior problema sempre foram os doces, e hoje, sendo sincera, não sinto tanta vontade assim quando tomo Domy!" },
+  { n:"amandao_",      t:"Amei ter conhecido esse drink! É muito gostoso e parece um drink de pink lemonade de verdade!" }
+];
+/* ======================================================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const A = {};               // respostas
+let nome = "";
+const N = () => nome ? `, ${esc(nome)}` : "";
+const Nc = () => nome ? `${esc(nome)}, ` : "";
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+function px(ev, data){ try { if (window.fbq) fbq("trackCustom", ev, data || {}); } catch(e){} }
+
+/* ---------- perguntas ---------- */
+const Q = [
+  { id:"intro", type:"intro" },
+  { id:"nome", type:"nome" },
+  { id:"rotina", type:"choice", t:() => `Me conta${N()}: como é o seu dia a dia hoje?`, s:"Assim a avaliação entende a sua vida real, não a ideal.",
+    o:[ ["🏃‍♀️","Corrida, trabalho fora o dia todo","", "Dia corrido assim deixa pouco espaço para você. Vou levar isso em conta."],
+        ["💻","Trabalho em casa, mas não paro um minuto","", "Em casa parece mais fácil, mas a gente sabe que o dia não para. Anotado."],
+        ["🏡","Cuido da casa e da família","", "Cuidar de todo mundo é lindo. E, muitas vezes, você fica por último. Vamos mudar isso."],
+        ["📚","Me divido entre estudo, trabalho e família","", "Muita coisa ao mesmo tempo. Qualquer cuidado precisa caber nessa correria."] ] },
+  { id:"inchaco", type:"choice", t:() => "Com que frequência você sente a barriga inchada?", s:"Pense nas últimas semanas.",
+    o:[ ["🎈","Quase todo dia, já virou parte de mim","I3","Conviver com isso todo santo dia cansa. E não, isso não é normal."],
+        ["🍝","Principalmente depois de comer","I2","Esse estufamento depois das refeições diz muito sobre o seu intestino. Guarda essa informação."],
+        ["🌤️","Em alguns dias da semana","I1","Mesmo de vez em quando, incomoda. E quase sempre existe um padrão por trás."],
+        ["😌","Quase nunca","I0","Ótimo sinal. Vamos ver o resto."] ] },
+  { id:"espelho", type:"choice", t:() => "E quando você se olha no espelho no fim do dia, o que sente?", s:"Responda com o coração. Ninguém vai ver isso além de você.",
+    o:[ ["🙈","Evito me olhar","M3","Eu sei o quanto isso pesa. Você não deveria ter que se esconder de si mesma."],
+        ["😔","Me sinto pesada, como se a roupa não fosse minha","M2","Aquela calça que de manhã servia e à noite aperta… você não está imaginando coisas."],
+        ["🤷‍♀️","Depende do dia","M1","Tem dia bom e dia ruim. A ideia aqui é você ter muito mais dias bons."],
+        ["💖","Me sinto bem comigo","M0","Que bom. Cuidar de você continua valendo a pena."] ] },
+  { id:"intestino", type:"choice", t:() => "Seu intestino funciona todos os dias?", s:"Esse ponto é mais importante do que parece.",
+    o:[ ["👍","Sim, funciona certinho","I0","Ótimo, um ponto a menos para se preocupar."],
+        ["📅","Dia sim, dia não","I1","Quando o intestino falha um dia, o inchaço aparece logo no seguinte."],
+        ["⏳","Às vezes fico dias sem ir","I3","Ficar dias sem ir não é frescura. Isso explica boa parte do estufamento."],
+        ["😕","Vou, mas sinto que não esvazia","I2","Essa sensação de que não esvaziou é o seu intestino pedindo ajuda."] ] },
+  { id:"doce", type:"choice", t:() => "Lá pelas 4 da tarde, a vontade de doce aparece?", s:"Aquela que parece mais forte que você.",
+    o:[ ["🍫","Todo dia, parece automático","S3","Isso não é falta de controle. Quando a energia despenca à tarde, o corpo grita por açúcar."],
+        ["🍩","Na maioria dos dias","S2","Quase todo dia, no mesmo horário. Isso tem explicação, e não é fraqueza."],
+        ["🍓","De vez em quando","S1","Acontece. O importante é não deixar virar rotina."],
+        ["✅","Quase não sinto","S0","Que bom. Menos uma briga para você comprar."] ] },
+  { id:"emocional", type:"choice", t:() => "Você já comeu sem fome, só porque estava ansiosa, cansada ou triste?", s:"Isso é muito mais comum do que parece.",
+    o:[ ["😮‍💨","Muitas vezes, e depois vem a culpa","S3 M2","Comer para aliviar um dia difícil é humano. A culpa que vem depois é que precisa sair da sua vida."],
+        ["🌪️","Nos dias mais estressantes","S2","O estresse mexe com a fome. Não é fraqueza, é o seu corpo reagindo."],
+        ["🌱","Raramente","S1","Bom saber. Vamos seguir."],
+        ["🙂","Não acontece comigo","S0","Ótimo. Vamos seguir."] ] },
+  { id:"ciclo", type:"story" },
+  { id:"tentou", type:"multi", t:() => `O que você já tentou${N()}?`, s:"Pode marcar mais de uma opção.",
+    o:[ ["🥗","Dietas e cortes radicais"],["🏋️‍♀️","Academia ou treino em casa"],["🍵","Chás, detox e shakes"],["🚫","Cortar o doce na marra"],["💊","Remédios ou cápsulas"],["🌱","Ainda não tentei nada"] ] },
+  { id:"energia", type:"choice", t:() => "E a sua energia ao longo do dia?", s:"",
+    o:[ ["🪫","Me arrasto do começo ao fim","E3","Viver no modo cansada consome tudo, até a vontade de cuidar de você."],
+        ["🌇","Começo bem, mas desabo à tarde","E2","Essa queda da tarde é a mesma que traz a vontade de doce. Está tudo ligado."],
+        ["🌤️","Só nos dias mais puxados","E1","Normal sentir nos dias pesados. A ideia é ter energia sobrando para os outros."],
+        ["⚡","Tenho energia o dia todo","E0","Que ótimo. Isso ajuda muito no que vem pela frente."] ] },
+  { id:"tempo", type:"choice", t:() => "Há quanto tempo você convive com isso?", s:"",
+    o:[ ["🗓️","Poucos meses","T0","Que bom que você está olhando para isso cedo."],
+        ["⏰","Uns 1 ou 2 anos","T1","É bastante tempo. Você merece se sentir bem de novo."],
+        ["🕰️","Mais de 3 anos","T2","É muito tempo carregando isso sozinha. Chegou a hora de ficar mais leve."],
+        ["💭","Desde que me lembro","T3","Talvez você nem lembre mais como é se sentir leve. Vamos devolver isso para você."] ] },
+  { id:"sonho", type:"choice", t:() => "Daqui a 30 dias, o que você mais quer sentir?", s:"Escolha a que fez o seu coração apertar.",
+    o:[ ["🌸","Acordar e passar o dia leve, sem barriga estufada","","Guarde essa imagem. É para ela que a gente vai olhar no final."],
+        ["🌿","Um intestino que funciona sozinho, todo dia","","Guarde essa imagem. É para ela que a gente vai olhar no final."],
+        ["🍰","Passar a tarde sem atacar o doce","","Guarde essa imagem. É para ela que a gente vai olhar no final."],
+        ["💃","Energia para viver os meus dias de verdade","","Guarde essa imagem. É para ela que a gente vai olhar no final."] ] },
+  { id:"compromisso", type:"choice", t:() => "Se o cuidado coubesse em 30 segundos por dia, você conseguiria manter?", s:"Última pergunta.",
+    o:[ ["💪","Sim, 30 segundos eu consigo","","É isso que muda tudo: constância, não sofrimento."],
+        ["🍋","Se for gostoso, com certeza","","Então você vai gostar do que vem aí."],
+        ["⏱️","Só se couber na minha rotina corrida","","Vai caber. Foi pensado exatamente para quem não tem tempo."],
+        ["🥺","Tenho medo de desistir de novo","","Esse medo é normal depois de tantas tentativas. Por isso o caminho precisa ser simples."] ] },
+  { id:"loading", type:"loading" },
+  { id:"resultado", type:"result" }
+];
+const PERG = Q.filter(q => ["nome","choice","multi"].includes(q.type)).length;
+
+/* ---------- pontuação ---------- */
+function score(){
+  const sc = { I:0, S:0, E:0, M:0, T:0 };
+  Object.values(A).forEach(a => (a.v || "").split(" ").filter(Boolean).forEach(t => { sc[t[0]] += +t.slice(1); }));
+  const nivel = (v, max) => v / max >= .55 ? "alto" : v / max >= .25 ? "mod" : "leve";
+  const front = { I: nivel(sc.I, 6), S: nivel(sc.S, 6), E: nivel(sc.E, 3) };
+  const pct = { I: Math.max(12, Math.round(sc.I / 6 * 100)), S: Math.max(12, Math.round(sc.S / 6 * 100)), E: Math.max(12, Math.round(sc.E / 3 * 100)) };
+  const ord = ["I","S","E"].sort((a, b) => pct[b] - pct[a]);
+  const leve = Object.values(front).every(f => f === "leve");
+  const kit = leve && sc.T < 2 ? CONFIG.KIT_LEVE : CONFIG.KIT_FORTE;
+  return { sc, front, pct, dom: ord[0], seg: ord[1], leve, kit };
+}
+const CICLOS = {
+  I: { nome:"do intestino travado", passos:[["🐢","O intestino fica lento"],["🎈","A barriga estufa e a roupa aperta"],["🥗","Você come menos, e mesmo assim incha"],["😞","Bate a frustração e a sensação de que nada funciona"]] },
+  S: { nome:"da fome emocional", passos:[["🏃‍♀️","O dia corrido desregula a sua fome"],["🍫","A vontade de doce chega mais forte que você"],["😣","Vem a culpa depois de comer"],["🔁","E amanhã você promete recomeçar"]] },
+  E: { nome:"da energia que despenca", passos:[["🪫","A energia cai no meio da tarde"],["🍬","O corpo pede açúcar para aguentar"],["📉","Vem o pico e logo depois a queda"],["😴","E você termina o dia ainda mais cansada"]] }
+};
+const FRENTE = { I:"Intestino e inchaço", S:"Fome e vontade de doce", E:"Energia" };
+const NIVEL = { alto:["Alto","lv-alto"], mod:["Moderado","lv-mod"], leve:["Leve","lv-leve"] };
+const EXPL = {
+  I:{ alto:"Seu intestino está pedindo ajuda, e o inchaço é o principal sinal.", mod:"O intestino oscila e o inchaço aparece em alguns dias.", leve:"Funciona bem na maior parte do tempo." },
+  S:{ alto:"A fome fora de hora e a vontade de doce estão no comando do seu dia.", mod:"A vontade aparece com frequência, principalmente nos dias pesados.", leve:"A fome está sob controle na maior parte do tempo." },
+  E:{ alto:"Sua energia não está acompanhando a sua rotina.", mod:"A energia cai em parte do dia, geralmente à tarde.", leve:"A energia está boa, e isso ajuda muito." }
+};
+
+/* ---------- navegação ---------- */
+let idx = 0, hist = [], busy = false;
+function render(dir = 1){
+  const q = Q[idx], st = $("#stage");
+  const old = st.firstElementChild;
+  const build = () => {
+    st.innerHTML = "";
+    const el = document.createElement("div"); el.className = "screen" + (dir < 0 ? " back-in" : ""); st.appendChild(el);
+    ({ intro: vIntro, nome: vNome, choice: vChoice, multi: vMulti, story: vStory, loading: vLoading, result: vResult })[q.type](el, q);
+    const pos = Q.slice(0, idx + 1).filter(x => ["nome","choice","multi"].includes(x.type)).length;
+    $("#prog").classList.toggle("hide", ["intro","loading","result"].includes(q.type));
+    $("#prog i").style.width = Math.round(pos / PERG * 100) + "%";
+    $("#back").classList.toggle("hide", !hist.length || ["loading","result"].includes(q.type));
+    window.scrollTo(0, 0);
+    busy = false;
+  };
+  if (old) { old.classList.add("out"); setTimeout(build, 230); } else build();
+}
+function next(){ if (busy) return; busy = true; hist.push(idx); idx++; render(1); }
+$("#back").onclick = () => { if (!hist.length || busy) return; busy = true; idx = hist.pop(); render(-1); };
+
+/* ---------- telas ---------- */
+function vIntro(el){
+  el.innerHTML = `<div class="stag">
+    <div class="hero"><img src="${FOTO.capa}" alt="Mulher sorrindo com o pote de Domy" onerror="this.src='${FOTO.flat}'"></div>
+    <span class="kicker">⏱ Avaliação rápida · 2 minutos</span>
+    <h1>Você faz tudo “certo” e o seu corpo <em>continua não respondendo?</em></h1>
+    <p class="lead">Acorda inchada, passa a tarde brigando com a vontade de doce, chega à noite sem energia. E, no fundo, acha que o problema é você.</p>
+    <p class="lead"><b style="color:var(--plum)">Não é. E em 2 minutos você vai entender por quê.</b></p>
+    <ul class="how">
+      <li><b class="n">1</b><span>Você responde ${PERG} perguntas rápidas, como numa conversa, sobre sua rotina, seu intestino, sua fome e sua energia.</span></li>
+      <li><b class="n">2</b><span>A avaliação cruza as respostas e mostra o que está travando o seu corpo.</span></li>
+      <li><b class="n">3</b><span>No final, você recebe a indicação certa para o seu caso.</span></li>
+    </ul>
+    <div><button class="cta" id="go">Começar minha avaliação →</button>
+    <div class="micro"><span>🔒 Sem cadastro</span><span>⏱ Menos de 2 minutos</span><span>💗 Respostas só suas</span></div></div>
+    <div class="social"><div class="avatars"><img src="${FOTO.amigas}" alt=""><img src="${FOTO.sorriso}" alt=""><img src="${FOTO.ret}" alt=""></div><span>${esc(CONFIG.PROVA_SOCIAL)}</span></div>
+    <p class="disc">Avaliação de hábitos e rotina. Não é diagnóstico médico e não substitui consulta com nutricionista ou médico.</p>
+  </div>`;
+  el.querySelector("#go").onclick = () => { px("QuizInicio"); next(); };
+}
+function vNome(el){
+  el.innerHTML = `<div class="stag">
+    <h2>Antes de começar: como você gosta de ser chamada?</h2>
+    <p class="q-sub">É só para a conversa ficar do seu jeito.</p>
+    <input class="field" id="nm" placeholder="Seu primeiro nome" autocomplete="given-name" autocapitalize="words" maxlength="20" value="${esc(nome)}" enterkeyhint="next">
+    <button class="cta" id="ok" ${nome ? "" : "disabled"}>Continuar →</button>
+    <button class="skip" id="sk">Prefiro não dizer</button>
+  </div>`;
+  const i = el.querySelector("#nm"), b = el.querySelector("#ok");
+  i.oninput = () => { b.disabled = !i.value.trim(); };
+  i.onkeydown = e => { if (e.key === "Enter" && i.value.trim()) b.click(); };
+  b.onclick = () => { nome = cap(i.value.trim().split(" ")[0]); i.blur(); reagir(el, `Prazer, ${esc(nome)} 💗 Responda com sinceridade. Aqui ninguém vai te julgar.`); };
+  el.querySelector("#sk").onclick = () => { nome = ""; next(); };
+}
+function vChoice(el, q){
+  const prev = A[q.id];
+  el.innerHTML = `<div class="stag"><h2>${q.t()}</h2>${q.s ? `<p class="q-sub">${q.s}</p>` : `<div style="height:12px"></div>`}
+    <div class="opts">${q.o.map((o, i) => `<button class="opt ${prev && prev.i === i ? "sel" : ""}" data-i="${i}"><span class="em">${o[0]}</span><span class="tx">${o[1]}</span><span class="ck"></span></button>`).join("")}</div></div>`;
+  el.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    if (el.dataset.lock) return; el.dataset.lock = 1;
+    const i = +b.dataset.i, o = q.o[i];
+    A[q.id] = { i, t:o[1], v:o[2] };
+    b.classList.add("sel"); el.querySelector(".opts").classList.add("locked");
+    if (navigator.vibrate) navigator.vibrate(12);
+    px("QuizResposta", { pergunta:q.id, resposta:o[1] });
+    reagir(el, o[3]);
+  });
+}
+function vMulti(el, q){
+  const sel = new Set(A[q.id]?.list || []);
+  el.innerHTML = `<div class="stag"><h2>${q.t()}</h2><p class="q-sub">${q.s}</p>
+    <div class="opts">${q.o.map((o, i) => `<button class="opt multi ${sel.has(i) ? "sel" : ""}" data-i="${i}"><span class="em">${o[0]}</span><span class="tx">${o[1]}</span><span class="ck"></span></button>`).join("")}</div>
+    <div style="margin-top:16px"><button class="cta" id="ok" ${sel.size ? "" : "disabled"}>Continuar →</button></div></div>`;
+  const ok = el.querySelector("#ok"), nada = q.o.length - 1;
+  el.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    if (i === nada) sel.clear(); else sel.delete(nada);
+    sel.has(i) ? sel.delete(i) : sel.add(i);
+    el.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", sel.has(+x.dataset.i)));
+    ok.disabled = !sel.size;
+    if (navigator.vibrate) navigator.vibrate(8);
+  });
+  ok.onclick = () => {
+    const list = [...sel], n = list.includes(nada) ? 0 : list.length;
+    A[q.id] = { list, n, nomes: list.filter(i => i !== nada).map(i => q.o[i][1].toLowerCase()) };
+    ok.disabled = true;
+    const msg = n >= 3 ? `Você já tentou ${n} caminhos diferentes. Sabe o nome disso${N()}? Persistência. Ninguém que tenta tanto assim é preguiçosa.`
+      : n === 2 ? `Duas tentativas que exigiram muito de você. O problema nunca foi falta de esforço.`
+      : n === 1 ? `Você tentou, e isso já diz muito sobre você. Faltou o caminho certo, não vontade.`
+      : `Tudo bem começar agora. Ninguém precisa sofrer antes de cuidar de si.`;
+    reagir(el, msg);
+  };
+}
+function reagir(el, txt){
+  const box = document.createElement("div");
+  box.innerHTML = `<div class="bubble"><div class="av">d</div><div class="msg"><span class="dots"><i></i><i></i><i></i></span></div></div>`;
+  el.firstElementChild.appendChild(box);
+  box.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  const msg = box.querySelector(".msg");
+  let done = false;
+  const avancar = () => { if (done) return; done = true; next(); };
+  setTimeout(() => {
+    msg.innerHTML = txt;
+    const tap = document.createElement("span"); tap.className = "tapnext"; tap.textContent = "Toque para continuar"; box.appendChild(tap);
+    box.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    el.addEventListener("click", e => { if (!e.target.closest(".opt")) avancar(); });
+    setTimeout(avancar, Math.min(3200, 1300 + txt.length * 22));
+  }, 650);
+}
+function vStory(el){
+  const r = score(), c = CICLOS[r.dom];
+  const sint = [];
+  if (r.front.I !== "leve") sint.push("a barriga estufada");
+  if (r.front.S !== "leve") sint.push("a vontade de doce");
+  if (r.front.E !== "leve") sint.push("o cansaço da tarde");
+  const lista = sint.length > 1 ? sint.slice(0, -1).join(", ") + " e " + sint.slice(-1) : sint[0];
+  el.innerHTML = `<div class="stag">
+    <h2>${nome ? esc(nome) + ", preciso" : "Preciso"} te contar uma coisa.</h2>
+    <div class="story">
+      <p class="big-quote">${r.leve ? "Seu corpo está em um bom momento. <em>E dá para ficar ainda melhor.</em>" : `O que você vive <em>não é falta de disciplina.</em> É um ciclo.`}</p>
+      ${r.leve ? `<p>Pelas suas respostas, nenhuma das três frentes (intestino, fome e energia) está pesando muito hoje. Mesmo assim, é aqui que pequenos desequilíbrios começam, sem a gente perceber.</p>`
+      : `<p>Pelas suas respostas, ${lista ? `tudo o que você sente (${lista})` : "os sinais que você sente"} faz parte do <b>ciclo ${c.nome}</b>:</p>
+      <div class="cycle">${c.passos.map((p, i) => `${i ? '<div class="cy-arrow">↓</div>' : ""}<div class="cy ${i === c.passos.length - 1 ? "loop" : ""}"><span>${p[0]}</span>${p[1]}</div>`).join("")}<div class="cy-arrow">↺ e tudo começa de novo</div></div>
+      <p style="margin-top:12px">Enquanto esse ciclo estiver ligado, <b>nenhuma dieta vai parecer suficiente</b>. Por isso você sente que tenta, tenta, e não sai do lugar.</p>`}
+      <p style="margin:0;font-weight:700;color:var(--pink-d)">A boa notícia: ciclo se quebra. E é isso que a gente vai ver agora.</p>
+    </div>
+    <button class="cta" id="ok">Continuar →</button></div>`;
+  el.querySelector("#ok").onclick = next;
+}
+function vLoading(el){
+  const passos = ["Entendendo a sua rotina", "Avaliando intestino e inchaço", "Avaliando fome e vontade de doce", "Medindo a sua energia", "Montando a sua indicação"];
+  const C = 2 * Math.PI * 62;
+  el.innerHTML = `<div class="load">
+    <h2>Analisando suas respostas${N()}…</h2>
+    <div class="ring"><svg width="140" height="140"><circle cx="70" cy="70" r="62" fill="none" stroke="#FFE3EE" stroke-width="10"/><circle id="arc" cx="70" cy="70" r="62" fill="none" stroke="#EE4E86" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><b id="pc">0%</b></div>
+    <div class="lsteps">${passos.map(p => `<div><i></i>${p}</div>`).join("")}</div>
+    <div class="testi" id="tt"></div></div>`;
+  const arc = el.querySelector("#arc"), pc = el.querySelector("#pc"), ls = el.querySelectorAll(".lsteps div"), tt = el.querySelector("#tt");
+  let t0 = performance.now(), dur = 6200, di = 0;
+  const showT = () => { const d = DEPO[di++ % DEPO.length]; tt.style.opacity = 0; setTimeout(() => { tt.innerHTML = `<div class="stars">★★★★★</div><p>“${esc(d.t)}”</p><small>@${esc(d.n)}</small>`; tt.style.opacity = 1; }, 250); };
+  showT(); const ti = setInterval(showT, 2600);
+  const tick = now => {
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 2.2);
+    arc.style.strokeDashoffset = C * (1 - e); pc.textContent = Math.round(e * 100) + "%";
+    ls.forEach((d, i) => { const a = i / ls.length, b = (i + 1) / ls.length; d.className = e >= b ? "ok" : e >= a ? "on" : ""; if (e >= b) d.querySelector("i").textContent = "✓"; });
+    if (p < 1) requestAnimationFrame(tick); else { clearInterval(ti); setTimeout(() => { px("QuizConcluido", { kit: score().kit }); next(); }, 500); }
+  };
+  requestAnimationFrame(tick);
+}
+function vResult(el){
+  const r = score(), c = CICLOS[r.dom], dias = r.kit * 30;
+  const tentou = A.tentou?.nomes || [];
+  const sonhos = ["acorda leve, veste a roupa que quer e passa o dia inteiro sem aquela barriga estufada", "vê o intestino funcionando sozinho, todo dia, sem esforço", "chega no fim da tarde e percebe que nem lembrou do doce", "tem energia para trabalhar, cuidar de quem ama e ainda sobra para você"];
+  const sonho = sonhos[A.sonho?.i ?? 0];
+  const fotoSonho = [FOTO.sorriso, FOTO.drink, FOTO.amigas, FOTO.capa][A.sonho?.i ?? 0];
+  const medo = A.compromisso?.i === 3;
+  const url = (() => { const u = new URL(CONFIG.OFERTA); new URLSearchParams(location.search).forEach((v, k) => u.searchParams.set(k, v)); u.searchParams.set("quiz", "domy"); u.searchParams.set("kit", r.kit); return u.toString(); })();
+  el.innerHTML = `<div class="stag">
+    <span class="badge">✓ Sua avaliação está pronta</span>
+    <h1>${r.leve ? `${nome ? esc(nome) + ", você" : "Você"} está <em>no caminho certo.</em>` : `${nome ? esc(nome) + ", a" : "A"} culpa <em>nunca foi sua.</em>`}</h1>
+    <p class="lead">${r.leve ? "Seu corpo está respondendo bem. O próximo passo é manter esse equilíbrio, para que pequenos sinais não virem um ciclo." : `Seu corpo não está te sabotando. Ele está preso no <b>ciclo ${c.nome}</b>, e é por isso que o esforço não aparece no espelho.`}</p>
+
+    <div class="card"><h3>O que a sua avaliação mostrou</h3>
+      ${["I","S","E"].map(k => `<div class="meter"><div class="top"><span>${FRENTE[k]}</span><span class="${NIVEL[r.front[k]][1]}">${NIVEL[r.front[k]][0]}</span></div><div class="bar"><i data-w="${r.pct[k]}"></i></div><small>${EXPL[k][r.front[k]]}</small></div>`).join("")}
+    </div>
+
+    ${tentou.length ? `<div class="card"><h3>Por que ${tentou.length > 1 ? "o que você tentou não durou" : "não deu certo antes"}</h3>
+      <p style="font-size:15px">Você já passou por <b>${tentou.join(", ")}</b>. Tudo isso exige força de vontade e ataca uma frente de cada vez. Só que o seu ciclo tem três: <b>intestino, fome e energia</b>. Quando uma delas continua travada, as outras puxam você de volta.</p>
+      <p style="font-size:15px;margin:0">Não faltou esforço. <b>Faltou a ferramenta certa.</b></p></div>` : ""}
+
+    <div class="card"><h3>O que destrava esse ciclo</h3>
+      <p style="font-size:15px">A Domy é um drink funcional sabor pink lemonade que age nas três frentes ao mesmo tempo, em uma dose por dia:</p>
+      <div class="ing">
+        <div><b>Fibras</b><span>7 g por dose</span><small>Auxiliam o funcionamento do intestino e a saciedade</small></div>
+        <div><b>Cromo</b><span>250 mcg por dose</span><small>Auxilia no metabolismo dos macronutrientes</small></div>
+        <div><b>Magnésio</b><span>100 mg por dose</span><small>Participa das funções musculares e do sistema nervoso</small></div>
+        <div><b>Aminoácidos</b><span>triptofano, tirosina, teanina</span><small>Completam a fórmula de ação tripla</small></div>
+      </div>
+      <p style="font-size:13.5px;color:var(--plum-2);margin:12px 0 0">2 scoops em 200 ml de água gelada. Pronto em 30 segundos. Zero açúcar.</p></div>
+
+    <div class="card plan"><span class="tag">INDICADO PARA VOCÊ</span>
+      <div class="plan-row"><img src="${FOTO.kit3}" alt="Kit Domy" onerror="this.src='${FOTO.flat}'"><div><span style="font-size:12.5px;font-weight:700;color:var(--pink-d)">SEU PROTOCOLO</span><b>Domy ${dias} dias</b><span style="font-size:14px;color:var(--plum-2)">${r.kit} potes · 1 drink por dia</span></div></div>
+      <p style="font-size:14.5px">${r.kit >= 3 ? `Pelo que você contou${r.sc.T >= 2 ? ", e pelo tempo que você convive com isso" : ""}, o seu corpo precisa de constância para sair do ciclo de vez. Os primeiros sinais aparecem nas primeiras semanas, mas é com ${dias} dias que o cuidado vira hábito e a diferença se mantém.` : `Como o seu corpo já está em um bom momento, ${dias} dias são suficientes para criar o hábito e manter o equilíbrio.`}</p>
+      <ul class="ul"><li>Compra única, sem assinatura</li><li>Frete grátis nos kits de 2 e 3 potes</li><li>Pix ou até 12x no cartão</li></ul>
+      <a class="cta green" href="${url}" data-cta>Quero começar meu protocolo →</a></div>
+
+    <div class="future"><img src="${fotoSonho}" alt="" onerror="this.parentNode.style.display='none'"><div><span style="font-size:13px;opacity:.9">Agora imagine daqui a 30 dias…</span><b>Você ${sonho}.</b></div></div>
+
+    <div class="card"><h3>O que você vai sentir</h3>
+      <div class="tl"><div><b>3 a 7 dias</b><span>O drink entra na rotina. Mais energia e disposição no dia a dia.</span></div>
+      <div><b>14 a 30 dias</b><span>Menos inchaço, intestino mais regular e menos vontade de doce.</span></div>
+      <div class="hl"><b>30 a ${dias} dias</b><span>O cuidado vira hábito, e a leveza fica.</span></div></div>
+      <p style="font-size:12px;color:var(--muted);margin:10px 0 0">Os resultados variam de pessoa para pessoa.</p></div>
+
+    <div class="card"><h3>Quem já passou por isso</h3>
+      ${DEPO.map(d => `<div class="rv"><div class="stars">★★★★★</div><p>“${esc(d.t)}”</p><small>@${esc(d.n)}</small></div>`).join("")}
+      <div class="trust"><div><b>🔒</b>Compra segura</div><div><b>📦</b>Envio para todo o Brasil</div><div><b>💗</b>Sem assinatura</div></div></div>
+
+    <div class="card" style="background:linear-gradient(150deg,#fff,var(--blush))">
+      <p class="big-quote" style="font-size:19px">${medo ? "Você disse que tem medo de desistir de novo. Desta vez é diferente:" : "Você já fez a parte mais difícil:"} <em>${medo ? "não depende de força de vontade, só de 30 segundos por dia." : "parar de se culpar."}</em></p>
+      <p style="font-size:15px;margin:0">${nome ? esc(nome) + ", o" : "O"} seu corpo nunca esteve contra você. Ele só precisava do cuidado certo. Comece hoje e daqui a algumas semanas você vai se perguntar por que esperou tanto.</p></div>
+
+    <div class="sticky"><a class="cta green" href="${url}" data-cta>Quero minha Domy ${dias} dias →</a></div>
+    <p class="disc">Avaliação de hábitos e rotina feita a partir das suas respostas. Não é diagnóstico e não substitui consulta com nutricionista ou médico. A Domy é um suplemento alimentar e não substitui uma alimentação equilibrada. Gestantes e lactantes devem consultar o médico antes de usar.</p>
+  </div>`;
+  setTimeout(() => el.querySelectorAll(".bar i").forEach(b => b.style.width = b.dataset.w + "%"), 400);
+  el.querySelectorAll("[data-cta]").forEach(a => a.addEventListener("click", () => px("QuizCliqueOferta", { kit: r.kit })));
+}
+
+/* ---------- pixel opcional ---------- */
+if (CONFIG.META_PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq("init", CONFIG.META_PIXEL_ID); fbq("track", "PageView");
+}
+render();
+</script>
+</body>
+</html>
