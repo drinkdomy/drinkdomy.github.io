@@ -255,7 +255,7 @@ h1.big em{display:block;color:var(--pink)}
 /* ===================== CONFIGURAÇÃO ===================== */
 const CONFIG = {
   // Página de vendas. O quiz adiciona ?quiz=domy&kit=N e repassa UTMs.
-  OFERTA: "https://drinkdomy.com.br/oferta/",
+  OFERTA: "../oferta/",
   KIT_FORTE: 3,          // kit indicado quando o caso pede mais tempo
   KIT_LEVE: 2,           // kit indicado quando as três frentes estão leves
   PRECOS: {              // mesmos valores da página de oferta
@@ -578,6 +578,7 @@ function vResult(el){
   const r = score(), c = CICLOS[r.dom], dias = r.kit * 30;
   const tentou = A.tentou?.nomes || [];
   const n0 = nome ? esc(nome) : "";
+  try { const sv = JSON.stringify({ nome, kit: r.kit, ciclo: r.dom, t: Date.now() }); sessionStorage.setItem("domyAvaliacao", sv); localStorage.setItem("domyAvaliacao", sv); } catch(e){}
   const sonhos = [
     "Você acorda e a primeira coisa que percebe é que a barriga não amanheceu estufada. Abre o armário e escolhe a roupa que quer, não a que esconde.",
     "Você acorda e o seu intestino simplesmente funciona. Sem remédio, sem esforço, sem aquele peso o dia inteiro.",
@@ -594,7 +595,7 @@ function vResult(el){
   if ((A.espelho?.v || "").match(/M[23]/)) pens.push(["Vou ficar de fora da foto.", "Você merece aparecer nas fotos da sua própria vida."]);
   if (r.front.E !== "leve") pens.push(["Ando tão cansada que nem me reconheço.", "Você continua aí. Só está sem energia para aparecer."]);
   pens.push(["Segunda-feira eu começo de novo.", "Você não precisa recomeçar toda semana. Precisa de algo que consiga manter."]);
-  const url = (() => { const u = new URL(CONFIG.OFERTA); new URLSearchParams(location.search).forEach((v, k) => u.searchParams.set(k, v)); u.searchParams.set("quiz", "domy"); u.searchParams.set("kit", r.kit); return u.toString(); })();
+  const url = (() => { const u = new URL(CONFIG.OFERTA, location.href); new URLSearchParams(location.search).forEach((v, k) => u.searchParams.set(k, v)); u.searchParams.set("quiz", "domy"); u.searchParams.set("kit", r.kit); return u.toString(); })();
   const brl = v => "R$ " + v.toFixed(2).replace(".", ",");
   el.innerHTML = `<div class="stag">
     <span class="badge">✓ Sua avaliação está pronta</span>
@@ -640,8 +641,8 @@ function vResult(el){
       <p style="font-size:14.5px">${r.kit >= 3 ? `Pelo que você me contou${r.sc.T >= 2 ? ", e pelo tempo que você convive com isso" : ""}, a nossa sugestão é começar com ${dias} dias. Os primeiros sinais aparecem já nas primeiras semanas, mas é com ${dias} dias que o cuidado vira hábito e a leveza fica de vez.` : `Como o seu corpo já está em um bom momento, sugerimos começar com ${dias} dias para criar o hábito e manter o equilíbrio.`}</p>
       <div class="oferta">
         <div class="of-top"><span class="of-lock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><b>Sua oferta já está separada${n0 ? ", " + n0 : ""}</b><span>Ela está esperando por você na próxima página</span></div></div>
-        <div class="of-blur" aria-hidden="true"><s>R$ 000,00</s><b>R$ 000,00</b><i>até 42% OFF</i></div>
-        <ul class="of-list"><li><span><b>Descontos de até 42%</b> nos kits</span></li><li><span><b>Frete grátis</b> nos kits de 2 e 3 potes</span></li><li><span><b>Pix ou até 12x</b> no cartão</span></li><li><span><b>Compra única</b>, sem assinatura</span></li></ul>
+        <div class="of-blur" aria-hidden="true"><s>R$ 000,00</s><b>R$ 000,00</b><i>economia de até R$ 300</i></div>
+        <ul class="of-list"><li><span><b>Economia de até R$ 300</b> nos kits</span></li><li><span><b>Frete grátis</b> nos kits de 2 e 3 potes</span></li><li><span><b>Pix ou até 12x</b> no cartão</span></li><li><span><b>Compra única</b>, sem assinatura</span></li></ul>
       </div>
       <p class="of-hint">É só tocar no botão para ver a sua oferta e escolher o kit: 1, 2 ou 3 potes.</p>
       <a class="cta green pulse big" href="${url}" data-cta><span>Ver minha oferta agora</span><small>a sua sugestão de ${dias} dias já vai marcada</small></a></div>
